@@ -1,0 +1,16 @@
+{
+  "result": {
+    "id": "chinese_folklore:gold_thread",
+    "count": 4
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "item": "minecraft:string"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "chinese_folklore:bagua_mirror"
+    },
+    "title": {
+      "translate": "advancement.chinese_folklore.mirror_break"
+    },
+    "description": {
+      "translate": "advancement.chinese_folklore.mirror_break_desc"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "chinese_folklore:king_slayer",
+  "rewards": {
+    "experience": 10
+  }
+}

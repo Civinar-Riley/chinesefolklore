@@ -50,6 +50,7 @@ public final class Prayer {
         var attacker = event.getSource().getEntity();
         if (!(event.getEntity() instanceof Player p) || event.getNewDamage()<=0) return;
         int reduction=attacker!=null && p.hasEffect(PROTECTION) && attacker.getType().is(SPIRITS) ? 5 : 0;
+        if (attacker!=null) reduction+=Ornament.reduction(Ornament.worn(p),attacker);
         if (p.hasEffect(Charm.SHELTER)) {
             reduction+=15;
             if (p.level() instanceof net.minecraft.server.level.ServerLevel w) Charm.glint(w,p);

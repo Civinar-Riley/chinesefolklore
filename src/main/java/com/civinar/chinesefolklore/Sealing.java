@@ -35,7 +35,9 @@ public final class Sealing {
         return e instanceof WanderingGhost ghost && ghost.inRitual() || Escort.controlled(e) || e.hasEffect(SEALED) || e instanceof ZombieVillager villager && villager.isConverting();
     }
     static boolean eligible(Entity e) { return e instanceof Mob && e.isAlive() && e.getType().is(SEALABLE); }
-    static boolean bind(LivingEntity target) {
+    static boolean bind(LivingEntity target) { return bind(target,null); }
+    static boolean bind(LivingEntity target,net.minecraft.world.entity.player.Player caster) {
+        if (target instanceof CorpseKing king) return king.bind(caster);
         if (!eligible(target) || Escort.controlled(target)) return false;
         int ticks = (int)Math.round(400 * (target instanceof QingZombie ? QING_SEAL_RATE : SEAL_RATE).get());
         if (!target.addEffect(new MobEffectInstance(SEALED, ticks, 0, false, false, true)) && !target.hasEffect(SEALED)) return false;
@@ -103,7 +105,7 @@ public final class Sealing {
         if (player.isSpectator()) return;
         if (held.is(SEAL.get())) {
             if (!e.getLevel().isClientSide) {
-                if (e.getTarget() instanceof LivingEntity living && bind(living)) held.consume(1, player);
+                if (e.getTarget() instanceof LivingEntity living && bind(living,player)) held.consume(1, player);
                 else player.displayClientMessage(msg("invalid"), true);
             }
         } else if (held.is(BLAST.get())) {

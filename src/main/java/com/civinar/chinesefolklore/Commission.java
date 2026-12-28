@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 @EventBusSubscriber(modid=ID)
 public enum Commission {
-    CINNABAR_RUN("oreJob",16,20), PROCESSION("escortJob",3,24), REPOSE("ghostJob",3,0);
+    CINNABAR_RUN("oreJob",16,20), PROCESSION("escortJob",3,24), REPOSE("ghostJob",3,0), KING("kingJob",1,0);
     static final Commission[] ALL=values();
     static final int OPEN=0, ACTIVE=1, DONE=2;
     static final String PIN="trackedJob", RETURNED="returned";
@@ -27,6 +27,7 @@ public enum Commission {
             case CINNABAR_RUN -> Math.min(goal,p.getInventory().countItem(CINNABAR.get()));
             case PROCESSION -> Handbook.knowledge(p).getInt(RETURNED);
             case REPOSE -> Handbook.knowledge(p).getInt("ghostsAtRest");
+            case KING -> Handbook.knowledge(p).getInt("kingWins");
         };
     }
     boolean accept(Player p) {
@@ -60,6 +61,7 @@ public enum Commission {
         var scroll=switch (this) {
             case PROCESSION -> Pattern.WARD.scroll.get();
             case REPOSE -> Pattern.THUNDER.scroll.get();
+            case KING -> CorpseKing.SHARD.get();
             default -> null;
         };
         if (scroll!=null) slots+=Trade.slotsNeeded(p,scroll,1);
@@ -86,7 +88,7 @@ public enum Commission {
     static void sync(Player p) {
         if (!(p instanceof ServerPlayer sp)) return;
         int pin=Handbook.knowledge(p).getInt(PIN);
-        int value=pin>0 && pin<=ALL.length ? pin | (ALL[pin-1].progress(p)<<2) : 0;
+        int value=pin>0 && pin<=ALL.length ? pin | (ALL[pin-1].progress(p)<<4) : 0;
         PacketDistributor.sendToPlayer(sp,new Pin(value));
     }
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e) { sync(e.getEntity()); }

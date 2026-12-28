@@ -55,6 +55,7 @@ final class Charm extends Item {
                     return InteractionResult.FAIL;
                 }
                 w.sendParticles(ParticleTypes.END_ROD,target.getX(),target.getY()+1,target.getZ(),9,.25,.45,.25,.02);
+                KingTrials.support(p,target);
                 glint(w,target);
             } else if (!entity.addEffect(new MobEffectInstance(SHELTER,900,0,false,false,true),p)) return InteractionResult.FAIL;
             stack.consume(1,p);

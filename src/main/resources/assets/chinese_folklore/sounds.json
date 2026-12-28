@@ -58,5 +58,35 @@
     "sounds": [
       "chinese_folklore:paper_step"
     ]
+  },
+  "king_wake": {
+    "subtitle": "subtitles.chinese_folklore.king_wake",
+    "sounds": [
+      "chinese_folklore:king_wake"
+    ]
+  },
+  "king_charge": {
+    "subtitle": "subtitles.chinese_folklore.king_charge",
+    "sounds": [
+      "chinese_folklore:king_charge"
+    ]
+  },
+  "king_leap": {
+    "subtitle": "subtitles.chinese_folklore.king_leap",
+    "sounds": [
+      "chinese_folklore:king_leap"
+    ]
+  },
+  "peach_strike": {
+    "subtitle": "subtitles.chinese_folklore.peach_strike",
+    "sounds": [
+      "chinese_folklore:peach_strike"
+    ]
+  },
+  "coin_wave": {
+    "subtitle": "subtitles.chinese_folklore.coin_wave",
+    "sounds": [
+      "chinese_folklore:coin_wave"
+    ]
   }
 }

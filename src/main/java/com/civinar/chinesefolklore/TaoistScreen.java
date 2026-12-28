@@ -125,22 +125,23 @@ final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
             return;
         }
         for (var job : Commission.ALL) {
-            int i=job.ordinal(), y=59+i*46, stage=d.get(JOB+i), n=d.get(PROGRESS+i);
+            int i=job.ordinal(), y=57+i*34, stage=d.get(JOB+i), n=d.get(PROGRESS+i);
             boolean open=stage==Commission.OPEN, done=stage==Commission.DONE, pinned=d.get(TRACK)==i+1;
             var icon=switch (job) {
                 case CINNABAR_RUN -> ChineseFolklore.CINNABAR.get();
                 case PROCESSION -> Rites.BELL.get();
                 case REPOSE -> Revelation.CHARM.get();
+                case KING -> CorpseKing.PLATE.get();
             };
-            g.fill(15,y,281,y+43,SAND);
+            g.fill(15,y,281,y+32,SAND);
             g.renderItem(icon.getDefaultInstance(),19,y+3);
             text(g,label("progress",label(job.key),n,job.goal),38,y+6,91,JADE);
             text(g,label("state"+stage),134,y+6,55,RED);
-            text(g,job==Commission.REPOSE ? label("repose_reward") : label("reward",job.coins),193,y+6,84,RED);
-            text(g,label("task"+i),20,y+27,done?250:open?188:129,INK);
+            text(g,job==Commission.KING ? label("king_reward") : job==Commission.REPOSE ? label("repose_reward") : label("reward",job.coins),193,y+6,84,RED);
+            text(g,label("task"+i),20,y+20,done?250:open?188:129,INK);
             if (done) continue;
-            if (!open) button(g,152,y+21,58,label(pinned ? "unpin" : "pin"),JADE,() -> send(PIN_JOB+i));
-            button(g,215,y+21,61,label(open ? "accept" : "claim"),RED,open || n>=job.goal ? () -> send((open ? ACCEPT : CLAIM)+i) : null);
+            if (!open) button(g,152,y+14,58,label(pinned ? "unpin" : "pin"),JADE,() -> send(PIN_JOB+i));
+            button(g,215,y+14,61,label(open ? "accept" : "claim"),RED,open || n>=job.goal ? () -> send((open ? ACCEPT : CLAIM)+i) : null);
         }
     }
     private void rite(GuiGraphics g) {

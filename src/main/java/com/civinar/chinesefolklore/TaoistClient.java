@@ -23,10 +23,10 @@ public final class TaoistClient {
     @SubscribeEvent public static void overlay(RenderGuiEvent.Post event) {
         var mc=Minecraft.getInstance();
         if (mc.player==null || mc.options.hideGui || mc.screen!=null || mc.player.isSpectator()) return;
-        int pin=mc.player.getPersistentData().getInt(ID+".pin"), key=pin & 3;
+        int pin=mc.player.getPersistentData().getInt(ID+".pin"), key=pin & 15;
         if (key==0 || key>Commission.ALL.length) return;
         var job=Commission.ALL[key-1];
-        int n=key==1 ? Math.min(job.goal,mc.player.getInventory().countItem(CINNABAR.get())) : pin>>2;
+        int n=key==1 ? Math.min(job.goal,mc.player.getInventory().countItem(CINNABAR.get())) : pin>>4;
         var label=Taoist.label("progress",Taoist.label(job.key),n,job.goal);
         var g=event.getGuiGraphics();
         int end=g.guiWidth()-8, x=end-mc.font.width(label)-12, y=g.guiHeight()/3;

@@ -49,6 +49,7 @@ public final class ChineseFolklore {
     static final ModConfigSpec.IntValue MINT_YIELD = CONFIG.defineInRange("coinsPerIngot", 4, 1, 64);
     static final ModConfigSpec.IntValue MINT_SECONDS = CONFIG.defineInRange("mintSeconds", 5, 1, 60);
     static final ModConfigSpec.DoubleValue TRADE_RATE = CONFIG.defineInRange("taoistPriceMultiplier", 1.0, .1, 10.0);
+    static final ModConfigSpec.DoubleValue KING_HEALTH = CONFIG.defineInRange("corpseKingHealthMultiplier", 1.0, .1, 10.0);
     static { Trade.configure(CONFIG); }
     static final ModConfigSpec SPEC = CONFIG.build();
     static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "peach");
@@ -147,6 +148,9 @@ public final class ChineseFolklore {
         OfferingPlate.register();
         WanderingGhost.register(bus);
         PaperDoll.register(bus);
+        CorpseKing.register(bus);
+        RitualWeapons.register();
+        Ornament.register(bus);
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);

@@ -25,8 +25,11 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
         e.register(Shrine.MENU.get(),ShrineScreen::new);
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent e) {
-        e.enqueueWork(()->ItemProperties.register(Rites.BELL.get(),ChineseFolklore.id("blessed"),
-                (stack,world,user,seed)->EscortBell.blessed(stack)?1:0));
+        e.enqueueWork(()->{
+            for (Item item:new Item[]{Rites.BELL.get(),RitualWeapons.PEACH.get(),RitualWeapons.COINS.get(),RitualWeapons.MIRROR.get()})
+                ItemProperties.register(item,ChineseFolklore.id("blessed"),(stack,world,user,seed)->
+                        RitualWeapons.tempered(stack)?2:RitualWeapons.blessed(stack)?1:0);
+        });
     }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(Rites.OFFERINGS.get(),ctx->new Display());
@@ -53,7 +56,7 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
                 pose.pushPose();
                 pose.translate(.5,.875,.5);
                 pose.mulPose(Axis.YP.rotationDegrees(180-facing.toYRot()));
-                pose.translate((i-1)/3.0,stack.is(Rites.BELL.get())?.205:.14,0);
+                pose.translate((i-1)/3.0,stack.getItem() instanceof RitualWeapons.Blade?.26:stack.is(Rites.BELL.get())?.205:.15,0);
                 pose.mulPose(Axis.YP.rotationDegrees(180+45*tray.rotation[i]));
                 pose.scale(.34f,.34f,.34f);
                 Minecraft.getInstance().getItemRenderer().renderStatic(stack,ItemDisplayContext.FIXED,light,overlay,pose,buffers,tray.getLevel(),i);
@@ -106,23 +109,34 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
         } else requirements(g);
         int left=d.get(7);
         g.fill(15,161,237,163,0xffbb9256);
-        if (left>0) g.fill(15,161,15+222*(rite.time-left)/rite.time,163,JADE);
-        text(g,msg("seconds",left==0?rite.time/20:(left+19)/20),18,171,DARK);
+        if (left>0) g.fill(15,161,15+222*(menu.duration()-left)/menu.duration(),163,JADE);
+        text(g,msg("seconds",left==0?menu.duration()/20:(left+19)/20),18,171,DARK);
         button(g,125,167,112,msg(left>0?"cancel":"begin"),left>0?WOOD:menu.ready()?RED:0xff9a8061);
     }
     private void requirements(GuiGraphics g) {
         var d=menu.data; var rite=menu.rite();
+        int row=0;
         for (int i=0;i<5;i++) {
-            int y=52+18*i;
+            if (menu.consecrating() && menu.cost(i)==0) continue;
+            int y=52+18*row++;
             var material=i==0?msg("incense"):i==1?Rites.CANDLE.get().getName():menu.ingredient(i).getDescription();
             var icon=i==0?ChineseFolklore.ROUND.get().asItem():i==1?Rites.CANDLE.get().asItem():menu.ingredient(i);
-            int need=rite.cost[i], have=d.get(i+1);
+            int need=menu.cost(i), have=d.get(i+1);
             int color=have>=need?JADE:RED;
             g.renderItem(new ItemStack(icon),19,y);
             text(g,material,43,y+4,DARK);
             text(g,Component.literal(have+" / "+need),160,y+4,color);
             var status=have>=need?msg("ok"):msg("lack_count",need-have);
             text(g,status,234-font.width(status),y+4,color);
+        }
+        if (menu.consecrating()) {
+            var item=menu.ingredient(5);
+            g.renderItem(new ItemStack(item),19,140);
+            var name=menu.tool()==RitualMenu.Tool.TEMPER?msg("strengthen"):item.getDescription();
+            text(g,name,43,145,d.get(6)==0?RED:JADE);
+            if (d.get(7)==0) text(g,msg("change_tool"),181,145,RED);
+            if (d.get(6)==0) g.drawWordWrap(font,msg("tool_missing"),19,115,212,RED);
+            return;
         }
         var entity=minecraft.level.getEntity((d.get(8)&65535)|(d.get(9)<<16));
         Component name=d.get(6)==0?msg(rite==RitualMenu.Rite.REPOSE?"ghost_missing":"target_missing"):d.get(0)==0?Rites.BELL.get().getDescription():entity!=null?entity.getName():msg("ok");

@@ -1,0 +1,26 @@
+{
+  "name": "Jades and the Heart Mirror",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peace_jade",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Ornaments$()$(br2)Equip one jade or heart mirror beside your belt pouch. Peace adds one heart. Fortune gives a 15% chance of one more coin from a hostile mob, excluding the king’s guards."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Warding needs a full bottle of dog blood and returns the bottle. It cuts zombie damage by 10%. The mirror reduces supernatural damage by 15% and saves you once every 20 minutes with 1 HP and 3s of Resistance III. Swapping mirrors keeps the timer."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peace_jade",
+      "recipe2": "chinese_folklore:fortune_jade"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:warding_jade",
+      "recipe2": "chinese_folklore:heart_mirror"
+    }
+  ]
+}

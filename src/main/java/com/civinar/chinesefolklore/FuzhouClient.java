@@ -24,9 +24,10 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @EventBusSubscriber(modid=ID, value=Dist.CLIENT)
 public final class FuzhouClient {
-    @SubscribeEvent public static void screens(RegisterMenuScreensEvent e) { e.register(MENU.get(), FuzhouScreen::new); }
+    @SubscribeEvent public static void screens(RegisterMenuScreensEvent e) { e.register(MENU.get(), FuzhouScreen::new); e.register(KingRitual.MENU.get(),KingScreen::new); }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(DOG.get(), DogRenderer::new);
+        e.registerEntityRenderer(CorpseKing.TYPE.get(), KingRenderer::new);
         e.registerEntityRenderer(PaperDoll.TYPE.get(), PaperDollRenderer::new);
         e.registerEntityRenderer(WanderingGhost.TYPE.get(), GhostRenderer::new);
         e.registerEntityRenderer(QING.get(), ctx -> new GeoEntityRenderer<>(ctx, new QingModel()));

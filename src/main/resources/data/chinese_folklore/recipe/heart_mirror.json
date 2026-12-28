@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "result": {
+    "id": "chinese_folklore:heart_mirror",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:broken_heart_mirror"
+    },
+    {
+      "item": "chinese_folklore:king_armor_fragment"
+    },
+    {
+      "item": "chinese_folklore:king_armor_fragment"
+    },
+    {
+      "item": "chinese_folklore:king_armor_fragment"
+    },
+    {
+      "item": "chinese_folklore:king_armor_fragment"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "chinese_folklore:red_cord"
+    },
+    {
+      "item": "chinese_folklore:cinnabar"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "result": {
+    "id": "chinese_folklore:fortune_jade",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:peace_jade"
+    },
+    {
+      "item": "chinese_folklore:copper_coin"
+    },
+    {
+      "item": "chinese_folklore:copper_coin"
+    },
+    {
+      "item": "chinese_folklore:copper_coin"
+    },
+    {
+      "item": "chinese_folklore:copper_coin"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ]
+}

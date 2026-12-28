@@ -59,7 +59,7 @@ public final class Escort extends SavedData {
                 : mob.getPersistentData().hasUUID(OWNER);
     }
     static boolean valid(Mob mob) {
-        return mob.isAlive() && !mob.getPersistentData().getBoolean(SUMMON)
+        return !(mob instanceof CorpseKing) && mob.isAlive() && !mob.getPersistentData().getBoolean(SUMMON)
                 && !(mob instanceof ZombieVillager villager && villager.isConverting());
     }
     static boolean eligible(Mob mob) {

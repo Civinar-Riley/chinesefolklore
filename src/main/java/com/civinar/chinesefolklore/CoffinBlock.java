@@ -49,7 +49,7 @@ public final class CoffinBlock extends Block implements EntityBlock {
     @Override protected BlockState rotate(BlockState s,Rotation r) { return s.setValue(FACE,r.rotate(s.getValue(FACE))); }
     @Override protected BlockState mirror(BlockState s,Mirror m) { return rotate(s,m.getRotation(s.getValue(FACE))); }
     @Override protected VoxelShape getShape(BlockState s,BlockGetter w,BlockPos pos,CollisionContext ctx) {
-        int height=s.getValue(OPEN)?10:14;
+        int height=days>=0 && s.getValue(OPEN)?10:14;
         if (!s.getValue(UP)) return box(0,0,0,16,height,16);
         return switch(s.getValue(FACE)) {
             case NORTH -> box(0,0,0,16,16,height);
@@ -65,7 +65,7 @@ public final class CoffinBlock extends Block implements EntityBlock {
                 && a.getValue(HEAD)!=b.getValue(HEAD);
     }
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-        var s=defaultBlockState().setValue(FACE,ctx.getHorizontalDirection()).setValue(UP,ctx.isSecondaryUseActive());
+        var s=defaultBlockState().setValue(FACE,ctx.getHorizontalDirection()).setValue(UP,days<0 || ctx.isSecondaryUseActive()).setValue(PAPER,days<0 ? 1 : 0);
         var w=ctx.getLevel(); var other=ctx.getClickedPos().relative(axis(s));
         if (w.isOutsideBuildHeight(other) || !w.hasChunkAt(other) || !w.getWorldBorder().isWithinBounds(other)
                 || !w.getBlockState(other).canBeReplaced() || !w.isUnobstructed(s,other,CollisionContext.empty())
@@ -83,6 +83,7 @@ public final class CoffinBlock extends Block implements EntityBlock {
     @Override protected void onRemove(BlockState s,Level w,BlockPos pos,BlockState next,boolean moving) {
         if (next.is(this) && s.getValue(HEAD)==next.getValue(HEAD) && axis(s)==axis(next)) return;
         if (w instanceof ServerLevel world) {
+            if (days<0 && !s.getValue(HEAD)) KingTrials.get(world).removeSite(world,pos);
             if (!s.getValue(HEAD) && w.getBlockEntity(pos) instanceof Coffin c) c.broken(world);
             var other=pos.relative(s.getValue(HEAD)?axis(s).getOpposite():axis(s));
             if (pair(s,w.getBlockState(other))) w.removeBlock(other,false);
@@ -100,7 +101,7 @@ public final class CoffinBlock extends Block implements EntityBlock {
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level w,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit) {
         if (days<0) {
-            if (!w.isClientSide) player.displayClientMessage(Fuzhou.msg("chained"),true);
+            if (w instanceof ServerLevel world) KingRitual.use(world,foot(s,pos),player,hand);
             return ItemInteractionResult.sidedSuccess(w.isClientSide);
         }
         if (!stack.isEmpty() && !stack.is(Fuzhou.SEAL.get()) && !stack.is(Rites.BELL.get()) && !stack.is(Rites.NAIL.get()))

@@ -46,9 +46,19 @@ public final class QingZombie extends Monster implements GeoEntity {
         goalSelector.addGoal(7,new RandomLookAroundGoal(this));
         targetSelector.addGoal(1,new HurtByTargetGoal(this));
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this, Player.class, true) {
-            @Override public boolean canUse() { return !level().isDay() && super.canUse(); }
-            @Override public boolean canContinueToUse() { return !level().isDay() && super.canContinueToUse(); }
+            @Override public boolean canUse() { return (summoned() || !level().isDay()) && super.canUse(); }
+            @Override public boolean canContinueToUse() { return (summoned() || !level().isDay()) && super.canContinueToUse(); }
         });
+    }
+    private boolean summoned() { return getPersistentData().getBoolean(Escort.SUMMON); }
+    @Override public void tick() {
+        if (level() instanceof net.minecraft.server.level.ServerLevel w && getPersistentData().hasUUID(KingTrials.MASTER)
+                && !KingTrials.get(w).validGuard(this)) { discard(); return; }
+        super.tick();
+    }
+    @Override public boolean canUsePortal(boolean passengers) { return !summoned() && super.canUsePortal(passengers); }
+    @Override protected void dropFromLootTable(DamageSource source,boolean recentlyHit) {
+        if (!summoned()) super.dropFromLootTable(source,recentlyHit);
     }
     @Override protected void customServerAiStep() {
         super.customServerAiStep();

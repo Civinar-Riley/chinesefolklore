@@ -23,10 +23,29 @@ final class RitualMenu extends AbstractContainerMenu {
         final int[] cost;
         Rite(int time,int... cost) { this.time=time; this.cost=cost; }
     }
+    // The altar's existing consecration tab selects a tool. Counts share the same
+    // incense, candle and three material rows as the other rituals.
+    enum Tool {
+        BELL_RITE(Rites.BELL,3,2,1,0), PEACH(RitualWeapons.PEACH,1,1,0,0),
+        COINS(RitualWeapons.COINS,3,2,1,0), MIRROR(RitualWeapons.MIRROR,3,2,1,0),
+        TEMPER(RitualWeapons.PEACH,0,2,2,1);
+        static final Tool[] ALL=values();
+        final java.util.function.Supplier<? extends Item> type;
+        final int[] cost;
+        Tool(java.util.function.Supplier<? extends Item> type,int incense,int cinnabar,int extra,int thread) {
+            this.type=type; cost=new int[]{incense,0,cinnabar,extra,thread};
+        }
+        boolean matches(ItemStack stack) {
+            return stack.is(type.get()) && (this==TEMPER?RitualWeapons.blessed(stack) && stack.getMaxDamage()==250:
+                    !RitualWeapons.blessed(stack));
+        }
+    }
     private final Player viewer;
     private final BlockPos center;
     private final Offerings table;
-    final SimpleContainerData data=new SimpleContainerData(10);
+    final SimpleContainerData data=new SimpleContainerData(11);
+    private Position toolSlot;
+    private ItemStack selectedTool=ItemStack.EMPTY;
     private UUID selected;
     private long due;
     private long checkAt;
@@ -49,7 +68,12 @@ final class RitualMenu extends AbstractContainerMenu {
         viewer=inv.player; this.center=center;
         table=center==null ? null : (Offerings)viewer.level().getBlockEntity(center);
         addDataSlots(data);
-        if (center!=null) inspect();
+        if (center!=null) {
+            inspect();
+            for (Tool choice:Tool.ALL) if (items.stream().anyMatch(pos->choice.matches(pos.item()))) {
+                data.set(10,choice.ordinal()); inspect(); break;
+            }
+        }
     }
     Rite rite() { return Rite.values()[data.get(0)]; }
     @Override public boolean stillValid(Player p) {
@@ -67,7 +91,17 @@ final class RitualMenu extends AbstractContainerMenu {
             case BELL_RITE, PRAYER -> false;
         };
     }
+    boolean consecrating() { return rite()==Rite.BELL_RITE; }
+    Tool tool() { return Tool.ALL[data.get(10)]; }
+    int cost(int index) { return (consecrating()?tool().cost:rite().cost)[index]; }
+    int duration() { return consecrating() && tool()==Tool.TEMPER?200:rite().time; }
     Item ingredient(int index) {
+        if (consecrating()) {
+            if (index==5) return tool().type.get();
+            if (index==3 && tool()==Tool.MIRROR) return Fuzhou.INK.get();
+            if (index==3 && tool()==Tool.TEMPER) return CorpseKing.PLATE.get();
+            if (index==4 && tool()==Tool.TEMPER) return RitualWeapons.GOLD_THREAD.get();
+        }
         if (rite()!=Rite.REPOSE) return material(index);
         return switch (index) {
             case 2 -> Gravestone.MONEY.get();
@@ -119,7 +153,11 @@ final class RitualMenu extends AbstractContainerMenu {
             data.set(3,count(2)); data.set(4,plates); data.set(5,rice);
         } else for (int i=2;i<=4;i++) data.set(i+1,count(i));
         if (rite()==Rite.PRAYER) data.set(6,CoinPouch.balance(viewer));
-        else if (rite()==Rite.BELL_RITE) data.set(6,count(5));
+        else if (consecrating()) {
+            if (due==0) toolSlot=items.stream().filter(pos->tool().matches(pos.item())).findFirst().orElse(null);
+            data.set(6,toolSlot!=null && items.contains(toolSlot) && tool().matches(toolSlot.item())
+                    && (due==0 || selectedTool==toolSlot.item())?1:0);
+        }
         else {
             targets.addAll(world.getEntitiesOfClass(LivingEntity.class,new AABB(center).inflate(rite()==Rite.REPOSE ? 6 : 5),this::validTarget));
             targets.sort(Comparator.comparingDouble(e->e.distanceToSqr(center.getCenter())));
@@ -131,7 +169,7 @@ final class RitualMenu extends AbstractContainerMenu {
         return ready();
     }
     boolean ready() {
-        for (int i=0;i<5;i++) if (data.get(i+1)<rite().cost[i]) return false;
+        for (int i=0;i<5;i++) if (data.get(i+1)<cost(i)) return false;
         return data.get(6)>=(rite()==Rite.PRAYER ? Prayer.COST : 1);
     }
     @Override public boolean clickMenuButton(Player p,int button) {
@@ -141,6 +179,9 @@ final class RitualMenu extends AbstractContainerMenu {
         if ((button>=0 && button<3) || button==6 || button==7) {
             data.set(0,button==7 ? Rite.REPOSE.ordinal() : button==6 ? Rite.PRAYER.ordinal() : button);
             selected=null; inspect(); return true;
+        }
+        if (button==5 && consecrating()) {
+            data.set(10,(data.get(10)+1)%Tool.ALL.length); inspect(); return true;
         }
         if (button==5 && !targets.isEmpty()) {
             int i=0;
@@ -155,9 +196,10 @@ final class RitualMenu extends AbstractContainerMenu {
             if (!ghost.reserve(this)) return false;
             reserved=ghost;
         }
+        if (consecrating()) selectedTool=toolSlot.item();
         table.active=this;
-        due=viewer.level().getGameTime()+rite().time;
-        data.set(7,rite().time);
+        due=viewer.level().getGameTime()+duration();
+        data.set(7,duration());
         return true;
     }
     private LivingEntity target() {
@@ -166,6 +208,7 @@ final class RitualMenu extends AbstractContainerMenu {
     private void cancel() {
         if (reserved!=null) { reserved.release(this); reserved=null; }
         if (table!=null && table.active==this) table.active=null;
+        selectedTool=ItemStack.EMPTY;
         due=0; data.set(7,0);
     }
     @Override public void removed(Player p) { cancel(); super.removed(p); }
@@ -176,8 +219,8 @@ final class RitualMenu extends AbstractContainerMenu {
     void advance(long now) {
         if (due!=0 && now>=due) {
             boolean prayer=rite()==Rite.PRAYER;
-            if (table.active==this && inspect() && ding.spend((ServerLevel)viewer.level(),rite().cost[0],prayer,
-                    () -> !prayer || CoinPouch.pay(viewer,Prayer.COST))) complete();
+            if (table.active==this && inspect() && (cost(0)==0 || ding.spend((ServerLevel)viewer.level(),cost(0),prayer,
+                    () -> !prayer || CoinPouch.pay(viewer,Prayer.COST)))) complete();
             else viewer.displayClientMessage(msg("interrupted"),true);
             cancel(); inspect();
         } else if (now>=checkAt) {
@@ -189,7 +232,7 @@ final class RitualMenu extends AbstractContainerMenu {
     private void complete() {
         var world=(ServerLevel)viewer.level();
         for (int i=2;i<=(rite()==Rite.REPOSE ? 2 : 4);i++) {
-            int needed=rite().cost[i];
+            int needed=cost(i);
             for (var item:items) if (needed>0 && item.item().is(ingredient(i))) { item.remove(); needed--; }
         }
         if (rite()==Rite.REPOSE) {
@@ -203,12 +246,14 @@ final class RitualMenu extends AbstractContainerMenu {
             viewer.getInventory().placeItemBackInInventory(new ItemStack(Items.BOWL));
         } else if (rite()==Rite.PRAYER) Prayer.grant(viewer);
         else if (rite()==Rite.BELL_RITE) {
-            for (var s:items) if (s.item().is(BELL.get()) && !EscortBell.blessed(s.item())) {
-                s.item().set(BLESSED.get(),true); s.tray.sync(); break;
-            }
+            if (tool()==Tool.TEMPER) RitualWeapons.strengthen(selectedTool);
+            else selectedTool.set(BLESSED.get(),true);
+            toolSlot.tray.sync();
         } else {
             var victim=target();
-            if (rite()==Rite.PURIFY) CorpsePoison.cure((Player)victim);
+            if (rite()==Rite.PURIFY) {
+                if (CorpsePoison.cure((Player)victim)) KingTrials.support(viewer,(Player)victim);
+            }
             else {
                 int count=victim instanceof QingZombie ? 2+world.random.nextInt(2) : 1;
                 victim.discard(); viewer.getInventory().placeItemBackInInventory(new ItemStack(RESIDUE.get(),count));

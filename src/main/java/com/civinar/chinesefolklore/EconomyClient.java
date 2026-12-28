@@ -40,7 +40,17 @@ public final class EconomyClient {
         event.register(POUCH_MENU.get(), PouchScreen::new);
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> CuriosRendererRegistry.register(POUCH.get(), BeltRenderer::new));
+        event.enqueueWork(()->{
+            CuriosRendererRegistry.register(POUCH.get(),BeltRenderer::new);
+            for (var item:Ornament.ALL) CuriosRendererRegistry.register(item.get(),BeltRenderer::new);
+        });
+    }
+    @SubscribeEvent public static void mirrorTooltip(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e) {
+        var p=e.getEntity();
+        if (p==null || !e.getItemStack().is(Ornament.MIRROR.get())) return;
+        int seconds=Ornament.seconds(p);
+        var line=seconds==0?Fuzhou.msg("heart_ready"):Fuzhou.msg("heart_wait",seconds/60,seconds%60);
+        e.getToolTip().add(line.copy().withStyle(seconds==0?net.minecraft.ChatFormatting.GREEN:net.minecraft.ChatFormatting.GRAY));
     }
     static final class BeltRenderer implements ICurioRenderer {
         @Override public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, SlotContext slot,
@@ -49,10 +59,12 @@ public final class EconomyClient {
             if (!(parent.getModel() instanceof HumanoidModel<?> model)) return;
             pose.pushPose();
             model.body.translateAndRotate(pose);
-            pose.translate(.215, .74, -.181);
+            boolean belt=stack.is(POUCH.get()),heart=stack.is(Ornament.MIRROR.get());
+            pose.translate(belt?.215:heart?0:-.215,heart?.36:.74,heart?-.22:-.181);
             pose.mulPose(Axis.XP.rotationDegrees(180));
-            pose.mulPose(Axis.YP.rotationDegrees(18));
-            pose.scale(.36f,.36f,.36f);
+            pose.mulPose(Axis.YP.rotationDegrees(belt?18:heart?0:-18));
+            float scale=belt?.36f:heart?.32f:.29f;
+            pose.scale(scale,scale,scale);
             Minecraft.getInstance().getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, light,
                     OverlayTexture.NO_OVERLAY, pose, buffers, slot.entity().level(), 0);
             pose.popPose();

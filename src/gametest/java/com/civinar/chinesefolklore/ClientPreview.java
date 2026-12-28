@@ -31,6 +31,8 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean RELICS = Boolean.getBoolean("folklore.relics");
+    private static final boolean KING = Boolean.getBoolean("folklore.king");
     private static final boolean PAPER = Boolean.getBoolean("folklore.paper");
     private static final boolean SPIRITS = Boolean.getBoolean("folklore.spirits");
     private static final boolean GRAVES = PAPER || SPIRITS || Boolean.getBoolean("folklore.graves");
@@ -205,12 +207,14 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(GRAVES ? Long.getLong("folklore.graveSeed",271230L) : 271228L,GRAVES || TEMPLE || SHRINE || MORTUARY && SURVEY,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(GRAVES || TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (RELICS && (ticks>=12 || mc.screen==null)) { RelicPreview.tick(mc,++ticks); return; }
+        if (KING && (ticks>=12 || mc.screen==null)) { KingPreview.tick(mc,++ticks); return; }
         if (PAPER && (ticks >= 12 || mc.screen == null)) { paper(mc); return; }
         if (SPIRITS && (ticks >= 12 || mc.screen == null)) { spirits(mc); return; }
         if (GRAVES && (ticks >= 12 || mc.screen == null)) { graves(mc); return; }
@@ -255,7 +259,7 @@ public final class ClientPreview {
             case 635 -> mc.stop();
         }
     }
-    private static void photo(Minecraft mc, String path) throws Exception {
+    static void photo(Minecraft mc, String path) throws Exception {
         try(var shot=Screenshot.takeScreenshot(mc.getMainRenderTarget())) { shot.writeToFile(new File(path)); }
         System.out.println("FOLKLORE_PREVIEW_OK "+path);
     }
@@ -664,17 +668,19 @@ public final class ClientPreview {
             case 310 -> press(mc,257,102);
             case 319,343 -> press(mc,220,173);
             case 334 -> press(mc,58,65);
-            case 383,402 -> press(mc,231,88);
+            case 383,402 -> press(mc,231,79);
             case 419 -> press(mc,119,43);
             case 436 -> press(mc,229,82);
             case 456,550 -> press(mc,45,43);
-            case 461 -> press(mc,234,179);
-            case 470,565 -> press(mc,228,135);
-            case 484 -> press(mc,164,135);
+            case 461 -> press(mc,234,147);
+            case 574 -> press(mc,234,181);
+            case 589 -> press(mc,170,181);
+            case 470,565 -> press(mc,228,113);
+            case 484 -> press(mc,164,113);
             case 505 -> press(mc,179,44);
             case 530 -> {
                 var d=((TaoistMenu)mc.player.containerMenu).data;
-                if (d.get(TaoistMenu.COUNT)!=3 || (mc.player.getPersistentData().getInt(ID+".pin") & 3)!=2)
+                if (d.get(TaoistMenu.COUNT)!=3 || (mc.player.getPersistentData().getInt(ID+".pin") & 15)!=2)
                     throw new IllegalStateException("Party or track sync failed");
                 expectedCoins=34+d.get(TaoistMenu.PAY)+24;
                 photo(mc,"return.png");
@@ -716,13 +722,19 @@ public final class ClientPreview {
         if (ticks==584) {
             var d=((TaoistMenu)mc.player.containerMenu).data;
             if (d.get(TaoistMenu.JOB+1)!=Commission.DONE || d.get(TaoistMenu.CASH)!=expectedCoins || d.get(TaoistMenu.COUNT)!=0
-                    || (mc.player.getPersistentData().getInt(ID+".pin") & 3)!=0) throw new IllegalStateException("Return payout");
+                    || (mc.player.getPersistentData().getInt(ID+".pin") & 15)!=0) throw new IllegalStateException("Return payout");
             System.out.println("FOLKLORE_RETURN_OK 34 + "+(expectedCoins-58)+" + 24 = "+expectedCoins);
             server.execute(() -> {
                 var p=server.getPlayerList().getPlayer(uuid);
                 if (p.getInventory().countItem(Pattern.WARD.scroll.get())!=1) throw new IllegalStateException("No gift");
                 Trade.give(p,Fuzhou.COIN.get(),64);
             });
+        }
+        if (ticks==599) {
+            var d=((TaoistMenu)mc.player.containerMenu).data;
+            if (d.get(TaoistMenu.JOB+3)!=Commission.ACTIVE || (mc.player.getPersistentData().getInt(ID+".pin")&15)!=4)
+                throw new IllegalStateException("King job and tracker");
+            System.out.println("FOLKLORE_KING_JOB_OK fourth row and pin");photo(mc,"king_commission.png");
         }
         if (ticks==604) press(mc,245,44);
         if (ticks==620) press(mc,67,177);

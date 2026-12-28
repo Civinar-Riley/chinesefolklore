@@ -1,0 +1,21 @@
+{
+  "result": {
+    "id": "chinese_folklore:coin_sword",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ccc",
+    "ccc",
+    " s "
+  ],
+  "key": {
+    "c": {
+      "item": "chinese_folklore:copper_coin"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  }
+}

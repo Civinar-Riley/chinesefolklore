@@ -1,0 +1,24 @@
+{
+  "result": {
+    "id": "chinese_folklore:peach_sword",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " p ",
+    " p ",
+    " sr"
+  ],
+  "key": {
+    "p": {
+      "item": "chinese_folklore:peach_planks"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "r": {
+      "item": "chinese_folklore:red_cord"
+    }
+  }
+}

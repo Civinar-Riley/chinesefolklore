@@ -1,0 +1,26 @@
+{
+  "name": "玉佩与护心镜",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peace_jade",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)模组原创 · 佩饰$()$(br2)钱袋系在腰带上，玉佩或护心镜放入「民俗饰品」槽。四件佩饰一次只能选一件。平安玉佩增加一颗心。招财玉佩在击杀敌对生物时有一成半概率多得一枚铜钱，尸王的随从除外。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "辟邪玉佩需要满瓶黑狗血，制成后返还空瓶。它能减免一成僵尸类伤害。护心镜可减免一成半志怪伤害。遇到致命一击保留一点生命，获得三秒抗性提升Ⅲ。二十分钟内无法再次护身，换镜也一样。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peace_jade",
+      "recipe2": "chinese_folklore:fortune_jade"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:warding_jade",
+      "recipe2": "chinese_folklore:heart_mirror"
+    }
+  ]
+}

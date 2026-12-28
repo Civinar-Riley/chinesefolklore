@@ -46,9 +46,9 @@ public final class RiceCrop extends CropBlock {
         }
 
         @Override public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-            if (!Sealing.zombie(target) || !target.isAlive()) return InteractionResult.PASS;
+            if (!(target instanceof CorpseKing) && !Sealing.zombie(target) || !target.isAlive()) return InteractionResult.PASS;
             if (!player.level().isClientSide && target.hurt(player.damageSources().playerAttack(player), 4)) {
-                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60));
+                if (!(target instanceof CorpseKing)) target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60));
                 stack.consume(1, player);
             }
             return InteractionResult.sidedSuccess(player.level().isClientSide);

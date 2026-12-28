@@ -1,0 +1,34 @@
+{
+  "name": "开光与照妖",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:bagua_mirror",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)模组原创 · 开光$()$(br2)法器与材料分格摆上供桌。潜行空手右键，选择「法器开光」，用「切换法器」选中目标。五秒后开光完成。桃木剑需朱砂一份、燃香一支。铜钱剑和八卦镜各需朱砂两份、燃香三支，另备镇尸符一张或灵墨一份。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "开光铜钱剑右键可追踪十格内最近的敌对僵尸或已显形的游魂。剑气跳过已封印者、赶尸队伍和正在治疗的僵尸村民。主手铜钱剑、副手八卦镜都开光时，潜行右键空气照妖，普通右键释放剑气。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "八卦镜开光后可照亮前方五格内的生物十五秒，揭穿纸人，令游魂显形。尸王震地、吐息、召唤时出现八角标记，照妖可打断。潜行右键墙壁悬镜，照射前方八格。游魂离开后仍显形五秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "开光桃木剑对僵尸额外造成六点伤害。再用两份尸王残甲、两份朱砂和一份金线在供桌上强化十秒，伤害加成提高到八点。耐久上限和剩余耐久翻倍，原名与附魔保留。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_sword",
+      "recipe2": "chinese_folklore:coin_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:bagua_mirror",
+      "recipe2": "chinese_folklore:gold_thread"
+    }
+  ]
+}

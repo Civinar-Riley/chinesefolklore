@@ -1,0 +1,8 @@
+{
+  "size": 1,
+  "order": 182,
+  "icon": "chinese_folklore:slot/ornament",
+  "validators": [
+    "curios:tag"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "result": {
+    "id": "chinese_folklore:warding_jade",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:peace_jade"
+    },
+    {
+      "item": "chinese_folklore:cinnabar"
+    },
+    {
+      "item": "chinese_folklore:cinnabar"
+    },
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "item": "chinese_folklore:black_dog_blood"
+      },
+      "subtracted": [
+        {
+          "type": "neoforge:components",
+          "items": "chinese_folklore:black_dog_blood",
+          "components": {
+            "chinese_folklore:blood_portions": 1
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "chinese_folklore:black_dog_blood",
+          "components": {
+            "chinese_folklore:blood_portions": 2
+          }
+        },
+        {
+          "type": "neoforge:components",
+          "items": "chinese_folklore:black_dog_blood",
+          "components": {
+            "chinese_folklore:blood_portions": 3
+          }
+        }
+      ]
+    }
+  ]
+}

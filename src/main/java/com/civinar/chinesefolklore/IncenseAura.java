@@ -68,15 +68,26 @@ public final class IncenseAura {
     private static final TagKey<EntityType<?>> WARD_TARGETS = TagKey.create(Registries.ENTITY_TYPE, ChineseFolklore.id("ward_targets"));
     @SubscribeEvent public static void join(EntityJoinLevelEvent event) {
         if (event.getLevel() instanceof ServerLevel world && event.getEntity() instanceof PathfinderMob mob
-                && (Sealing.zombie(mob) || mob.getType().is(WARD_TARGETS))
+                && !(mob instanceof CorpseKing) && (Sealing.zombie(mob) || mob instanceof WanderingGhost || mob.getType().is(WARD_TARGETS))
                 && mob.goalSelector.getAvailableGoals().stream().noneMatch(g -> g.getGoal() instanceof Avoid)) {
             mob.goalSelector.addGoal(0, new Avoid(mob, world));
         }
     }
     static int radius(BlockEntity source, PathfinderMob mob, long now) {
-        if (source.isRemoved() || Sealing.protectedTarget(mob)) return 0;
+        if (mob instanceof CorpseKing || source.isRemoved() || Sealing.protectedTarget(mob)) return 0;
+        if (source instanceof WallMirror.Mount mirror) return mirror.shinesOn(mob)?8:0;
         if (source instanceof IncenseEntity burner) return Sealing.zombie(mob) && burner.active(now) ? burner.radius() : 0;
         return mob.getType().is(WARD_TARGETS) ? 6 : 0;
+    }
+    static boolean illuminated(ServerLevel w,WanderingGhost ghost) {
+        var chunks=ACTIVE.get(w);
+        if (chunks==null) return false;
+        int x=ghost.getBlockX(), z=ghost.getBlockZ();
+        for (int cx=(x-8)>>4;cx<=(x+8)>>4;cx++) for (int cz=(z-8)>>4;cz<=(z+8)>>4;cz++) {
+            var sources=chunks.get(ChunkPos.asLong(cx,cz));
+            if (sources!=null) for (var source:sources) if (source instanceof WallMirror.Mount mirror && mirror.shinesOn(ghost)) return true;
+        }
+        return false;
     }
     static final class Avoid extends Goal {
         private final PathfinderMob mob;

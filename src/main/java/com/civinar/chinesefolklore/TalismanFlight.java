@@ -25,7 +25,7 @@ public final class TalismanFlight extends ThrowableItemProjectile {
     @Override protected Item getDefaultItem() { return SEAL.get(); }
     @Override protected double getDefaultGravity() { return .009; }
     @Override protected boolean canHitEntity(Entity e) {
-        return super.canHitEntity(e) && (getItem().is(BLAST.get()) ? e instanceof LivingEntity : Sealing.eligible(e));
+        return super.canHitEntity(e) && (getItem().is(BLAST.get()) ? e instanceof LivingEntity : e instanceof CorpseKing || Sealing.eligible(e));
     }
     @Override public void tick() {
         super.tick();
@@ -41,7 +41,7 @@ public final class TalismanFlight extends ThrowableItemProjectile {
         if (isRemoved() || !(level() instanceof ServerLevel world)) return;
         setPos(pos);
         if (getItem().is(BLAST.get())) detonate(world, pos);
-        else if (!(target instanceof LivingEntity living && Sealing.bind(living)) && recover) spawnAtLocation(getItem().copyWithCount(1));
+        else if (!(target instanceof LivingEntity living && Sealing.bind(living,getOwner() instanceof Player p?p:null)) && recover) spawnAtLocation(getItem().copyWithCount(1));
         discard();
     }
     private void detonate(ServerLevel world, Vec3 at) {

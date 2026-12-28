@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "chinese_folklore:corpse_king_head"
+    },
+    "title": {
+      "translate": "advancement.chinese_folklore.king_slayer"
+    },
+    "description": {
+      "translate": "advancement.chinese_folklore.king_slayer_desc"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "background": "minecraft:textures/block/deepslate_tiles.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

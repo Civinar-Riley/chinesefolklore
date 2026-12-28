@@ -1,0 +1,24 @@
+{
+  "name": "The Corpse King",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:king_armor_fragment",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Original encounter$()$(br2)Roughly one mortuary in four has a chained coffin. Sneak with an empty hand to peel its three seals, cut the chains with an iron axe or better, then confirm at the lid. Clear a three-block-high exit. The king wakes in three seconds."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Avoid dusty landing marks. At 65% health, dodge the cracked ring and green cone. The gold octagon means a blessed mirror can interrupt. At 30% the chains break. Dodge twice. Seals bind for 2s, followed by 15s of immunity."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Open the coffin, deal damage, bind, interrupt or cure a fighter to participate. If all fighters die or stay outside 64 blocks for a minute, the challenge resets. Retries are free until the first win. Summoned guards cannot be traded."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "After victory, wait three game days. At night, bring 8 residue, 4 seals, a full bottle of dog blood, 4 cinnabar and 32 coins. The 10s ritual takes payment at awakening, returns the bottle and starts a new cooldown. Defeat gives no refund."
+    }
+  ]
+}

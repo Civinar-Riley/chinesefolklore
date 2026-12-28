@@ -556,3 +556,12 @@ import spirits
 spirits.generate()
 import paper_dolls
 paper_dolls.generate()
+
+import king
+king.generate()
+
+import relics
+relics.generate()
+
+import ornaments
+ornaments.generate()

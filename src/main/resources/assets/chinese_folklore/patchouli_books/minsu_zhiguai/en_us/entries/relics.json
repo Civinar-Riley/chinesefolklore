@@ -1,0 +1,34 @@
+{
+  "name": "Blessing and Revelation",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:bagua_mirror",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Blessing$()$(br2)Place each tool and offering separately on an altar. Sneak empty-handed and use it. Select Bless and cycle tools. Peachwood needs 1 cinnabar and 1 lit stick. Coins and mirrors need 2 cinnabar and 3 sticks, plus a seal or spirit ink, respectively."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use the blessed coin sword to hit the closest hostile corpse or revealed ghost within 10 blocks. Sealed, escorted and curing targets are safe. With a blessed mirror in the other hand, sneak and use in the air to activate the mirror."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The blessed mirror lights a 5-block cone for 15s, exposing ghosts and paper dolls. Flash at the octagonal sign to stop the king’s quake, breath or summons. Sneak and use on a wall to cover 8 blocks. Ghosts stay revealed for 5s after leaving."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Blessing raises the peachwood bonus against corpses to 6. Temper it for 10s with 2 armor fragments, 2 cinnabar and 1 gold thread. The bonus becomes 8. Remaining and maximum durability double. Names and enchantments stay."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_sword",
+      "recipe2": "chinese_folklore:coin_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:bagua_mirror",
+      "recipe2": "chinese_folklore:gold_thread"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,lit=false": {
+      "model": "chinese_folklore:block/wall_mirror",
+      "y": 0
+    },
+    "facing=north,lit=true": {
+      "model": "chinese_folklore:block/wall_mirror_blessed",
+      "y": 0
+    },
+    "facing=east,lit=false": {
+      "model": "chinese_folklore:block/wall_mirror",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "chinese_folklore:block/wall_mirror_blessed",
+      "y": 90
+    },
+    "facing=south,lit=false": {
+      "model": "chinese_folklore:block/wall_mirror",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "chinese_folklore:block/wall_mirror_blessed",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "chinese_folklore:block/wall_mirror",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "chinese_folklore:block/wall_mirror_blessed",
+      "y": 270
+    }
+  }
+}

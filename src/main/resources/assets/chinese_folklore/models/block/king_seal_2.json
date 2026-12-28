@@ -1,0 +1,31 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "paper": "chinese_folklore:block/coffin_seal1"
+  },
+  "elements": [
+    {
+      "from": [
+        10.2,
+        15.5,
+        3.6
+      ],
+      "to": [
+        13.8,
+        15.58,
+        13.7
+      ],
+      "faces": {
+        "up": {
+          "texture": "#paper",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -128,7 +128,8 @@ final class WanderingGhost extends Monster {
     void release(RitualMenu menu) {
         if (ritual==menu) {
             ritual=null;
-            updateAppearance(level().getGameTime());
+            if (level() instanceof ServerLevel w && IncenseAura.illuminated(w,this)) reveal(100);
+            else updateAppearance(level().getGameTime());
         }
     }
     @Override protected boolean isImmobile() { return ritual!=null || super.isImmobile(); }
@@ -136,7 +137,8 @@ final class WanderingGhost extends Monster {
     @Override public void tick() {
         if (!level().isClientSide) {
             if (ritual!=null && !ritual.holds(this)) ritual=null;
-            updateAppearance(level().getGameTime());
+            if (level() instanceof ServerLevel w && IncenseAura.illuminated(w,this)) reveal(100);
+            else updateAppearance(level().getGameTime());
             if (ritual!=null) Sealing.stop(this);
         }
         super.tick();

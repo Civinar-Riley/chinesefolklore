@@ -12,6 +12,7 @@ record ReturnRite(List<UUID> members, int coins) {
     static final String FIRST=ID+".firstEscort";
     static final ReturnRite NONE=new ReturnRite(List.of(),0);
     static boolean allowed(Mob mob) {
+        if (mob instanceof CorpseKing || mob.getPersistentData().getBoolean(Escort.SUMMON)) return false;
         var spawn=mob.getSpawnType();
         if (spawn==MobSpawnType.NATURAL) return true;
         if (spawn!=null && spawn!=MobSpawnType.STRUCTURE) return false;

@@ -2,546 +2,9 @@
   "multipart": [
     {
       "when": {
-        "head": "true",
-        "open": "true",
-        "facing": "north",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head_open",
-        "x": 0,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "true",
-        "facing": "north",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head_open",
-        "x": 270,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "true",
-        "facing": "east",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head_open",
-        "x": 0,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "true",
-        "facing": "east",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head_open",
-        "x": 270,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "true",
-        "facing": "south",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head_open",
-        "x": 0,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "true",
-        "facing": "south",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head_open",
-        "x": 270,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "true",
-        "facing": "west",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head_open",
-        "x": 0,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "true",
-        "facing": "west",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head_open",
-        "x": 270,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head",
-        "x": 0,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
         "facing": "north",
         "upright": "false",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 0,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "false",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
-        "x": 0,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head",
-        "x": 270,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "true",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 270,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "true",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
-        "x": 270,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head",
-        "x": 0,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "false",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 0,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "false",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
-        "x": 0,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head",
-        "x": 270,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "true",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 270,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "true",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
-        "x": 270,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head",
-        "x": 0,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "false",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 0,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "false",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
-        "x": 0,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head",
-        "x": 270,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "true",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 270,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "true",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
-        "x": 270,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head",
-        "x": 0,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "false",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 0,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "false",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
-        "x": 0,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_head",
-        "x": 270,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "true",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 270,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "true",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
-        "x": 270,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "true",
-        "facing": "north",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_foot_open",
-        "x": 0,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "true",
-        "facing": "north",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_foot_open",
-        "x": 270,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "true",
-        "facing": "east",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_foot_open",
-        "x": 0,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "true",
-        "facing": "east",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_foot_open",
-        "x": 270,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "true",
-        "facing": "south",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_foot_open",
-        "x": 0,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "true",
-        "facing": "south",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_foot_open",
-        "x": 270,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "true",
-        "facing": "west",
-        "upright": "false"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_foot_open",
-        "x": 0,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "true",
-        "facing": "west",
-        "upright": "true"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/chained_coffin_foot_open",
-        "x": 270,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "false",
-        "open": "false",
-        "facing": "north",
-        "upright": "false"
+        "head": "false"
       },
       "apply": {
         "model": "chinese_folklore:block/chained_coffin_foot",
@@ -551,10 +14,117 @@
     },
     {
       "when": {
-        "head": "false",
-        "open": "false",
         "facing": "north",
-        "upright": "true"
+        "upright": "false",
+        "head": "false",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "false",
+        "head": "false",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "false",
+        "head": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "false",
+        "head": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "false",
+        "head": "true",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "0|1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_0",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_1",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_2",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "true",
+        "head": "false"
       },
       "apply": {
         "model": "chinese_folklore:block/chained_coffin_foot",
@@ -564,10 +134,117 @@
     },
     {
       "when": {
+        "facing": "north",
+        "upright": "true",
         "head": "false",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "true",
+        "head": "false",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "true",
+        "head": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "true",
+        "head": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "true",
+        "head": "true",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "true",
+        "head": "true",
         "open": "false",
+        "seal": "0|1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_0",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_1",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_2",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
         "facing": "east",
-        "upright": "false"
+        "upright": "false",
+        "head": "false"
       },
       "apply": {
         "model": "chinese_folklore:block/chained_coffin_foot",
@@ -577,10 +254,117 @@
     },
     {
       "when": {
-        "head": "false",
-        "open": "false",
         "facing": "east",
-        "upright": "true"
+        "upright": "false",
+        "head": "false",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "false",
+        "head": "false",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "false",
+        "head": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "false",
+        "head": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "false",
+        "head": "true",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "0|1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_0",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_1",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_2",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "true",
+        "head": "false"
       },
       "apply": {
         "model": "chinese_folklore:block/chained_coffin_foot",
@@ -590,10 +374,117 @@
     },
     {
       "when": {
+        "facing": "east",
+        "upright": "true",
         "head": "false",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "true",
+        "head": "false",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "true",
+        "head": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "true",
+        "head": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "true",
+        "head": "true",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "true",
+        "head": "true",
         "open": "false",
+        "seal": "0|1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_0",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_1",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_2",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
         "facing": "south",
-        "upright": "false"
+        "upright": "false",
+        "head": "false"
       },
       "apply": {
         "model": "chinese_folklore:block/chained_coffin_foot",
@@ -603,10 +494,117 @@
     },
     {
       "when": {
-        "head": "false",
-        "open": "false",
         "facing": "south",
-        "upright": "true"
+        "upright": "false",
+        "head": "false",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "false",
+        "head": "false",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "false",
+        "head": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "false",
+        "head": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "false",
+        "head": "true",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "0|1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_0",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_1",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_2",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "true",
+        "head": "false"
       },
       "apply": {
         "model": "chinese_folklore:block/chained_coffin_foot",
@@ -616,10 +614,117 @@
     },
     {
       "when": {
+        "facing": "south",
+        "upright": "true",
         "head": "false",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "true",
+        "head": "false",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "true",
+        "head": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "true",
+        "head": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "true",
+        "head": "true",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "true",
+        "head": "true",
         "open": "false",
+        "seal": "0|1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_0",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_1",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_2",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
         "facing": "west",
-        "upright": "false"
+        "upright": "false",
+        "head": "false"
       },
       "apply": {
         "model": "chinese_folklore:block/chained_coffin_foot",
@@ -629,13 +734,228 @@
     },
     {
       "when": {
-        "head": "false",
-        "open": "false",
         "facing": "west",
-        "upright": "true"
+        "upright": "false",
+        "head": "false",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "false",
+        "head": "false",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "false",
+        "head": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "false",
+        "head": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "false",
+        "head": "true",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "0|1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_0",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_1",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "false",
+        "head": "true",
+        "open": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_2",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "false"
       },
       "apply": {
         "model": "chinese_folklore:block/chained_coffin_foot",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "false",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "false",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_foot_open",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "true",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "true",
+        "open": "true",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chained_coffin_head_open",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "0|1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_0",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "1|2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_1",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "upright": "true",
+        "head": "true",
+        "open": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/king_seal_2",
         "x": 270,
         "y": 270
       }

@@ -45,7 +45,7 @@ final class Fuzhou {
         @Override public boolean isEnchantable(ItemStack stack) { return false; }
     });
     static final DeferredItem<Item> CHICKEN_BLOOD = ITEMS.registerSimpleItem("chicken_blood", new Item.Properties().craftRemainder(Items.GLASS_BOTTLE));
-    static final DeferredItem<Item> DOG_BLOOD = ITEMS.register("black_dog_blood", () -> new Item(new Item.Properties()) {
+    static final DeferredItem<Item> DOG_BLOOD = ITEMS.register("black_dog_blood", () -> new Item(new Item.Properties().craftRemainder(Items.GLASS_BOTTLE)) {
         @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
             lines.add(msg("portions", portions(stack)));
         }
