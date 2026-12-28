@@ -31,6 +31,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean SHRINE = Boolean.getBoolean("folklore.shrine");
     private static final boolean MORTUARY = Boolean.getBoolean("folklore.mortuary");
     private static final boolean ESCORT = Boolean.getBoolean("folklore.escort");
     private static final boolean WORKSHOP = Boolean.getBoolean("folklore.workshop");
@@ -201,11 +202,12 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
             var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,MORTUARY && SURVEY,false),
-                    registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
+            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,SHRINE || MORTUARY && SURVEY,false),
+                    registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (SHRINE && (ticks >= 12 || mc.screen == null)) { shrine(mc); return; }
         if (Boolean.getBoolean("folklore.economy") && (ticks >= 12 || mc.screen == null)) { economy(mc); return; }
         if(MORTUARY && mc.screen==null) { mortuary(mc); return; }
         if(ESCORT && (ticks>=100 || mc.screen==null)) { escort(mc); return; }
@@ -248,6 +250,109 @@ public final class ClientPreview {
     private static void photo(Minecraft mc, String path) throws Exception {
         try(var shot=Screenshot.takeScreenshot(mc.getMainRenderTarget())) { shot.writeToFile(new File(path)); }
         System.out.println("FOLKLORE_PREVIEW_OK "+path);
+    }
+    private static volatile boolean clueVerified;
+    private static int waitTicks;
+    private static Direction front;
+    private static void shrine(Minecraft mc) throws Exception {
+        var server = mc.getSingleplayerServer();
+        var uuid = mc.player.getUUID();
+        if (++ticks == 12) server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(uuid);
+            var w = p.serverLevel();
+            w.setDayTime(10800);
+            p.setGameMode(GameType.SPECTATOR);
+            var holder = w.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolder(id("earth_shrine")).orElseThrow();
+            var result = w.getChunkSource().getGenerator().findNearestMapStructure(w, HolderSet.direct(holder), new BlockPos(64,80,-192), 10, false);
+            if (result == null) throw new IllegalStateException("no natural shrine");
+            var start = w.getChunkAt(result.getFirst()).getStartForStructure(holder.value());
+            var bounds = start.getPieces().getFirst().getBoundingBox();
+            var pos = BlockPos.betweenClosedStream(bounds).filter(at -> w.getBlockState(at).is(Shrine.TABLET.get()))
+                    .findFirst().orElseThrow().immutable();
+            front = w.getBlockState(pos).getValue(Shrine.FACE);
+            var ding = (IncenseEntity)w.getBlockEntity(pos.relative(front).below());
+            if (ding == null || ding.ashes() != 1 || ding.insert() != null || !ding.ignite(w)) throw new IllegalStateException("shrine ding");
+            long before = System.nanoTime();
+            ShrineClue.award(w, p, pos, direction -> {
+                var knowledge = Handbook.knowledge(p);
+                if (direction < 0 || !knowledge.contains("mortuaryClue") || knowledge.contains("pendingShrineClues"))
+                    throw new IllegalStateException("no mortuary clue");
+                var clue = BlockPos.of(knowledge.getLong("mortuaryClue"));
+                if (direction != Shrine.bearing(pos,clue)) throw new IllegalStateException("wrong bearing");
+                long elapsed = (System.nanoTime()-before)/1_000_000;
+                var court = w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id("mortuary"));
+                var destination = w.getChunkAt(clue).getStartForStructure(court);
+                if (destination == null || !destination.isValid()) throw new IllegalStateException("false clue");
+                System.out.println("FOLKLORE_SHRINE_NATURAL seed="+w.getSeed()+" bounds="+bounds+" tablet="+pos+" front="+front
+                        +" clue="+clue+" bearing="+Shrine.bearing(pos,clue)+" elapsed_ms="+elapsed);
+                clueVerified = true;
+            });
+            base = pos;
+            var offset = BlockPos.ZERO.relative(front, 9).relative(front.getClockWise(), 6);
+            view(p, .5+offset.getX(), 11.8, .5+offset.getZ(), front.toYRot()+213.7f, 48);
+        });
+        if (ticks == 13 && !clueVerified) {
+            if (++waitTicks > 1200) throw new IllegalStateException("clue timeout");
+            ticks--;
+            return;
+        }
+        if (ticks == 174) photo(mc, "shrine.png");
+        if (ticks == 175) mc.options.fov().set(88);
+        if (ticks == 175) server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(uuid);
+            var offset = BlockPos.ZERO.relative(front, 7);
+            view(p, .5+offset.getX(), .75, .5+offset.getZ(), front.toYRot()+180, 0);
+        });
+        if (ticks == 206) photo(mc, "facade.png");
+        if (ticks == 207) mc.options.fov().set(62);
+        if (ticks == 207) server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(uuid);
+            p.serverLevel().setDayTime(12400);
+            var offset = BlockPos.ZERO.relative(front, 5);
+            view(p, .5+offset.getX(), -.8, .5+offset.getZ(), front.toYRot()+180, 3);
+        });
+        if (ticks == 246) photo(mc, "tablet.png");
+        if (ticks == 250) server.execute(() -> {
+            var p = server.getPlayerList().getPlayer(uuid);
+            var w = p.serverLevel();
+            p.setGameMode(GameType.SURVIVAL);
+            p.getInventory().setItem(1, new ItemStack(Fuzhou.COIN.get(),12));
+            p.getInventory().setItem(2, new ItemStack(Economy.MANTOU.get(),3));
+            p.getInventory().setItem(3, new ItemStack(Economy.RICE_BOWL.get()));
+            p.getInventory().setItem(4, new ItemStack(Economy.DUMPLING.get(),4));
+            w.getBlockState(base).useWithoutItem(w,p,new net.minecraft.world.phys.BlockHitResult(base.getCenter(),front,base,false));
+        });
+        if (ticks == 275) {
+            var screen = (ShrineScreen)mc.screen;
+            screen.mouseClicked(screen.getGuiLeft()+165,screen.getGuiTop()+15,0);
+            screen.mouseClicked(screen.getGuiLeft()+158,screen.getGuiTop()+120,0);
+        }
+        if (ticks == 295) {
+            var screen = (ShrineScreen)mc.screen;
+            var m = screen.getMenu();
+            if (!m.ready() || m.data.get(ShrineMenu.KNOWN) != 1 || m.data.get(ShrineMenu.CHOICE) != 2) throw new IllegalStateException("shrine sync");
+            photo(mc,"offering.png");
+            screen.mouseClicked(screen.getGuiLeft()+190,screen.getGuiTop()+197,0);
+        }
+        if (ticks == 435) {
+            var m = (ShrineMenu)mc.player.containerMenu;
+            if (m.data.get(ShrineMenu.BALANCE) != 8 || m.data.get(ShrineMenu.LIT) != 0 || !mc.player.hasEffect(Prayer.SHRINE)
+                    || mc.player.getInventory().countItem(Items.BOWL) != 1) throw new IllegalStateException("shrine settlement");
+            System.out.println("FOLKLORE_SHRINE_OK 12 -> 8, returned bowl, blessing active");
+            mc.player.closeContainer();
+            server.execute(() -> {
+                var p = server.getPlayerList().getPlayer(uuid);
+                var w = p.serverLevel();
+                p.setGameMode(GameType.SPECTATOR);
+                var wall = base.relative(front.getClockWise());
+                var ward = HouseWard.POSTED.get().defaultBlockState().setValue(HouseWard.FACE, front);
+                w.setBlock(wall.above(),ward,3);
+                var offset = BlockPos.ZERO.relative(front, 3).relative(front.getClockWise());
+                view(p,.5+offset.getX(),-.25,.5+offset.getZ(),front.toYRot()+193,5);
+            });
+        }
+        if (ticks == 493) photo(mc, "ward.png");
+        if (ticks == 500) mc.stop();
     }
     private static void economy(Minecraft mc) throws Exception {
         var server=mc.getSingleplayerServer();

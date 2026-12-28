@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:glutinous_rice"
+    },
+    {
+      "item": "chinese_folklore:glutinous_rice"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:sticky_rice_bowl",
+    "count": 1
+  }
+}

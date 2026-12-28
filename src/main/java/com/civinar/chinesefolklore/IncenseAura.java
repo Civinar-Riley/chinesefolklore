@@ -3,12 +3,13 @@ package com.civinar.chinesefolklore;
 import java.util.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.tags.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
@@ -24,13 +25,13 @@ public final class IncenseAura {
     static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, ChineseFolklore.ID);
     static final DeferredHolder<MobEffect, MobEffect> CALM = EFFECTS.register("calm", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xbcd4a4) {});
     private static final String NEXT_HEAL = "chinese_folklore.next_heal";
-    private static final Map<ServerLevel, Map<Long, Set<IncenseEntity>>> ACTIVE = new IdentityHashMap<>();
+    private static final Map<ServerLevel, Map<Long, Set<BlockEntity>>> ACTIVE = new IdentityHashMap<>();
 
-    static void track(ServerLevel level, IncenseEntity source) {
+    static void track(ServerLevel level, BlockEntity source) {
         ACTIVE.computeIfAbsent(level, k -> new HashMap<>()).computeIfAbsent(
                 ChunkPos.asLong(source.getBlockPos()), k -> new HashSet<>()).add(source);
     }
-    static void forget(IncenseEntity source) {
+    static void forget(BlockEntity source) {
         if (!(source.getLevel() instanceof ServerLevel level)) return;
         var chunks = ACTIVE.get(level);
         if (chunks == null) return;
@@ -64,31 +65,39 @@ public final class IncenseAura {
             }
         }
     }
+    private static final TagKey<EntityType<?>> WARD_TARGETS = TagKey.create(Registries.ENTITY_TYPE, ChineseFolklore.id("ward_targets"));
     @SubscribeEvent public static void join(EntityJoinLevelEvent event) {
-        if (event.getLevel() instanceof ServerLevel world && event.getEntity() instanceof Zombie z
-                && z.goalSelector.getAvailableGoals().stream().noneMatch(g -> g.getGoal() instanceof AvoidIncense)) {
-            z.goalSelector.addGoal(0, new AvoidIncense(z, world));
+        if (event.getLevel() instanceof ServerLevel world && event.getEntity() instanceof PathfinderMob mob
+                && (Sealing.zombie(mob) || mob.getType().is(WARD_TARGETS))
+                && mob.goalSelector.getAvailableGoals().stream().noneMatch(g -> g.getGoal() instanceof Avoid)) {
+            mob.goalSelector.addGoal(0, new Avoid(mob, world));
         }
     }
-    private static final class AvoidIncense extends Goal {
-        private final Zombie zombie;
+    static int radius(BlockEntity source, PathfinderMob mob, long now) {
+        if (source.isRemoved() || Sealing.protectedTarget(mob)) return 0;
+        if (source instanceof IncenseEntity burner) return Sealing.zombie(mob) && burner.active(now) ? burner.radius() : 0;
+        return mob.getType().is(WARD_TARGETS) ? 6 : 0;
+    }
+    static final class Avoid extends Goal {
+        private final PathfinderMob mob;
         private final ServerLevel world;
-        private IncenseEntity source;
-        AvoidIncense(Zombie zombie, ServerLevel world) {
-            this.zombie = zombie;
+        private BlockEntity source;
+        Avoid(PathfinderMob mob, ServerLevel world) {
+            this.mob = mob;
             this.world = world;
             setFlags(EnumSet.of(Flag.MOVE));
         }
         @Override public boolean canUse() {
             var chunks = ACTIVE.get(world);
             if (chunks == null) return false;
-            int x = zombie.getBlockX(), z = zombie.getBlockZ();
+            int x = mob.getBlockX(), z = mob.getBlockZ();
             for (int cx = (x - 9) >> 4; cx <= (x + 9) >> 4; cx++) {
                 for (int cz = (z - 9) >> 4; cz <= (z + 9) >> 4; cz++) {
                     var sources = chunks.get(ChunkPos.asLong(cx, cz));
                     if (sources == null) continue;
                     for (var candidate : sources) {
-                        if (candidate.active(world.getGameTime()) && candidate.getBlockPos().closerToCenterThan(zombie.position(), candidate.radius() + .5)) {
+                        int r = radius(candidate, mob, world.getGameTime());
+                        if (r > 0 && mob.distanceToSqr(candidate.getBlockPos().getCenter()) <= r * r) {
                             source = candidate;
                             return true;
                         }
@@ -98,17 +107,18 @@ public final class IncenseAura {
             return false;
         }
         @Override public boolean canContinueToUse() {
-            return source.active(world.getGameTime()) && source.getBlockPos().closerToCenterThan(zombie.position(), source.radius() + 1.5);
+            int r = radius(source, mob, world.getGameTime());
+            return r > 0 && source.getBlockPos().closerToCenterThan(mob.position(), r + 1.5);
         }
-        @Override public void start() { zombie.getNavigation().stop(); flee(); }
-        @Override public void tick() { if (zombie.getNavigation().isDone() && zombie.tickCount % 10 == 0) flee(); }
+        @Override public void start() { mob.getNavigation().stop(); flee(); }
+        @Override public void tick() { if (mob.getNavigation().isDone() && mob.tickCount % 10 == 0) flee(); }
         private void flee() {
             Vec3 origin = source.getBlockPos().getCenter();
-            Vec3 away = DefaultRandomPos.getPosAway(zombie, 10, 4, origin);
-            if (away != null && away.distanceToSqr(origin) > zombie.distanceToSqr(origin)) {
-                zombie.getNavigation().moveTo(away.x, away.y, away.z, 1.1);
+            Vec3 away = DefaultRandomPos.getPosAway(mob, 10, 4, origin);
+            if (away != null && away.distanceToSqr(origin) > mob.distanceToSqr(origin)) {
+                mob.getNavigation().moveTo(away.x, away.y, away.z, 1.1);
             }
         }
-        @Override public void stop() { source = null; zombie.getNavigation().stop(); }
+        @Override public void stop() { source = null; mob.getNavigation().stop(); }
     }
 }

@@ -543,3 +543,5 @@ import mortuary
 mortuary.generate()
 import economy
 economy.generate()
+import shrine
+shrine.generate()

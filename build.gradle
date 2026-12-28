@@ -8,7 +8,7 @@ plugins {
 }
 
 group = 'com.civinar.chinesefolklore'
-version = '0.4.0-alpha.1'
+version = '0.4.0-alpha.2'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 def testing = providers.gradleProperty('gameTests').isPresent()
@@ -23,6 +23,7 @@ neoForge {
             client()
             if (testing) {
                 systemProperty 'folklore.preview', 'true'
+                if (project.hasProperty('shrine')) systemProperty 'folklore.shrine', 'true'
                 if (project.hasProperty('economy')) systemProperty 'folklore.economy', 'true'
                 if (project.hasProperty('survey')) systemProperty 'folklore.survey', 'true'
                 if (project.hasProperty('mortuary')) systemProperty 'folklore.mortuary', 'true'

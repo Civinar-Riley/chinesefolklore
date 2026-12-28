@@ -1,0 +1,22 @@
+{
+  "name": "Earth Shrines",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:house_ward",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Look for a tiled shrine in a forest or on the plains. Light incense in the ding. Use the tablet empty-handed and pray for five seconds. One lit stick and four coins prevent new infections for 20 minutes.$(br2)Offer a bun, rice or dumpling for a 30% chance of a mortuary clue. Food is spent either way. Rice returns a bowl."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:sticky_rice_bowl",
+      "recipe2": "chinese_folklore:dumpling"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:house_ward",
+      "text": "Study the pattern at the tablet for free. Trace it at a talisman table with peach planks.$(br2)Sneak and use on a solid wall or floor to repel zombies within six blocks. Sealed, escorted and curing zombies may pass. Sneak and use empty-handed to reclaim."
+    }
+  ]
+}

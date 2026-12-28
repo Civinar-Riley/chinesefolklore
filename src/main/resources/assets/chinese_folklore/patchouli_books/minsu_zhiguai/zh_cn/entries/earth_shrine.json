@@ -1,0 +1,22 @@
+{
+  "name": "土地庙与镇宅符",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:house_ward",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在平原、林间寻找小巧的灰瓦土地庙。将香插进神位前的圆鼎，用打火石点燃。空手右键神位，确认后等五秒。消耗一支燃香和四枚铜钱，可免于新染尸毒二十分钟。原有尸毒仍需驱除。$(br2)可另献一份馒头、糯米饭或饺子。有三成机会获得附近义庄的方位。未得线索仍会消耗供品，糯米饭会返碗。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:sticky_rice_bowl",
+      "recipe2": "chinese_folklore:dumpling"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:house_ward",
+      "text": "在神位界面右上角观摩镇宅符图样，不需上香。回到制符台，以桃木木板作辅料，描完底稿即可制符。$(br2)潜行持符右键坚固墙面或地面，驱避六格内的僵尸。已封印、正在赶尸或治疗中的目标可以通过。潜行空手右键揭下回收。"
+    }
+  ]
+}

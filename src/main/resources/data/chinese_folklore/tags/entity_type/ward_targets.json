@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#chinese_folklore:zombie_like",
+    {
+      "id": "chinese_folklore:hostile_paper_doll",
+      "required": false
+    }
+  ]
+}

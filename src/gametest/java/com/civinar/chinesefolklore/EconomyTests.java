@@ -34,7 +34,7 @@ public class EconomyTests {
     }
     private static void run(Mint mint,int ticks) { for (int t=0;t<ticks;t++) mint.tick(); }
     private static ItemStack coins(int n) { return new ItemStack(COIN.get(),n); }
-    private static ItemStack wear(GameTestHelper h,Player p) {
+    static ItemStack wear(GameTestHelper h,Player p) {
         var inv=CuriosApi.getCuriosInventory(p).orElseThrow();
         var belt=inv.getStacksHandler("belt").orElseThrow().getStacks();
         h.assertTrue(belt.isItemValid(0,new ItemStack(POUCH.get())),"belt rejected pouch");

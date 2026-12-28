@@ -247,7 +247,7 @@ class Court:
         name=name if ':' in name else M+name
         self.blocks[x,y,z]=(name,tuple((k,str(v).lower()) for k,v in props.items()),tag)
 
-    def save(self, name):
+    def save(self, name, folder='mortuary', height=15):
         palette={}; blocks=[]
         for pos,(item,props,tag) in self.blocks.items():
             index=palette.setdefault((item,props),len(palette))
@@ -255,8 +255,8 @@ class Court:
             if tag: b['nbt']=tag
             blocks.append(b)
         states=[dict(Name=k,Properties=dict(v)) if v else dict(Name=k) for k,v in palette]
-        root=dict(DataVersion=3955,size=[self.width,15,self.depth],palette=states,blocks=blocks,entities=[])
-        path=D/f'structure/mortuary/{name}.nbt'
+        root=dict(DataVersion=3955,size=[self.width,height,self.depth],palette=states,blocks=blocks,entities=[])
+        path=D/f'structure/{folder}/{name}.nbt'
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(gzip.compress(b'\x0a\0\0'+nbt(root)[1],mtime=0))
 

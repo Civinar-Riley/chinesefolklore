@@ -1,0 +1,9 @@
+{
+  "type": "chinese_folklore:fuzhou_crafting",
+  "catalyst": {
+    "item": "chinese_folklore:peach_planks"
+  },
+  "result": {
+    "id": "chinese_folklore:house_ward"
+  }
+}

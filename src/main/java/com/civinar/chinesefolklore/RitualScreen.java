@@ -20,7 +20,10 @@ import net.neoforged.neoforge.client.event.*;
 
 @EventBusSubscriber(modid=ChineseFolklore.ID,value=Dist.CLIENT)
 public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
-    @SubscribeEvent public static void screens(RegisterMenuScreensEvent e) { e.register(Rites.MENU.get(),RitualScreen::new); }
+    @SubscribeEvent public static void screens(RegisterMenuScreensEvent e) {
+        e.register(Rites.MENU.get(),RitualScreen::new);
+        e.register(Shrine.MENU.get(),ShrineScreen::new);
+    }
     @SubscribeEvent public static void setup(FMLClientSetupEvent e) {
         e.enqueueWork(()->ItemProperties.register(Rites.BELL.get(),ChineseFolklore.id("blessed"),
                 (stack,world,user,seed)->EscortBell.blessed(stack)?1:0));

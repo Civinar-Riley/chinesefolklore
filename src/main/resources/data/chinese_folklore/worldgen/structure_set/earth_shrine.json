@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "chinese_folklore:earth_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 20,
+    "separation": 9,
+    "salt": 271228517,
+    "exclusion_zone": {
+      "other_set": "chinese_folklore:mortuary",
+      "chunk_count": 3
+    }
+  }
+}

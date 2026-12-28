@@ -28,7 +28,7 @@ public final class CorpsePoison {
     static void infect(Player p) {
         if (!POISON_ENABLED.get() || p.isSpectator() || p.isCreative()) return;
         var effect = p.getEffect(POISON);
-        if (effect != null && effect.getAmplifier() >= 2) return;
+        if (effect == null ? p.hasEffect(Prayer.SHRINE) : effect.getAmplifier() >= 2) return;
         stage(p, effect == null ? 0 : effect.getAmplifier()+1, p.level().getGameTime() + STAGE_SECONDS.get()*20L);
     }
     private static void stage(Player p, int amp, long end) {

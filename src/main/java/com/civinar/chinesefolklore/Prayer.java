@@ -19,7 +19,15 @@ public final class Prayer {
     private static final TagKey<EntityType<?>> SPIRITS = TagKey.create(Registries.ENTITY_TYPE, id("supernatural"));
     static final DeferredHolder<MobEffect, MobEffect> PROTECTION = IncenseAura.EFFECTS.register("prayer",
             () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xe7b854) {});
+    static final int SHRINE_DURATION = 24000;
+    private static final String SHRINE_UNTIL = ID + ".shrineUntil";
+    static final DeferredHolder<MobEffect, MobEffect> SHRINE = IncenseAura.EFFECTS.register("shrine_blessing",
+            () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0x67c9a6) {});
     static void register() {}
+    static void bless(Player p) {
+        p.getPersistentData().putLong(SHRINE_UNTIL, p.level().getGameTime() + SHRINE_DURATION);
+        p.addEffect(new MobEffectInstance(SHRINE, SHRINE_DURATION, 0, false, false, true));
+    }
     static void grant(Player p) {
         p.getPersistentData().putLong(UNTIL, p.level().getGameTime() + DURATION);
         p.addEffect(new MobEffectInstance(PROTECTION, DURATION, 0, false, false, true));
@@ -27,10 +35,16 @@ public final class Prayer {
     // Reconcile the visible countdown with world time after a disconnect.
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent event) {
         var p = event.getEntity();
-        if (!p.hasEffect(PROTECTION) || !p.getPersistentData().contains(UNTIL)) return;
-        long left = p.getPersistentData().getLong(UNTIL) - p.level().getGameTime();
-        p.removeEffect(PROTECTION);
-        if (left > 0) p.addEffect(new MobEffectInstance(PROTECTION, (int)Math.min(left, DURATION), 0, false, false, true));
+        reconcile(p, PROTECTION, UNTIL, DURATION);
+        reconcile(p, SHRINE, SHRINE_UNTIL, SHRINE_DURATION);
+    }
+    private static void reconcile(Player p, DeferredHolder<MobEffect, MobEffect> effect, String key, int duration) {
+        var data = p.getPersistentData();
+        if (!p.hasEffect(effect) || !data.contains(key)) return;
+        long left = data.getLong(key) - p.level().getGameTime();
+        p.removeEffect(effect);
+        if (left > 0) p.addEffect(new MobEffectInstance(effect, (int)Math.min(left, duration), 0, false, false, true));
+        else data.remove(key);
     }
     @SubscribeEvent public static void protect(LivingDamageEvent.Pre event) {
         var attacker = event.getSource().getEntity();

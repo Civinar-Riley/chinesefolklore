@@ -1,0 +1,31 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "chinese_folklore:block/house_ward"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        1,
+        15.65
+      ],
+      "to": [
+        11,
+        15,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#particle",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

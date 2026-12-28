@@ -17,6 +17,10 @@ import net.neoforged.neoforge.registries.*;
 final class Economy {
     static final DeferredItem<Item> MANTOU = ITEMS.registerSimpleItem("mantou", new Item.Properties().food(
             new FoodProperties.Builder().nutrition(5).saturationModifier(.6f).build()));
+    static final DeferredItem<Item> RICE_BOWL = ITEMS.registerSimpleItem("sticky_rice_bowl", new Item.Properties().stacksTo(1).food(
+            new FoodProperties.Builder().nutrition(5).saturationModifier(.6f).usingConvertsTo(Items.BOWL).build()));
+    static final DeferredItem<Item> DUMPLING = ITEMS.registerSimpleItem("dumpling", new Item.Properties().food(
+            new FoodProperties.Builder().nutrition(6).saturationModifier(.6f).build()));
     static final DeferredItem<Item> MOLD = ITEMS.register("coin_mold", () -> new Item(new Item.Properties().durability(256)) {
         @Override public boolean isValidRepairItem(ItemStack mold, ItemStack repair) { return repair.is(Items.IRON_INGOT); }
         @Override public boolean isEnchantable(ItemStack stack) { return false; }

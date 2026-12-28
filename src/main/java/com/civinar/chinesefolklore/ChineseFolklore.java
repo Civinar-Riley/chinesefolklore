@@ -136,6 +136,8 @@ public final class ChineseFolklore {
         Economy.register(bus);
         CoffinBlock.register();
         Revelation.register();
+        Shrine.register();
+        HouseWard.register();
         BLOCKS.register("old_paper",OldPaper::new);
         EscortBell.SOUNDS.register(bus);
         woodwork();
