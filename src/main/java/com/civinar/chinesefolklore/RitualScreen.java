@@ -74,7 +74,27 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
             g.drawWordWrap(font,msg("layout_hint"),15,154,222,DARK);
             return;
         }
-        for (int i=0;i<3;i++) button(g,13+i*76,30,74,msg("rite"+i),d.get(0)==i?RED:WOOD);
+        for (int i=0;i<4;i++) button(g,10+i*58,30,57,msg("rite"+i),d.get(0)==i?RED:WOOD);
+        if (rite==RitualMenu.Rite.PRAYER) {
+            int coins=d.get(6);
+            g.renderItem(new ItemStack(ChineseFolklore.INCENSE.get().asItem()),19,55);
+            text(g,Economy.label("lit_stick"),43,59,DARK);
+            text(g,Component.literal(d.get(1)+" / 1"),166,59,d.get(1)>0?JADE:RED);
+            g.renderItem(new ItemStack(Fuzhou.COIN.get()),19,76);
+            text(g,Fuzhou.COIN.get().getDescription(),43,80,DARK);
+            text(g,Component.literal(coins+" / "+Prayer.COST),166,80,coins>=Prayer.COST?JADE:RED);
+            g.fill(18,98,234,99,0xffbb9256);
+            g.drawWordWrap(font,Economy.label("prayer_hint"),19,108,214,DARK);
+            text(g,Economy.label("self"),19,146,JADE);
+        } else requirements(g);
+        int left=d.get(7);
+        g.fill(15,161,237,163,0xffbb9256);
+        if (left>0) g.fill(15,161,15+222*(rite.time-left)/rite.time,163,JADE);
+        text(g,msg("seconds",left==0?rite.time/20:(left+19)/20),18,171,DARK);
+        button(g,125,167,112,msg(left>0?"cancel":"begin"),left>0?WOOD:menu.ready()?RED:0xff9a8061);
+    }
+    private void requirements(GuiGraphics g) {
+        var d=menu.data; var rite=menu.rite();
         for (int i=0;i<5;i++) {
             int y=52+18*i;
             var material=i==0?msg("incense"):i==1?Rites.CANDLE.get().getName():RitualMenu.material(i).getDescription();
@@ -90,11 +110,6 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
         Component name=d.get(6)==0?msg("target_missing"):d.get(0)==0?Rites.BELL.get().getDescription():entity!=null?entity.getName():msg("ok");
         text(g,msg("target",name),18,146,d.get(6)==0?RED:JADE);
         if (d.get(6)>1 && d.get(0)!=0) text(g,msg("change"),183,146,RED);
-        int left=d.get(7);
-        g.fill(15,161,237,163,0xffbb9256);
-        if (left>0) g.fill(15,161,15+222*(rite.time-left)/rite.time,163,JADE);
-        text(g,msg("seconds",left==0?rite.time/20:(left+19)/20),18,171,DARK);
-        button(g,125,167,112,msg(left>0?"cancel":"begin"),left>0?WOOD:menu.ready()?RED:0xff9a8061);
     }
     @Override public boolean mouseClicked(double mx,double my,int b) {
         int x=(int)mx-leftPos,y=(int)my-topPos;
@@ -102,7 +117,10 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
         if (x>=174 && x<246 && y>=4 && y<24) { layout=!layout; return true; }
         if (layout) return false;
         int key=-1;
-        if (y>=30 && y<47 && x>=13 && x<241) key=(x-13)/76;
+        if (y>=30 && y<47 && x>=10 && x<242) {
+            int tab=(x-10)/58;
+            key=tab==3?6:tab;
+        }
         if (y>=142 && y<158 && x>=178 && x<245) key=5;
         if (y>=167 && y<184 && x>=125 && x<237) key=menu.data.get(7)>0?4:3;
         if (key<0) return false;

@@ -31,5 +31,6 @@ final class Rites {
     static void register() {
         Escort.register();
         CorpsePoison.register();
+        Prayer.register();
     }
 }

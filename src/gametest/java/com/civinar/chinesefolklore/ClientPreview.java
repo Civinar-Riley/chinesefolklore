@@ -2,6 +2,10 @@ package com.civinar.chinesefolklore;
 
 import static com.civinar.chinesefolklore.ChineseFolklore.*;
 import java.io.File;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.inventory.ClickType;
+import top.theillusivec4.curios.api.CuriosApi;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -202,6 +206,7 @@ public final class ClientPreview {
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (Boolean.getBoolean("folklore.economy") && (ticks >= 12 || mc.screen == null)) { economy(mc); return; }
         if(MORTUARY && mc.screen==null) { mortuary(mc); return; }
         if(ESCORT && (ticks>=100 || mc.screen==null)) { escort(mc); return; }
         if(WORKSHOP && (ticks >= 100 || mc.screen == null)) { workshop(mc); return; }
@@ -243,6 +248,102 @@ public final class ClientPreview {
     private static void photo(Minecraft mc, String path) throws Exception {
         try(var shot=Screenshot.takeScreenshot(mc.getMainRenderTarget())) { shot.writeToFile(new File(path)); }
         System.out.println("FOLKLORE_PREVIEW_OK "+path);
+    }
+    private static void economy(Minecraft mc) throws Exception {
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        if (++ticks == 12) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            scene(p);
+            p.setGameMode(GameType.SURVIVAL);
+            var w=p.serverLevel();
+            put(w,0,0,7,facing("coin_mint",Direction.SOUTH));
+            var mint=(Mint)w.getBlockEntity(base.offset(0,0,7));
+            mint.setItem(Mint.COPPER,new ItemStack(Items.COPPER_INGOT,16));
+            mint.setItem(Mint.FUEL,new ItemStack(Items.COAL,2));
+            mint.setItem(Mint.DIE,new ItemStack(Economy.MOLD.get()));
+            put(w,-2,0,7,Blocks.BARREL.defaultBlockState());
+            put(w,-2,1,7,block("peach_lantern"));
+            put(w,2,0,7,Blocks.ANVIL.defaultBlockState());
+            var bag=new ItemStack(Economy.POUCH.get());
+            var inside=CoinPouch.read(p,bag);
+            inside.setItem(0,new ItemStack(Fuzhou.COIN.get(),64));
+            inside.setItem(1,new ItemStack(Fuzhou.COIN.get(),56));
+            CuriosApi.getCuriosInventory(p).orElseThrow().setEquippedCurio("belt",0,bag);
+            if (CoinPouch.equipped(p).isEmpty()) throw new IllegalStateException("belt slot missing");
+            p.getInventory().setItem(2,new ItemStack(Economy.MANTOU.get(),2));
+            p.getInventory().setItem(4,new ItemStack(Economy.POUCH.get()));
+            p.getInventory().setItem(6,new ItemStack(Rites.BELL.get()));
+            view(p,1.36,0,9.76,159,21);
+        });
+        if (ticks==103) photo(mc,"mint.png");
+        if (ticks==128) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            var w=p.serverLevel(); var pos=base.offset(0,0,7);
+            w.getBlockState(pos).useWithoutItem(w,p,new net.minecraft.world.phys.BlockHitResult(pos.getCenter(),Direction.UP,pos,false));
+        });
+        if (ticks==168) {
+            var m=(MintMenu)mc.player.containerMenu;
+            if (m.progress.get(2)<=0 || m.getSlot(3).getItem().getCount()!=4 || m.getSlot(2).getItem().getDamageValue()!=1)
+                throw new IllegalStateException("mint sync");
+            photo(mc,"casting.png");
+            mc.gameMode.handleInventoryMouseClick(m.containerId,3,0,ClickType.QUICK_MOVE,mc.player);
+        }
+        if (ticks==179) {
+            if (mc.player.getInventory().countItem(Fuzhou.COIN.get())!=4) throw new IllegalStateException("collect");
+            mc.player.closeContainer();
+        }
+        if (ticks==188) net.neoforged.neoforge.network.PacketDistributor.sendToServer(new CoinPouch.Open());
+        if (ticks==200) {
+            var m=(PouchMenu)mc.player.containerMenu;
+            if (m.contents.countItem(Fuzhou.COIN.get())!=120) throw new IllegalStateException("worn balance");
+            for (int i=9;i<m.slots.size();i++) if (m.getSlot(i).getItem().is(Fuzhou.COIN.get()))
+                mc.gameMode.handleInventoryMouseClick(m.containerId,i,0,ClickType.QUICK_MOVE,mc.player);
+        }
+        if (ticks==212) {
+            var m=(PouchMenu)mc.player.containerMenu;
+            if (m.contents.countItem(Fuzhou.COIN.get())!=124) throw new IllegalStateException("pouch transfer");
+            photo(mc,"pouch.png"); mc.player.closeContainer();
+        }
+        if (ticks==223) mc.gameMode.handleInventoryMouseClick(0,40,1,ClickType.PICKUP,mc.player);
+        if (ticks==238) {
+            var m=(PouchMenu)mc.player.containerMenu;
+            if (!m.contents.isEmpty()) throw new IllegalStateException("opened the wrong pouch");
+            mc.player.closeContainer();
+            System.out.println("FOLKLORE_ECONOMY_OK");
+            server.execute(() -> view(server.getPlayerList().getPlayer(uuid),.5,0,8.9,-12,-9));
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            mc.options.fov().set(36);
+        }
+        if (ticks==271) {
+            photo(mc,"belt.png");
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            mc.options.fov().set(62);
+            server.execute(() -> {
+                var p=server.getPlayerList().getPlayer(uuid);
+                var w=p.serverLevel();var at=base.offset(0,0,7);
+                var altar=Rites.PEACH_ALTAR.get().defaultBlockState().setValue(OfferingTable.FACE,Direction.SOUTH);
+                w.setBlock(at,altar,3);Rites.PEACH_ALTAR.get().setPlacedBy(w,at,altar,p,ItemStack.EMPTY);
+                view(p,.5,0,10.5,180,14);
+                p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,owner)->new RitualMenu(id,inv,at),Rites.PEACH_ALTAR.get().getName()));
+            });
+        }
+        if (ticks==290) {
+            var screen=(RitualScreen)mc.screen;
+            screen.mouseClicked(screen.getGuiLeft()+210,screen.getGuiTop()+36,0);
+        }
+        if (ticks==306) {
+            var m=(RitualMenu)mc.player.containerMenu;
+            if (!m.ready() || m.rite()!=RitualMenu.Rite.PRAYER || m.data.get(6)!=124) throw new IllegalStateException("prayer sync");
+            photo(mc,"prayer.png");
+            mc.gameMode.handleInventoryButtonClick(m.containerId,3);
+        }
+        if (ticks==430) {
+            var m=(RitualMenu)mc.player.containerMenu;
+            if (m.data.get(6)!=122 || !mc.player.hasEffect(Prayer.PROTECTION)) throw new IllegalStateException("prayer payment");
+            System.out.println("FOLKLORE_PRAYER_OK before=124 after=122");
+            mc.player.closeContainer(); mc.stop();
+        }
     }
     private static void workshop(Minecraft mc) throws Exception {
         var server=mc.getSingleplayerServer();

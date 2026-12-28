@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L L",
+    "SCS"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "C": {
+      "item": "chinese_folklore:copper_coin"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:coin_pouch"
+  }
+}

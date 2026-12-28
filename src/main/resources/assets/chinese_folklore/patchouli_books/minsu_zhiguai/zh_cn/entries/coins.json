@@ -1,0 +1,30 @@
+{
+  "name": "第一枚铜钱",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:coin_pouch",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "打败清朝僵尸或搜寻义庄箱子，留好第一枚铜钱。用八个铁锭围住它做成模具，放入铸钱炉。$(br2)一块煤炭配八个铜锭可铸三十二枚。每批用五秒，消耗一点模具耐久。用铁砧和铁锭修复模具。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:coin_mold",
+      "recipe2": "chinese_folklore:coin_mint"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "漏斗从顶部送铜，侧面送燃料，底部取钱。模具要亲手装卸。材料不足或放不下整批时，炉火暂停。$(br2)右键背包里的钱袋可存取铜钱。装到腰带槽后，拾取的铜钱优先入袋，装满后进背包。按$(k:key.chinese_folklore.pouch)打开腰间钱袋。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:coin_pouch",
+      "recipe2": "chinese_folklore:mantou"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "在供桌旁点一支香，潜行空手打开供桌，选择基础祈福。五秒后消耗一支燃香和两枚铜钱，先用腰间钱袋，再用背包散钱。十分钟内受到的志怪伤害降低百分之五。中途关闭界面不会扣款。"
+    }
+  ]
+}

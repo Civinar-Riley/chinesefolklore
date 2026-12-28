@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 /** The open menu owns the countdown. Closing it releases the table without paying. */
 final class RitualMenu extends AbstractContainerMenu {
     enum Rite {
-        BELL_RITE(100,3,0,2,1,0), PURIFY(160,1,2,1,0,4), BANISH(200,3,2,2,1,0);
+        BELL_RITE(100,3,0,2,1,0), PURIFY(160,1,2,1,0,4), BANISH(200,3,2,2,1,0), PRAYER(100,1,0,0,0,0);
         final int time;
         final int[] cost;
         Rite(int time,int... cost) { this.time=time; this.cost=cost; }
@@ -56,7 +56,7 @@ final class RitualMenu extends AbstractContainerMenu {
         return switch (rite()) {
             case PURIFY -> e instanceof Player && e.hasEffect(CorpsePoison.POISON);
             case BANISH -> e instanceof Mob m && Escort.valid(m) && Sealing.zombie(m) && m.hasEffect(Sealing.SEALED);
-            case BELL_RITE -> false;
+            case BELL_RITE, PRAYER -> false;
         };
     }
     static Item material(int index) {
@@ -83,13 +83,15 @@ final class RitualMenu extends AbstractContainerMenu {
             var s=world.getBlockState(at);
             if (s.is(CANDLE.get()) && s.getValue(CandleBlock.LIT)) candles+=s.getValue(CandleBlock.CANDLES);
             if (s.getBlock() instanceof IncenseBlock && world.getBlockEntity(at) instanceof IncenseEntity burner
-                    && burner.available(world)>incense && world.mayInteract(viewer,at)) {
-                incense=burner.available(world); ding=burner;
+                    && world.mayInteract(viewer,at)) {
+                int lit=burner.available(world,rite()==Rite.PRAYER);
+                if (lit>incense) { incense=lit; ding=burner; }
             }
         }
         data.set(1,incense); data.set(2,candles);
         for (int i=2;i<=4;i++) data.set(i+1,count(i));
-        if (rite()==Rite.BELL_RITE) data.set(6,count(5));
+        if (rite()==Rite.PRAYER) data.set(6,CoinPouch.balance(viewer));
+        else if (rite()==Rite.BELL_RITE) data.set(6,count(5));
         else {
             targets.addAll(world.getEntitiesOfClass(LivingEntity.class,new AABB(center).inflate(5),this::validTarget));
             targets.sort(Comparator.comparingDouble(e->e.distanceToSqr(center.getCenter())));
@@ -102,13 +104,13 @@ final class RitualMenu extends AbstractContainerMenu {
     }
     boolean ready() {
         for (int i=0;i<5;i++) if (data.get(i+1)<rite().cost[i]) return false;
-        return data.get(6)>0;
+        return data.get(6)>=(rite()==Rite.PRAYER ? Prayer.COST : 1);
     }
     @Override public boolean clickMenuButton(Player p,int button) {
         if (!stillValid(p) || center==null) return false;
         if (button==4 && due!=0) { cancel(); return true; }
         if (due!=0) return false;
-        if (button>=0 && button<3) { data.set(0,button); selected=null; inspect(); return true; }
+        if ((button>=0 && button<3) || button==6) { data.set(0,button==6 ? Rite.PRAYER.ordinal() : button); selected=null; inspect(); return true; }
         if (button==5 && !targets.isEmpty()) {
             int i=0;
             while (i<targets.size() && !targets.get(i).getUUID().equals(selected)) i++;
@@ -131,7 +133,9 @@ final class RitualMenu extends AbstractContainerMenu {
     }
     void advance(long now) {
         if (due!=0 && now>=due) {
-            if (table.active==this && inspect() && ding.spend((ServerLevel)viewer.level(),rite().cost[0])) complete();
+            boolean prayer=rite()==Rite.PRAYER;
+            if (table.active==this && inspect() && ding.spend((ServerLevel)viewer.level(),rite().cost[0],prayer,
+                    () -> !prayer || CoinPouch.pay(viewer,Prayer.COST))) complete();
             else viewer.displayClientMessage(msg("interrupted"),true);
             cancel(); inspect();
         } else if (now>=checkAt) {
@@ -146,7 +150,8 @@ final class RitualMenu extends AbstractContainerMenu {
             int needed=rite().cost[i];
             for (var item:items) if (needed>0 && item.item().is(material(i))) { item.remove(); needed--; }
         }
-        if (rite()==Rite.BELL_RITE) {
+        if (rite()==Rite.PRAYER) Prayer.grant(viewer);
+        else if (rite()==Rite.BELL_RITE) {
             for (var s:items) if (s.item().is(BELL.get()) && !EscortBell.blessed(s.item())) {
                 s.item().set(BLESSED.get(),true); s.tray.sync(); break;
             }

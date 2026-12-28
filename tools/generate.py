@@ -541,3 +541,5 @@ print(f'{len(blocks)} blocks, {len(items)} items, {len(recipes)} recipes, {len(c
 # Extend the base translations, sounds and block tags.
 import mortuary
 mortuary.generate()
+import economy
+economy.generate()

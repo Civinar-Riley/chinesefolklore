@@ -1,0 +1,30 @@
+{
+  "name": "Your First Coin",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:coin_pouch",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Save your first coin from a Qing zombie or a mortuary chest. Surround it with eight iron ingots to make a mold.$(br2)One coal and eight copper ingots yield 32 coins. Each batch takes five seconds and costs one mold use. Repair the mold on an anvil with iron."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:coin_mold",
+      "recipe2": "chinese_folklore:coin_mint"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Feed copper from above and fuel from either side. Collect coins below. Fit the mold by hand. Missing supplies or a full output pause the mint.$(br2)Right-click a pouch in your inventory. Equip it in the belt slot to collect coins first. Overflow goes to your inventory. Press $(k:key.chinese_folklore.pouch) to open it."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:coin_pouch",
+      "recipe2": "chinese_folklore:mantou"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Light incense by an altar. Sneak and interact empty-handed, then select Pray. After five seconds, one burning stick and two coins grant ten minutes of protection from spirits. Close the menu early to cancel for free."
+    }
+  ]
+}

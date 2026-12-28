@@ -8,7 +8,7 @@ plugins {
 }
 
 group = 'com.civinar.chinesefolklore'
-version = '0.3.0-alpha.2'
+version = '0.4.0-alpha.1'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 def testing = providers.gradleProperty('gameTests').isPresent()
@@ -23,6 +23,7 @@ neoForge {
             client()
             if (testing) {
                 systemProperty 'folklore.preview', 'true'
+                if (project.hasProperty('economy')) systemProperty 'folklore.economy', 'true'
                 if (project.hasProperty('survey')) systemProperty 'folklore.survey', 'true'
                 if (project.hasProperty('mortuary')) systemProperty 'folklore.mortuary', 'true'
                 if (project.hasProperty('escort')) systemProperty 'folklore.escort', 'true'
@@ -55,8 +56,7 @@ dependencies {
     runtimeMods.each { slug, spec ->
         def localJar = file('libs/' + spec[1])
         def dependency = localJar.isFile() ? files(localJar) : 'maven.modrinth:' + slug + ':' + spec[0]
-        if (slug in ['patchouli','geckolib']) implementation dependency
-        else runtimeOnly dependency
+        implementation dependency
     }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

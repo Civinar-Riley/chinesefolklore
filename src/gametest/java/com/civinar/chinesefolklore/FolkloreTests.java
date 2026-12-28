@@ -24,7 +24,7 @@ public class FolkloreTests {
     private static Item item(String n) {
         return BuiltInRegistries.ITEM.getOptional(n.contains(":") ? ResourceLocation.parse(n) : id(n)).orElseThrow();
     }
-    private static ItemStack craft(GameTestHelper h, int width, String... names) {
+    static ItemStack craft(GameTestHelper h, int width, String... names) {
         var grid = Arrays.stream(names).map(n -> n.isEmpty() ? ItemStack.EMPTY : new ItemStack(item(n))).toList();
         var input = CraftingInput.of(width, names.length / width, grid);
         var world = h.getLevel();

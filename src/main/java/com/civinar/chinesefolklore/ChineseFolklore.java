@@ -46,6 +46,8 @@ public final class ChineseFolklore {
     static final ModConfigSpec.BooleanValue POISON_ENABLED = CONFIG.define("corpsePoison", true);
     static final ModConfigSpec.IntValue POISON_RATE = CONFIG.defineInRange("infectionPercent", 20, 0, 100);
     static final ModConfigSpec.IntValue STAGE_SECONDS = CONFIG.defineInRange("poisonStageSeconds", 60, 10, 600);
+    static final ModConfigSpec.IntValue MINT_YIELD = CONFIG.defineInRange("coinsPerIngot", 4, 1, 64);
+    static final ModConfigSpec.IntValue MINT_SECONDS = CONFIG.defineInRange("mintSeconds", 5, 1, 60);
     static final ModConfigSpec SPEC = CONFIG.build();
     static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "peach");
 
@@ -131,6 +133,7 @@ public final class ChineseFolklore {
         container.registerConfig(ModConfig.Type.SERVER, SPEC);
         Fuzhou.register(bus);
         Rites.register();
+        Economy.register(bus);
         CoffinBlock.register();
         Revelation.register();
         BLOCKS.register("old_paper",OldPaper::new);

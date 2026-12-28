@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "ICI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "chinese_folklore:copper_coin"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:coin_mold"
+  }
+}
