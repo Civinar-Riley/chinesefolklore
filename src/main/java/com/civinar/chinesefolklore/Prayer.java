@@ -16,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 public final class Prayer {
     static final int COST = 2, DURATION = 12000;
     private static final String UNTIL = ID + ".prayerUntil";
-    private static final TagKey<EntityType<?>> SPIRITS = TagKey.create(Registries.ENTITY_TYPE, id("supernatural"));
+    static final TagKey<EntityType<?>> SPIRITS = TagKey.create(Registries.ENTITY_TYPE, id("supernatural"));
     static final DeferredHolder<MobEffect, MobEffect> PROTECTION = IncenseAura.EFFECTS.register("prayer",
             () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xe7b854) {});
     static final int SHRINE_DURATION = 24000;
@@ -48,7 +48,12 @@ public final class Prayer {
     }
     @SubscribeEvent public static void protect(LivingDamageEvent.Pre event) {
         var attacker = event.getSource().getEntity();
-        if (attacker != null && event.getEntity() instanceof Player p && p.hasEffect(PROTECTION)
-                && attacker.getType().is(SPIRITS)) event.setNewDamage(event.getNewDamage() * .95f);
+        if (!(event.getEntity() instanceof Player p) || event.getNewDamage()<=0) return;
+        int reduction=attacker!=null && p.hasEffect(PROTECTION) && attacker.getType().is(SPIRITS) ? 5 : 0;
+        if (p.hasEffect(Charm.SHELTER)) {
+            reduction+=15;
+            if (p.level() instanceof net.minecraft.server.level.ServerLevel w) Charm.glint(w,p);
+        }
+        if (reduction>0) event.setNewDamage(event.getNewDamage() * (100-Math.min(40,reduction))/100f);
     }
 }

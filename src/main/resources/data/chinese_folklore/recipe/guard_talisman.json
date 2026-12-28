@@ -1,0 +1,9 @@
+{
+  "type": "chinese_folklore:fuzhou_crafting",
+  "catalyst": {
+    "item": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "chinese_folklore:guard_talisman"
+  }
+}

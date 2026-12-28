@@ -51,22 +51,33 @@ final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
         g.renderItem(Fuzhou.COIN.get().getDefaultInstance(),199,7);
         text(g,label("cash",d.get(CASH)),217,11,64,GOLD);
         if (elder) {
-            for (int i=0;i<3;i++) {
+            for (int i=0;i<4;i++) {
                 int tab=i;
-                button(g,15+90*i,36,86,label("page"+i),page==i ? RED : JADE,() -> page=tab);
+                button(g,15+67*i,36,64,label("page"+i),page==i ? RED : JADE,() -> {
+                    page=tab;
+                    messagePage=-1;
+                    if (tab==3) { row=Trade.REVEAL.ordinal(); qty=1; }
+                });
             }
-            if (page==2) rite(g); else jobs(g);
+            if (page==3) shop(g);
+            else if (page==2) rite(g);
+            else jobs(g);
         } else shop(g);
         g.fill(15,195,281,196,LINE);
         int result=page==messagePage ? d.get(MESSAGE) : 0;
-        text(g,label(result==0 ? elder ? "guide" : "refill" : result==1 ? "ok" : "failed"),16,202,263,result==2 ? RED : JADE);
+        String tip=page==3 ? "scrolls" : elder ? "guide" : "refill";
+        if (page==3 && row==Trade.THUNDER.ordinal() && d.get(JOB+1)!=Commission.DONE) tip="locked";
+        text(g,label(result==0 ? tip : result==1 ? "ok" : "failed"),16,202,263,result==2 ? RED : JADE);
     }
     private void shop(GuiGraphics g) {
         var d=menu.data;
-        for (int i=0;i<Trade.ALL.length;i++) {
-            int which=i, y=34+i*20;
+        boolean scrolls=page==3;
+        int first=scrolls ? Trade.REVEAL.ordinal() : 0;
+        int end=scrolls ? Trade.ALL.length : Trade.REVEAL.ordinal();
+        for (int i=first;i<end;i++) {
+            int which=i, y=scrolls ? 61+(i-first)*22 : 34+i*20;
             var item=Trade.ALL[i];
-            var hit=new Hit(14,y,150,19,() -> { row=which; qty=1; });
+            var hit=new Hit(14,y,150,19,() -> { row=which; qty=1; messagePage=-1; });
             hits.add(hit);
             g.fill(14,y,164,y+19,row==i ? JADE : hit.over(mx,my) ? 0xfffff4db : SAND);
             g.renderItem(item.output.get().getDefaultInstance(),17,y+1);
@@ -78,9 +89,10 @@ final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
         int remaining=d.get(STOCK+row), price=d.get(PRICE+row), total=price*qty;
         boolean gem=row==0;
         int funds=d.get(gem ? GEMS : CASH);
-        g.fill(170,36,171,190,LINE);
-        text(g,label("left",remaining),180,40,102,JADE);
-        text(g,label(gem ? "gems" : "funds",funds),180,58,102,INK);
+        boolean locked=t==Trade.THUNDER && d.get(JOB+1)!=Commission.DONE;
+        g.fill(170,scrolls ? 61 : 36,171,190,LINE);
+        text(g,label("left",remaining),180,scrolls ? 64 : 40,102,JADE);
+        if (!scrolls) text(g,label(gem ? "gems" : "funds",funds),180,58,102,INK);
         text(g,label("units",qty),180,79,102,INK);
         button(g,180,93,28,Component.literal("−"),JADE,qty>1 ? () -> qty-- : null);
         button(g,212,93,28,Component.literal("+"),JADE,qty<remaining ? () -> qty++ : null);
@@ -88,8 +100,8 @@ final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
         button(g,244,93,37,Fuzhou.msg("max"),JADE,max>0 ? () -> qty=max : null);
         text(g,label("receive",t.output.get().getDescription(),qty*t.count),180,120,100,INK);
         text(g,label(gem ? "gemPay" : "pay",total),180,139,100,RED);
-        button(g,180,165,101,label(gem ? "exchange" : "buy"),RED,
-                funds>=total && remaining>=qty && price>0 ? () -> send(order(row,qty)) : null);
+        button(g,180,165,101,label(locked ? "need_job" : gem ? "exchange" : "buy"),RED,
+                !locked && funds>=total && remaining>=qty && price>0 ? () -> send(order(row,qty)) : null);
     }
     private void jobs(GuiGraphics g) {
         var d=menu.data;
@@ -107,13 +119,16 @@ final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
                 if (!open) button(g,136,y+38,67,label(pinned ? "unpin" : "pin"),JADE,() -> send(PIN_JOB+i));
                 button(g,207,y+38,67,label(open ? "accept" : "claim"),RED,open || n>=job.goal ? () -> send((open ? ACCEPT : CLAIM)+i) : null);
             } else {
-                var charm=i==0 ? Swiftness.CHARM.get() : Revelation.CHARM.get();
-                g.renderItem(charm.getDefaultInstance(),21,y+6);
-                text(g,charm.getDescription(),42,y+10,138,JADE);
-                text(g,label("requires",label(job.key)),22,y+28,173,INK);
-                text(g,label("trace"+i),22,y+43,245,RED);
-                boolean known=d.get(KNOWN+i)>0;
-                button(g,199,y+12,75,label(known ? "known" : "study"),JADE,done && !known ? () -> send(LEARN+i) : null);
+                text(g,label("requires",label(job.key)),22,y+4,250,INK);
+                for (int slot=0;slot<2;slot++) {
+                    int index=i+2*slot, line=y+16+21*slot;
+                    var lesson=LESSONS[index];
+                    g.renderItem(lesson.charm.get().getDefaultInstance(),21,line);
+                    text(g,lesson.charm.get().getDescription(),42,line+4,74,JADE);
+                    text(g,lesson.ingredient.get().getDescription(),119,line+4,75,RED);
+                    boolean known=d.get(KNOWN+index)>0;
+                    button(g,199,line-1,75,label(known ? "known" : "study"),JADE,done && !known ? () -> send(LEARN+index) : null);
+                }
             }
         }
     }

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chinese_folklore:corpse_king",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Graves and Cemeteries",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:gravestone",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Look for weathered stone and red candles. A lonely grave stands alone. Two lamps mark a cemetery of three to five graves.$(br2)Each site has separate one-in-four chances of an empty wooden coffin and a barrel. Look inside for 2–8 sheets of joss paper or 1–4 sticks of incense."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:gravestone",
+      "recipe2": "chinese_folklore:grave_soil"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:stone_offering_stand",
+      "recipe2": "chinese_folklore:joss_paper"
+    }
+  ]
+}

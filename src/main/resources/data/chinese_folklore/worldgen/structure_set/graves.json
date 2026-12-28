@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "chinese_folklore:lonely_grave",
+      "weight": 3
+    },
+    {
+      "structure": "chinese_folklore:small_cemetery",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 10,
+    "salt": 271228715,
+    "exclusion_zone": {
+      "other_set": "chinese_folklore:earth_shrine",
+      "chunk_count": 3
+    }
+  }
+}

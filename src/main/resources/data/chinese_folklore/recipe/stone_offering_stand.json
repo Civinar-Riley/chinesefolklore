@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "yy",
+    "xx",
+    "xx"
+  ],
+  "key": {
+    "x": {
+      "item": "minecraft:stone_bricks"
+    },
+    "y": {
+      "item": "minecraft:stone_slab"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:stone_offering_stand",
+    "count": 1
+  }
+}

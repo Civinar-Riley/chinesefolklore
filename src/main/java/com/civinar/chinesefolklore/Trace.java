@@ -38,8 +38,20 @@ record Trace(int menuId, int pattern, byte[] ink) implements CustomPacketPayload
     static final BitSet SWIFT = draw(new int[][]{
             {9,14,17,20,27,8,37,20,45,14},{27,9,27,27},{11,28,42,28,32,45,18,45,23,36},
             {9,53,44,53},{27,46,27,64,13,78,8,78},{27,64,42,81,47,76},{21,88,31,79},{14,61,7,66}});
+    static final BitSet CLEANSE = draw(new int[][]{
+            {9,14,18,20,27,9,36,20,45,14},{27,10,27,41},{12,28,42,28},{10,53,27,37,44,53},
+            {17,51,37,51,27,63,27,87},{18,61,9,70,18,78},{36,61,45,70,36,78},{17,87,37,87}});
+    static final BitSet GUARD = draw(new int[][]{
+            {9,14,27,8,45,14},{27,8,27,25},{9,26,45,26,45,56,37,70,27,81,17,70,9,56,9,26},
+            {17,37,37,37},{17,50,37,50},{27,33,27,66},{18,88,36,88}});
+    static final BitSet THUNDER = draw(new int[][]{
+            {9,14,45,14},{27,9,27,36},{8,33,8,22,46,22,46,33},{15,30,19,34},{39,30,35,34},
+            {14,43,40,43,40,60,14,60,14,43},{14,51,40,51},{27,43,27,60,16,74,33,74,23,90},{41,68,45,78}});
     static BitSet guide(int pattern) {
-        return switch (pattern) { case 1 -> BLAST; case 2 -> REVEAL; case 3 -> WARD; case 4 -> SWIFT; default -> SEAL; };
+        return switch (Pattern.ALL[pattern]) {
+            case SEAL -> SEAL; case BLAST -> BLAST; case REVEAL -> REVEAL; case WARD -> WARD;
+            case SWIFT -> SWIFT; case CLEANSE -> CLEANSE; case GUARD -> GUARD; case THUNDER -> THUNDER;
+        };
     }
     private static BitSet draw(int[][] strokes) {
         var points = new BitSet(W * H);

@@ -143,6 +143,8 @@ public final class ChineseFolklore {
         Taoist.register(bus);
         Swiftness.register();
         Cushion.register();
+        Gravestone.register();
+        Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);
         EscortBell.SOUNDS.register(bus);

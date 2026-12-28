@@ -1,0 +1,9 @@
+{
+  "type": "chinese_folklore:fuzhou_crafting",
+  "catalyst": {
+    "item": "chinese_folklore:glutinous_rice"
+  },
+  "result": {
+    "id": "chinese_folklore:cleanse_talisman"
+  }
+}

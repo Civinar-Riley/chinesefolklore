@@ -1,0 +1,9 @@
+{
+  "type": "chinese_folklore:fuzhou_crafting",
+  "catalyst": {
+    "item": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "chinese_folklore:thunder_talisman"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "残卷与三道新符",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:guard_scroll",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "老道士出售六种残卷。普通残卷每卷三十二枚铜钱，每种每天四卷。右键阅读后用符纸、灵墨、符笔和辅料描绘，初次描成才算掌握。$(br2)交朱砂可免费学神行、驱邪。完成赶尸归观可免费学显形、护身，另领镇宅残卷，并能购买雷击残卷。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:cleanse_talisman",
+      "text": "辅料为糯米。右键为自己或其他玩家驱除各阶段尸毒与惊惧。保留普通中毒与凋零。无须驱邪时不耗符，冷却五秒。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:guard_talisman",
+      "text": "辅料为铁粒。右键为自己或其他玩家减伤一成半，持续四十五秒，冷却三十秒。再施只刷新时间。与基础祈福合用时，对志怪共减伤两成。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:thunder_talisman",
+      "text": "高级残卷每卷九十六枚铜钱，每日一卷。用铜锭描绘。瞄准二十格内目标右键引雷，对普通生物造成十二点伤害，对志怪造成二十点。三格内其他敌对生物受一半伤害。室内也能用，不会引火。冷却十五秒。"
+    }
+  ]
+}

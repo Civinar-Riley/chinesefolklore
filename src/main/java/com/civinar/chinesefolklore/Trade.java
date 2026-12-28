@@ -16,16 +16,32 @@ enum Trade {
     MINERAL("cinnabar", () -> CINNABAR.get(),2,8,12),
     INK("ink", () -> Fuzhou.INK.get(),2,10,12),
     SEALS("seal", () -> Fuzhou.SEAL.get(),2,16,8),
-    BLASTS("blast", () -> Fuzhou.BLAST.get(),2,16,8);
+    BLASTS("blast", () -> Fuzhou.BLAST.get(),2,16,8),
+    REVEAL(Pattern.REVEAL), WARD(Pattern.WARD), SWIFT(Pattern.SWIFT),
+    CLEANSE(Pattern.CLEANSE), GUARD(Pattern.GUARD), THUNDER(Pattern.THUNDER);
 
     static final Trade[] ALL = values();
+    private final Pattern pattern;
     private final String key;
     final Supplier<? extends Item> output;
     final int count, base;
     private final int daily;
     private ModConfigSpec.IntValue limit;
     Trade(String key, Supplier<? extends Item> output, int count, int base, int daily) {
+        this.pattern=null;
         this.key=key; this.output=output; this.count=count; this.base=base; this.daily=daily;
+    }
+    Trade(Pattern pattern) {
+        this.pattern=pattern;
+        key=pattern.key+"Scroll";
+        output=pattern.scroll;
+        count=1;
+        base=pattern==Pattern.THUNDER ? 96 : 32;
+        daily=pattern==Pattern.THUNDER ? 1 : 4;
+    }
+    boolean soldByElder() { return pattern!=null; }
+    boolean unlocked(Player p) {
+        return this!=THUNDER || Commission.PROCESSION.state(p)==Commission.DONE;
     }
     static void configure(ModConfigSpec.Builder builder) {
         for (var row : ALL) row.limit=builder.defineInRange("dailyStock."+row.key,row.daily,0,256);
@@ -53,18 +69,23 @@ enum Trade {
         return n==0;
     }
     static boolean room(Player p, Item item, int total) {
+        return freeSlots(p)>=slotsNeeded(p,item,total);
+    }
+    static int freeSlots(Player p) {
+        return (int)p.getInventory().items.stream().filter(ItemStack::isEmpty).count();
+    }
+    static int slotsNeeded(Player p, Item item, int total) {
         var sample=new ItemStack(item);
         for (var s : p.getInventory().items) {
-            if (s.isEmpty()) total-=sample.getMaxStackSize();
-            else if (ItemStack.isSameItemSameComponents(s,sample)) total-=s.getMaxStackSize()-s.getCount();
-            if (total<=0) return true;
+            if (ItemStack.isSameItemSameComponents(s,sample)) total-=s.getMaxStackSize()-s.getCount();
+            if (total<=0) return 0;
         }
-        return false;
+        return Math.ceilDiv(total,sample.getMaxStackSize());
     }
     boolean buy(Player p, int n, int quoted) {
         if (p.level().isClientSide || !p.isAlive() || p.isSpectator() || n<1 || n>256 || quoted!=price()) return false;
         var stock=ledger(p,p.level().getGameTime());
-        if (n>remaining(stock) || !room(p,output.get(),count*n)) return false;
+        if (!unlocked(p) || n>remaining(stock) || !room(p,output.get(),count*n)) return false;
         if (this == EXCHANGE ? !take(p,Items.EMERALD,n) : !CoinPouch.pay(p,quoted*n)) return false;
         stock.putInt(key,stock.getInt(key)+n);
         give(p,output.get(),count*n);

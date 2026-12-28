@@ -547,3 +547,8 @@ import shrine
 shrine.generate()
 import temple
 temple.generate()
+import graves
+graves.generate()
+
+import scrolls
+scrolls.generate()

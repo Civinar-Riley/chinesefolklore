@@ -1,0 +1,27 @@
+{
+  "name": "Talisman Scrolls",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:guard_scroll",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "An elder sells five common scrolls at 32 coins each, four per kind daily. Use one to learn, then trace the pattern to master it.$(br2)Cinnabar earns Swift Steps and Cleansing lessons. The Procession earns Revelation, Protection, a House Ward scroll and access to Thunder."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:cleanse_talisman",
+      "text": "Trace with glutinous rice. Use on yourself or another player to remove corpse poison and fear. Does not clear ordinary poison or wither. No cost if healthy. Cooldown 5s."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:guard_talisman",
+      "text": "Trace with an iron nugget. Use on yourself or another player for 15% less damage for 45s. Reuse refreshes duration. Prayer raises this to 20% against spirits. Cooldown 30s."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:thunder_talisman",
+      "text": "One advanced scroll per day at 96 coins. Trace with copper. Aim within 20 blocks. Deals 12 damage or 20 against spirits. Nearby foes within 3 blocks take half damage. Works indoors without fire. Cooldown 15s."
+    }
+  ]
+}

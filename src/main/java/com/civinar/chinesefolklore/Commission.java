@@ -42,12 +42,16 @@ public enum Commission {
         sync(p);
     }
     boolean claim(Player p) {
-        if (state(p)!=ACTIVE || progress(p)<goal || !Trade.room(p,Fuzhou.COIN.get(),coins)) return false;
+        if (state(p)!=ACTIVE || progress(p)<goal) return false;
+        int slots=Trade.slotsNeeded(p,Fuzhou.COIN.get(),coins);
+        if (this==PROCESSION) slots+=Trade.slotsNeeded(p,Pattern.WARD.scroll.get(),1);
+        if (slots>Trade.freeSlots(p)) return false;
         if (this==CINNABAR_RUN && !Trade.take(p,CINNABAR.get(),goal)) return false;
         var data=Handbook.knowledge(p);
         data.putInt(key,DONE);
         if (data.getInt(PIN)==ordinal()+1) data.remove(PIN);
         Trade.give(p,Fuzhou.COIN.get(),coins);
+        if (this==PROCESSION) Trade.give(p,Pattern.WARD.scroll.get(),1);
         p.giveExperiencePoints(10);
         sync(p);
         return true;

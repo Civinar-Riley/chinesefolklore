@@ -31,6 +31,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean GRAVES = Boolean.getBoolean("folklore.graves");
     private static final boolean TEMPLE = Boolean.getBoolean("folklore.temple");
     private static final boolean SHRINE = Boolean.getBoolean("folklore.shrine");
     private static final boolean MORTUARY = Boolean.getBoolean("folklore.mortuary");
@@ -203,11 +204,12 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
             var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,TEMPLE || SHRINE || MORTUARY && SURVEY,false),
-                    registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
+            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(GRAVES ? Long.getLong("folklore.graveSeed",271230L) : 271228L,GRAVES || TEMPLE || SHRINE || MORTUARY && SURVEY,false),
+                    registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(GRAVES || TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (GRAVES && (ticks >= 12 || mc.screen == null)) { graves(mc); return; }
         if (TEMPLE && (ticks >= 12 || mc.screen == null)) { temple(mc); return; }
         if (SHRINE && (ticks >= 12 || mc.screen == null)) { shrine(mc); return; }
         if (Boolean.getBoolean("folklore.economy") && (ticks >= 12 || mc.screen == null)) { economy(mc); return; }
@@ -273,6 +275,86 @@ public final class ClientPreview {
         }
         if (++clickWait>80) throw new IllegalStateException("Inactive temple control at tick "+ticks);
         ticks--;
+    }
+    private static volatile boolean graveReady;
+    private static int movedAt;
+    private static void findGrave(ServerPlayer p, boolean single) {
+        var w=p.serverLevel();
+        var name=single ? "lonely_grave" : "small_cemetery";
+        var type=w.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolder(id(name)).orElseThrow();
+        var located=w.getChunkSource().getGenerator().findNearestMapStructure(w,HolderSet.direct(type),new BlockPos(0,80,0),16,false);
+        if (located==null) throw new IllegalStateException("Missing "+name);
+        var bounds=w.getChunkAt(located.getFirst()).getStartForStructure(type.value()).getPieces().getFirst().getBoundingBox();
+        var markers=BlockPos.betweenClosedStream(bounds).filter(pos -> w.getBlockState(pos).is(Gravestone.STONE.get())).map(BlockPos::immutable).toList();
+        int n=markers.size();
+        if (single ? n!=1 : n<3 || n>5) throw new IllegalStateException("Graves: "+n);
+        var first=markers.getFirst();
+        base=new BlockPos(bounds.getCenter().getX(),first.getY()-1,bounds.getCenter().getZ());
+        front=w.getBlockState(first).getValue(Gravestone.FACE);
+        for (var pos:markers) {
+            var stand=pos.below().relative(front);
+            if (!w.getBlockState(stand).is(Gravestone.STAND.get()) || !w.getBlockState(stand.above()).is(block("ritual_candle").getBlock()))
+                throw new IllegalStateException("Missing stand or candle "+pos);
+        }
+        int coffins=0, barrels=0, paper=0, sticks=0;
+        for (var pos:BlockPos.betweenClosed(bounds.minX(),bounds.minY(),bounds.minZ(),bounds.maxX(),bounds.maxY(),bounds.maxZ())) {
+            var s=w.getBlockState(pos);
+            if (s.is(Blocks.SPAWNER)) throw new IllegalStateException("Spawner");
+            if (s.is(CoffinBlock.WOOD.get())) {
+                coffins++;
+                if (!s.getValue(CoffinBlock.HEAD) && !(w.getBlockEntity(pos) instanceof Coffin c && c.empty()))
+                    throw new IllegalStateException("Unexpected body");
+            }
+            if (w.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.BarrelBlockEntity barrel) {
+                barrels++;
+                paper=barrel.countItem(Gravestone.MONEY.get()); sticks=barrel.countItem(INCENSE.get().asItem());
+                if (!(paper>=2 && paper<=8 && sticks==0 || sticks>=1 && sticks<=4 && paper==0))
+                    throw new IllegalStateException("Bad offerings");
+            }
+        }
+        if (barrels>1 || coffins!=0 && coffins!=2) throw new IllegalStateException("Site loot");
+        System.out.printf("FOLKLORE_GRAVES seed=%d %s %s front=%s graves=%d coffins=%d barrels=%d paper=%d incense=%d%n",
+                w.getSeed(),name,base,front,n,coffins/2,barrels,paper,sticks);
+        w.setDayTime(single ? 9300 : 10600);
+        p.setGameMode(GameType.SPECTATOR);
+        if (single) camera(p,3,-2,1.25,-32,25);
+        else if (n==5 || n==4) camera(p,12,4,7,18,33);
+        else camera(p,7,1,3.6,8,29);
+        movedAt=w.getServer().getTickCount();
+        graveReady=true;
+    }
+    private static void graves(Minecraft mc) throws Exception {
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        ticks++;
+        if (ticks==12 || ticks==205) {
+            boolean single=ticks==205;
+            graveReady=false;
+            server.execute(() -> findGrave(server.getPlayerList().getPlayer(uuid),single));
+        }
+        if ((ticks==13 || ticks==206) && !graveReady) {
+            if (++waitTicks>2400) throw new IllegalStateException("Grave search timed out");
+            ticks--; return;
+        }
+        // Client frames can run far ahead of the integrated server during two long teleports.
+        // Let generation finish and old tickets expire before the next move or world shutdown.
+        if (ticks==120 || ticks==305) {
+            int elapsed=server.getTickCount()-movedAt;
+            if (elapsed<220 || !mc.levelRenderer.hasRenderedAllSections() && elapsed<300) {
+                if (++waitTicks>3600) throw new IllegalStateException("Grave terrain timed out");
+                ticks--; return;
+            }
+        }
+        if (ticks==125) photo(mc,"cemetery.png");
+        if (ticks==129) server.execute(() -> {
+            server.overworld().setDayTime(12600);
+            camera(server.getPlayerList().getPlayer(uuid),5,-3,1.8,-28,21);
+        });
+        if (ticks==195) photo(mc,"twilight.png");
+        if (ticks==310) photo(mc,"grave.png");
+        if (ticks==314) server.execute(() -> camera(server.getPlayerList().getPlayer(uuid),2,1,.45,25,19));
+        if (ticks==368) photo(mc,"epitaph.png");
+        if (ticks==375) mc.stop();
     }
     private static void temple(Minecraft mc) throws Exception {
         var server=mc.getSingleplayerServer();
@@ -354,12 +436,12 @@ public final class ClientPreview {
             case 319,343 -> press(mc,220,173);
             case 334 -> press(mc,58,65);
             case 383,402 -> press(mc,231,108);
-            case 419 -> press(mc,139,43);
+            case 419 -> press(mc,119,43);
             case 436 -> press(mc,229,82);
             case 456,550 -> press(mc,45,43);
             case 470,565 -> press(mc,228,174);
             case 484 -> press(mc,164,174);
-            case 505 -> press(mc,229,44);
+            case 505 -> press(mc,179,44);
             case 530 -> {
                 var d=((TaoistMenu)mc.player.containerMenu).data;
                 if (d.get(TaoistMenu.COUNT)!=3 || (mc.player.getPersistentData().getInt(ID+".pin") & 3)!=2)
@@ -406,9 +488,37 @@ public final class ClientPreview {
             if (d.get(TaoistMenu.JOB+1)!=Commission.DONE || d.get(TaoistMenu.CASH)!=expectedCoins || d.get(TaoistMenu.COUNT)!=0
                     || (mc.player.getPersistentData().getInt(ID+".pin") & 3)!=0) throw new IllegalStateException("Return payout");
             System.out.println("FOLKLORE_RETURN_OK 34 + "+(expectedCoins-58)+" + 24 = "+expectedCoins);
-            mc.player.closeContainer();
+            server.execute(() -> {
+                var p=server.getPlayerList().getPlayer(uuid);
+                if (p.getInventory().countItem(Pattern.WARD.scroll.get())!=1) throw new IllegalStateException("No gift");
+                Trade.give(p,Fuzhou.COIN.get(),64);
+            });
         }
-        if (ticks==595) mc.stop();
+        if (ticks==604) press(mc,245,44);
+        if (ticks==620) press(mc,67,177);
+        if (ticks==645) {
+            photo(mc,"scrolls.png");
+            press(mc,221,173);
+        }
+        if (ticks==671) {
+            var d=((TaoistMenu)mc.player.containerMenu).data;
+            if (d.get(TaoistMenu.STOCK+Trade.THUNDER.ordinal())!=0 || d.get(TaoistMenu.CASH)!=expectedCoins+64-96)
+                throw new IllegalStateException("Scroll stock or price");
+            mc.player.closeContainer();
+            server.execute(() -> {
+                var p=server.getPlayerList().getPlayer(uuid);
+                var inv=p.getInventory();
+                int slot=inv.findSlotMatchingItem(Pattern.THUNDER.scroll.get().getDefaultInstance());
+                if (slot<0) throw new IllegalStateException("Missing paid scroll");
+                inv.selected=slot<9 ? slot : 0;
+                if (slot>=9) inv.pickSlot(slot);
+                Pattern.THUNDER.scroll.get().use(p.level(),p,net.minecraft.world.InteractionHand.MAIN_HAND);
+                if (!Pattern.THUNDER.known(p) || inv.countItem(Pattern.THUNDER.scroll.get())!=0)
+                    throw new IllegalStateException("Scroll use failed");
+                System.out.println("FOLKLORE_SCROLL_OK gift, order, stock, payment, reading");
+            });
+        }
+        if (ticks==698) mc.stop();
     }
     private static void shrine(Minecraft mc) throws Exception {
         var server = mc.getSingleplayerServer();

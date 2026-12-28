@@ -1,0 +1,22 @@
+{
+  "name": "荒坟与墓地",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:gravestone",
+  "sortnum": 9,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "穿过林子，若看见一方青石碑和一盏红烛，附近可能还有别的墓。荒坟只有一座墓。小型墓地有三至五座，入口立着两盏灯。$(br2)每处各有四分之一的机会留下空木棺或木桶，两者可以同时出现。桶里有二至八张纸钱或一至四支香。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:gravestone",
+      "recipe2": "chinese_folklore:grave_soil"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:stone_offering_stand",
+      "recipe2": "chinese_folklore:joss_paper"
+    }
+  ]
+}
