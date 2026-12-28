@@ -126,7 +126,7 @@ def ghost():
     name=M+'wandering_ghost'
     write(A/'models/item/wandering_ghost_spawn_egg.json',dict(parent=V+'item/template_spawn_egg'))
     write(D/'tags/worldgen/structure/haunts.json',dict(replace=False,values=[M+n for n in ('lonely_grave','small_cemetery','mortuary')]))
-    write(D/'tags/entity_type/supernatural.json',dict(replace=False,values=read(D/'tags/entity_type/zombie_like.json')['values']+[name]))
+    write(D/'tags/entity_type/supernatural.json',dict(replace=False,values=read(D/'tags/entity_type/zombie_like.json')['values']+[name,M+'hostile_paper_doll']))
     write(D/'tags/damage_type/physical.json',dict(replace=False,values=[V+n for n in
           ('player_attack','mob_attack','mob_attack_no_aggro','sting','arrow','trident','thrown')]))
     write(D/'neoforge/biome_modifier/wandering_ghost.json',dict(type='neoforge:add_spawns',biomes='#'+M+'has_structure/graves',

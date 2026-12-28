@@ -371,5 +371,9 @@
   "fuzhou.chinese_folklore.repose_layout": "供盘盛糯米饭，桌上放三张纸钱。点燃双烛与鼎中两支香，让六格内的游魂保持显形。",
   "taoist.chinese_folklore.ghostJob": "平息亡魂",
   "taoist.chinese_folklore.task2": "在法坛超度三名自然游魂。",
-  "taoist.chinese_folklore.repose_reward": "雷击卷 · 10 经验"
+  "taoist.chinese_folklore.repose_reward": "雷击卷 · 10 经验",
+  "block.chinese_folklore.paper_doll": "装饰纸人",
+  "entity.chinese_folklore.hostile_paper_doll": "敌对纸人",
+  "item.chinese_folklore.hostile_paper_doll_spawn_egg": "敌对纸人刷怪蛋",
+  "subtitles.chinese_folklore.paper_step": "纸人窸窣作响"
 }

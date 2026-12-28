@@ -146,6 +146,7 @@ public final class ChineseFolklore {
         Gravestone.register();
         OfferingPlate.register();
         WanderingGhost.register(bus);
+        PaperDoll.register(bus);
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);

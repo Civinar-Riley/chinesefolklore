@@ -1,0 +1,17 @@
+{
+  "name": "Paper Attendants",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:paper_doll",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Memorize the positions of the red-cheeked figures at graves and mortuaries. Looking at a disguised doll within 16 blocks keeps it still. Walls block your gaze.$(br2)Half a second after everyone looks away, it can follow. Within 3 blocks it attacks even when watched."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:paper_doll",
+      "text": "Crafted figures are always safe. Leave two blocks clear above solid ground.$(br2)Revelation unmasks hostile dolls. Fire deals double damage. House wards repel them."
+    }
+  ]
+}

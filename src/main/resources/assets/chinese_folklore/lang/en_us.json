@@ -371,5 +371,9 @@
   "fuzhou.chinese_folklore.repose_layout": "Put sticky rice in the plate and 3 joss papers on the altar. Light 2 candles and 2 sticks in the ding. Reveal a ghost within 6 blocks.",
   "taoist.chinese_folklore.ghostJob": "Restless Souls",
   "taoist.chinese_folklore.task2": "Lay 3 wild ghosts to rest.",
-  "taoist.chinese_folklore.repose_reward": "Thunder · 10 XP"
+  "taoist.chinese_folklore.repose_reward": "Thunder · 10 XP",
+  "block.chinese_folklore.paper_doll": "Paper Attendant",
+  "entity.chinese_folklore.hostile_paper_doll": "Haunted Paper Doll",
+  "item.chinese_folklore.hostile_paper_doll_spawn_egg": "Haunted Paper Doll Spawn Egg",
+  "subtitles.chinese_folklore.paper_step": "Paper rustles"
 }

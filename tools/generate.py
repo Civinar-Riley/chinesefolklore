@@ -554,3 +554,5 @@ import scrolls
 scrolls.generate()
 import spirits
 spirits.generate()
+import paper_dolls
+paper_dolls.generate()

@@ -73,7 +73,13 @@ def structures():
             # Independent Bernoulli(1/4) draws compiled into 9:3:3:1 template weights.
             for coffin,barrel in [(False,False),(True,False),(False,True),(True,True)]:
                 variant = str(count) + ('_coffin' if coffin else '') + ('_barrel' if barrel else '')
-                layout(count,coffin,barrel).save(variant,name,height=6)
+                court=layout(count,coffin,barrel)
+                if count==1:
+                    places=[(2,1,5)]
+                else:
+                    places=[(x,1,court.depth-5) for x in (4,6,8,10)]
+                figures=court.paper_display(places,{4:2,5:1}.get(count))
+                court.save(variant,name,height=6,entities=figures)
                 elem = dict(element_type=V+'single_pool_element',location=M+name+'/'+variant,
                             projection='rigid',processors=V+'empty')
                 elements.append(dict(weight=(1 if coffin else 3)*(1 if barrel else 3),element=elem))

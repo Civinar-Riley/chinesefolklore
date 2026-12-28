@@ -31,8 +31,9 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean PAPER = Boolean.getBoolean("folklore.paper");
     private static final boolean SPIRITS = Boolean.getBoolean("folklore.spirits");
-    private static final boolean GRAVES = SPIRITS || Boolean.getBoolean("folklore.graves");
+    private static final boolean GRAVES = PAPER || SPIRITS || Boolean.getBoolean("folklore.graves");
     private static final boolean TEMPLE = Boolean.getBoolean("folklore.temple");
     private static final boolean SHRINE = Boolean.getBoolean("folklore.shrine");
     private static final boolean MORTUARY = Boolean.getBoolean("folklore.mortuary");
@@ -204,12 +205,13 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(GRAVES ? Long.getLong("folklore.graveSeed",271230L) : 271228L,GRAVES || TEMPLE || SHRINE || MORTUARY && SURVEY,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(GRAVES || TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (PAPER && (ticks >= 12 || mc.screen == null)) { paper(mc); return; }
         if (SPIRITS && (ticks >= 12 || mc.screen == null)) { spirits(mc); return; }
         if (GRAVES && (ticks >= 12 || mc.screen == null)) { graves(mc); return; }
         if (TEMPLE && (ticks >= 12 || mc.screen == null)) { temple(mc); return; }
@@ -325,11 +327,116 @@ public final class ClientPreview {
         movedAt=w.getServer().getTickCount();
         graveReady=true;
     }
+    private static PaperDoll doll;
+    private static volatile int paperStage;
+    private static net.minecraft.world.phys.Vec3 original;
+    private static void paper(Minecraft mc) throws Exception {
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        ticks++;
+        if (ticks==12) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(uuid);
+            findGrave(p,false);
+            p.serverLevel().setDayTime(12600);
+            camera(p,9,0,-.12,0,7);
+            paperStage=1;
+        });
+        if (ticks==13 && paperStage<1 || ticks==80 && (server.getTickCount()-movedAt<140 ||
+                !mc.levelRenderer.hasRenderedAllSections() && server.getTickCount()-movedAt<220)) {
+            if (++waitTicks>2600) throw new IllegalStateException("Cemetery timed out");
+            ticks--; return;
+        }
+        if (ticks==82) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(uuid);
+            var w=p.serverLevel();
+            var dolls=w.getEntitiesOfClass(PaperDoll.class,new net.minecraft.world.phys.AABB(base).inflate(9));
+            int halves=0;
+            for (var pos:BlockPos.betweenClosed(base.offset(-7,0,-7),base.offset(7,1,7)))
+                if (w.getBlockState(pos).is(PaperFigure.FIGURE.get())) halves++;
+            System.out.println("FOLKLORE_PAPER_SITE "+dolls+" halves="+halves+" front="+front);
+            if (dolls.size()!=1 || halves!=6) throw new IllegalStateException("Paper attendants missing");
+            doll=dolls.getFirst();
+            original=doll.position();
+            p.setGameMode(GameType.SURVIVAL);
+            camera(p,9,0,0,0,7);
+            movedAt=server.getTickCount();
+            paperStage=2;
+        });
+        if (ticks==115) {
+            if (paperStage<2 || server.getTickCount()-movedAt<35) {
+                if (++waitTicks>2900) throw new IllegalStateException("Paper display unavailable");
+                ticks--; return;
+            }
+            photo(mc,"attendants.png");
+        }
+        if (ticks==120) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(uuid);
+            if (!doll.still() || doll.position().distanceTo(original)>.02) throw new IllegalStateException("Moved while watched");
+            System.out.println("FOLKLORE_WATCH_OK at "+original+" yaw="+doll.getYRot());
+            camera(p,10,0,0,180,5);
+            movedAt=server.getTickCount();
+            paperStage=3;
+        });
+        if (ticks==121) {
+            if (paperStage<3 || server.getTickCount()-movedAt<24) {
+                if (++waitTicks>3150) throw new IllegalStateException("Turn timed out");
+                ticks--; return;
+            }
+            server.execute(()->{
+                var p=server.getPlayerList().getPlayer(uuid);
+                camera(p,10,0,0,0,7);
+                movedAt=server.getTickCount();
+                paperStage=4;
+            });
+        }
+        if (ticks==153) {
+            if (paperStage<4 || server.getTickCount()-movedAt<20) {
+                if (++waitTicks>3400) throw new IllegalStateException("Look back timed out");
+                ticks--; return;
+            }
+            photo(mc,"stalking.png");
+            server.execute(()->{
+                var p=server.getPlayerList().getPlayer(uuid);
+                System.out.println("FOLKLORE_STALK displacement="+doll.position().distanceTo(original)+" still="+doll.still()+" fighting="+doll.fighting());
+                if (!doll.still() || doll.position().distanceTo(original)<.2) throw new IllegalStateException("Failed to stalk");
+                var charm=Revelation.CHARM.get();
+                p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(charm));
+                charm.use(p.level(),p,net.minecraft.world.InteractionHand.MAIN_HAND);
+                if (!doll.fighting() || !p.getMainHandItem().isEmpty()) throw new IllegalStateException("Revelation failed");
+                System.out.println("FOLKLORE_PAPER_REVEAL_OK");
+                movedAt=server.getTickCount();
+                paperStage=5;
+            });
+        }
+        if (ticks==168) {
+            if (paperStage<5 || server.getTickCount()-movedAt<10) {
+                if (++waitTicks>3650) throw new IllegalStateException("Reveal timed out");
+                ticks--; return;
+            }
+            photo(mc,"unmasked.png");
+        }
+        if (ticks==190) photo(mc,"attack.png");
+        if (ticks==220) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(uuid);
+            if (p.getHealth()>=20) throw new IllegalStateException("No attack");
+            System.out.println("FOLKLORE_PAPER_ATTACK_OK hp="+p.getHealth());
+            paperStage=6;
+        });
+        if (ticks==225) {
+            if (paperStage<6) {
+                if (++waitTicks>3800) throw new IllegalStateException("Attack timed out");
+                ticks--; return;
+            }
+            mc.stop();
+        }
+    }
     private static WanderingGhost ghost;
     private static volatile boolean ghostChecked;
     private static void prepareGhost(ServerPlayer p) {
         findGrave(p,false);
         var w=p.serverLevel();
+        // Keep the altar demonstration isolated from the cemetery ambush.
+        for (var figure:w.getEntitiesOfClass(PaperDoll.class,new net.minecraft.world.phys.AABB(base).inflate(9))) figure.discard();
         var type=WanderingGhost.TYPE.get();
         var at=relative(0,0);
         if (!WanderingGhost.nearHaunt(w,at) || WanderingGhost.nearHaunt(w,at.above(64)))

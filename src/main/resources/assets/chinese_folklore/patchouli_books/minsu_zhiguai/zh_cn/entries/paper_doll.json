@@ -1,0 +1,17 @@
+{
+  "name": "纸人回眸",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:paper_doll",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "走过义庄或墓地时，记住彩衣纸人站在哪里。有人在十六格内正对它、视线未被墙挡住时，伪装的纸人便不会走动。$(br2)所有人移开视线半秒后，它就能跟上来。别让它靠近三格，破了伪装，盯着它也没用了。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:paper_doll",
+      "text": "亲手做的纸人永远安全。放在坚固的地面上，头顶要留空。$(br2)显形符能揭穿敌对纸人。火焰对它造成双倍伤害，镇宅符能将它驱离。"
+    }
+  ]
+}

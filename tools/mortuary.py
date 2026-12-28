@@ -248,6 +248,20 @@ class Court:
         name=name if ':' in name else M+name
         self.blocks[x,y,z]=(name,tuple((k,str(v).lower()) for k,v in props.items()),tag)
 
+    def paper_display(self, places, ambush):
+        # Only structure templates can mix in a monster. Placed blocks never perform a spawn roll.
+        entities=[]
+        for i,(x,y,z) in enumerate(places):
+            for dy,half in enumerate(('lower','upper')):
+                if i==ambush:
+                    self.put(x,y+dy,z,V+'air')
+                else:
+                    self.put(x,y+dy,z,'paper_doll',half=half,facing='south')
+            if i==ambush:
+                entities.append(dict(blockPos=[x,y,z],pos=[x+.5,float(y),z+.5],
+                                     nbt=dict(id=M+'hostile_paper_doll',PersistenceRequired=1)))
+        return entities
+
     def save(self, name, folder='mortuary', height=15, entities=None):
         palette={}; blocks=[]
         for pos,(item,props,tag) in self.blocks.items():
@@ -414,7 +428,10 @@ def structures():
     for layout in range(3):
         for royal in [False,True]:
             name=['west','pond','gallery'][layout]+('_rear' if royal else '')
-            court=Court(layout,royal); court.build(); court.save(name)
+            court=Court(layout,royal); court.build()
+            places=[(court.mid+dx,2,10) for dx in (-3,3)]+[(court.mid+dx,2,15) for dx in (-4,4)]
+            figures=court.paper_display(places, [0,None,1][layout])
+            court.save(name,entities=figures)
             element=dict(element_type=V+'single_pool_element',location=M+'mortuary/'+name,projection='rigid',processors=V+'empty')
             entries.append(dict(weight=1 if royal else 3,element=element))
     write(D/'worldgen/template_pool/mortuary.json',dict(name=M+'mortuary',fallback=V+'empty',elements=entries))

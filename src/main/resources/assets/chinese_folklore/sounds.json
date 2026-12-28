@@ -52,5 +52,11 @@
     "sounds": [
       "chinese_folklore:coffin_knock"
     ]
+  },
+  "paper_step": {
+    "subtitle": "subtitles.chinese_folklore.paper_step",
+    "sounds": [
+      "chinese_folklore:paper_step"
+    ]
   }
 }

@@ -38,7 +38,10 @@ final class Revelation extends Item {
                 if (targets.isEmpty()) { p.displayClientMessage(msg("no_spirit"),true); return InteractionResultHolder.fail(stack); }
                 for (var m:targets) {
                     if (m instanceof WanderingGhost ghost) ghost.reveal(400);
-                    else m.addEffect(new MobEffectInstance(MobEffects.GLOWING,400,0,false,false,true));
+                    else {
+                        if (m instanceof PaperDoll doll) doll.unmask();
+                        m.addEffect(new MobEffectInstance(MobEffects.GLOWING,400,0,false,false,true));
+                    }
                 }
                 var gold=new DustParticleOptions(new Vector3f(1,.86f,.35f),1.15f);
                 for (int i=0;i<48;i++) {
