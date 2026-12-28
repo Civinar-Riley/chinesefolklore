@@ -180,7 +180,7 @@
   "fuzhou.chinese_folklore.halt": "赶尸 · 停步 %s 具　剩 %s 秒",
   "fuzhou.chinese_folklore.reclaim": "原地等候 %s 具　%s 秒内摇铃接管",
   "fuzhou.chinese_folklore.lost": "　失联 %s 具　找回剩 %s 秒",
-  "fuzhou.chinese_folklore.rite0": "赶尸铃开光",
+  "fuzhou.chinese_folklore.rite0": "法铃开光",
   "fuzhou.chinese_folklore.rite1": "驱除尸毒",
   "fuzhou.chinese_folklore.rite2": "驱除僵尸",
   "fuzhou.chinese_folklore.incense": "鼎中燃香",
@@ -359,5 +359,17 @@
   "item.chinese_folklore.guard_scroll": "符箓残卷·护身",
   "item.chinese_folklore.guard_talisman": "护身符",
   "item.chinese_folklore.thunder_scroll": "高级符箓残卷·雷击",
-  "item.chinese_folklore.thunder_talisman": "雷击符"
+  "item.chinese_folklore.thunder_talisman": "雷击符",
+  "block.chinese_folklore.offering_plate": "供盘",
+  "entity.chinese_folklore.wandering_ghost": "游魂",
+  "item.chinese_folklore.wandering_ghost_spawn_egg": "游魂刷怪蛋",
+  "fuzhou.chinese_folklore.rite4": "超度游魂",
+  "fuzhou.chinese_folklore.ghost_missing": "未发现已显形游魂",
+  "fuzhou.chinese_folklore.plate_count": "%s　%s / 16",
+  "fuzhou.chinese_folklore.plate_limit": "每盘只能放同一种食物，最多十六份",
+  "fuzhou.chinese_folklore.lack_count": "缺 %s",
+  "fuzhou.chinese_folklore.repose_layout": "供盘盛糯米饭，桌上放三张纸钱。点燃双烛与鼎中两支香，让六格内的游魂保持显形。",
+  "taoist.chinese_folklore.ghostJob": "平息亡魂",
+  "taoist.chinese_folklore.task2": "在法坛超度三名自然游魂。",
+  "taoist.chinese_folklore.repose_reward": "雷击卷 · 10 经验"
 }

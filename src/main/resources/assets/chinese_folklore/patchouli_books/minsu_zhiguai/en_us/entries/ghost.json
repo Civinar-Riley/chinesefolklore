@@ -1,0 +1,25 @@
+{
+  "name": "Laying Ghosts to Rest",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:offering_plate",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Look for floating robes near graves and mortuaries at night. Ghosts vanish for four seconds. They can still be hit, but take half physical damage.$(br2)Use Revelation within 12 blocks to restore full damage for 20 seconds. Late arrivals stay hidden."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:offering_plate",
+      "recipe2": "chinese_folklore:sticky_rice_bowl"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Put a rice bowl in a plate, 3 joss papers on the altar. Light 2 red candles and 2 sticks in an ash-filled ding.$(br2)Reveal a ghost within 6 blocks. Sneak-use the altar empty-handed and choose Repose. Keep it revealed for 10 s to get a bowl and 5 XP. Close to cancel."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Accept Restless Souls from the elder before laying three wild ghosts to rest. Only your own successful rites count. Kills, spawn eggs and commands do not count.$(br2)Claim a Thunder scroll and 10 XP. Read it and trace the pattern with a copper ingot."
+    }
+  ]
+}

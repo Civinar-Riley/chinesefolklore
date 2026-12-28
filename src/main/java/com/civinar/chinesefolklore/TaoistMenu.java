@@ -8,9 +8,9 @@ import net.minecraft.world.item.*;
 
 final class TaoistMenu extends AbstractContainerMenu {
     static final int ELDER=0, CASH=1, GEMS=2, STOCK=3, PRICE=STOCK+Trade.ALL.length;
-    static final int JOB=PRICE+Trade.ALL.length, PROGRESS=JOB+2, TRACK=PROGRESS+2, KNOWN=TRACK+1;
+    static final int JOB=PRICE+Trade.ALL.length, PROGRESS=JOB+ALL.length, TRACK=PROGRESS+ALL.length, KNOWN=TRACK+1;
     static final int TEMPLE=KNOWN+4, COUNT=TEMPLE+1, PAY=COUNT+1, QUOTE=PAY+1, MESSAGE=QUOTE+1;
-    static final int BUY=1000, ACCEPT=10, PIN_JOB=12, CLAIM=14, LEARN=16, DELIVER=100;
+    static final int BUY=1000, ACCEPT=10, PIN_JOB=ACCEPT+ALL.length, CLAIM=PIN_JOB+ALL.length, LEARN=CLAIM+ALL.length, DELIVER=100;
     static final int TYPES=MESSAGE+1, MAX_TYPES=16;
     final ContainerData data=new SimpleContainerData(TYPES+MAX_TYPES);
     private final Taoist host;
@@ -45,7 +45,7 @@ final class TaoistMenu extends AbstractContainerMenu {
             data.set(GEMS,visitor.getInventory().countItem(Items.EMERALD));
             return;
         }
-        for (var job : Commission.values()) {
+        for (var job : ALL) {
             data.set(JOB+job.ordinal(),job.state(visitor));
             data.set(PROGRESS+job.ordinal(),job.progress(visitor));
         }
@@ -73,24 +73,19 @@ final class TaoistMenu extends AbstractContainerMenu {
         super.broadcastChanges();
     }
     static int order(int row,int n) { return BUY+row*256+n-1; }
+    static final Commission[] TEACHERS={CINNABAR_RUN,PROCESSION};
     static final Pattern[] LESSONS={Pattern.SWIFT,Pattern.REVEAL,Pattern.CLEANSE,Pattern.GUARD};
     private boolean elderAction(int key) {
         if (key==DELIVER+data.get(QUOTE)) return offer.complete(visitor,host);
         if (key<ACCEPT || key>=LEARN+LESSONS.length) return false;
-        int i=key%2;
-        var job=Commission.values()[i];
-        return switch (key-i) {
-            case ACCEPT -> job.accept(visitor);
-            case PIN_JOB -> job.track(visitor);
-            case CLAIM -> job.claim(visitor);
-            case LEARN, LEARN+2 -> {
-                var lesson=LESSONS[key-LEARN];
-                if (job.state(visitor)!=DONE || lesson.known(visitor)) yield false;
-                Handbook.knowledge(visitor).putBoolean(lesson.key,true);
-                yield true;
-            }
-            default -> false;
-        };
+        if (key<PIN_JOB) return ALL[key-ACCEPT].accept(visitor);
+        if (key<CLAIM) return ALL[key-PIN_JOB].track(visitor);
+        if (key<LEARN) return ALL[key-CLAIM].claim(visitor);
+        int index=key-LEARN;
+        var lesson=LESSONS[index];
+        if (TEACHERS[index%TEACHERS.length].state(visitor)!=DONE || lesson.known(visitor)) return false;
+        Handbook.knowledge(visitor).putBoolean(lesson.key,true);
+        return true;
     }
     @Override public boolean clickMenuButton(Player p,int key) {
         if (host==null || !stillValid(p) || p.level().isClientSide) return false;

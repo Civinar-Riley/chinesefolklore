@@ -1,0 +1,25 @@
+{
+  "name": "游魂与超度",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:offering_plate",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "夜行义庄、荒坟和小型墓地时，留意离地的衣角。游魂会隐身四秒，此时仍可命中，普通物理伤害减半。$(br2)用显形符探查身边十二格。游魂现身二十秒，期间失去减伤。后来走进范围的游魂不会显形。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:offering_plate",
+      "recipe2": "chinese_folklore:sticky_rice_bowl"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "在供桌周围摆好供盘、两支红烛和有灰的鼎。右键把一碗糯米饭放进盘中，空手可取回。把三张纸钱分开放在桌上，点燃双烛和鼎中两支香。$(br2)引游魂到桌心六格内，显形后潜行空手右键供桌，选「超度游魂」。十秒后返还空碗，得五点经验。中途关窗不扣供品。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "老道士有一项「平息亡魂」委托。先接下，再亲自超度三名自然生成的游魂。每名只记一次。击杀、刷怪蛋和指令生成的目标都不算。$(br2)回道观可领雷击残卷一卷和十点经验。读卷之后，用铜锭在制符台描绘图样。"
+    }
+  ]
+}

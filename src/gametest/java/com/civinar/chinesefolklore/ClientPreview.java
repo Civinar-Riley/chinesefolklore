@@ -31,7 +31,8 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
-    private static final boolean GRAVES = Boolean.getBoolean("folklore.graves");
+    private static final boolean SPIRITS = Boolean.getBoolean("folklore.spirits");
+    private static final boolean GRAVES = SPIRITS || Boolean.getBoolean("folklore.graves");
     private static final boolean TEMPLE = Boolean.getBoolean("folklore.temple");
     private static final boolean SHRINE = Boolean.getBoolean("folklore.shrine");
     private static final boolean MORTUARY = Boolean.getBoolean("folklore.mortuary");
@@ -203,12 +204,13 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(GRAVES ? Long.getLong("folklore.graveSeed",271230L) : 271228L,GRAVES || TEMPLE || SHRINE || MORTUARY && SURVEY,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(GRAVES || TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (SPIRITS && (ticks >= 12 || mc.screen == null)) { spirits(mc); return; }
         if (GRAVES && (ticks >= 12 || mc.screen == null)) { graves(mc); return; }
         if (TEMPLE && (ticks >= 12 || mc.screen == null)) { temple(mc); return; }
         if (SHRINE && (ticks >= 12 || mc.screen == null)) { shrine(mc); return; }
@@ -323,6 +325,126 @@ public final class ClientPreview {
         movedAt=w.getServer().getTickCount();
         graveReady=true;
     }
+    private static WanderingGhost ghost;
+    private static volatile boolean ghostChecked;
+    private static void prepareGhost(ServerPlayer p) {
+        findGrave(p,false);
+        var w=p.serverLevel();
+        var type=WanderingGhost.TYPE.get();
+        var at=relative(0,0);
+        if (!WanderingGhost.nearHaunt(w,at) || WanderingGhost.nearHaunt(w,at.above(64)))
+            throw new IllegalStateException("Ghost habitat");
+        w.setDayTime(18000);
+        w.updateSkyBrightness();
+        var site=BlockPos.betweenClosedStream(at.offset(-7,0,-7),at.offset(7,0,7)).filter(pos ->
+                w.isEmptyBlock(pos) && w.isEmptyBlock(pos.above()) && WanderingGhost.spawn(type,w,
+                        net.minecraft.world.entity.MobSpawnType.NATURAL,pos,w.random)).findFirst().orElseThrow().immutable();
+        w.setDayTime(6000);
+        w.updateSkyBrightness();
+        if (WanderingGhost.spawn(type,w,net.minecraft.world.entity.MobSpawnType.NATURAL,site,w.random))
+            throw new IllegalStateException("Daytime spawn");
+        System.out.println("FOLKLORE_HAUNT_OK night only, site="+site);
+        w.setDayTime(12640);
+        w.updateSkyBrightness();
+        ghost=type.create(w);
+        ghost.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,front.toYRot()-12,0);
+        ghost.setYHeadRot(front.toYRot()-12);
+        ghost.setNoAi(true);
+        w.addFreshEntity(ghost);
+        camera(p,3,-1,-.1,-17,10);
+        ghostChecked=true;
+    }
+    private static void layAltar(ServerPlayer p) {
+        var w=p.serverLevel();
+        var at=relative(3,0);
+        for (int x=-3;x<=3;x++) for (int z=2;z<=6;z++) {
+            var pos=relative(z,x);
+            w.setBlock(pos.below(),block(Math.abs(x)<=1?"polished_bluestone":"blue_bricks"),3);
+            w.setBlock(pos,Blocks.AIR.defaultBlockState(),3);
+            w.setBlock(pos.above(),Blocks.AIR.defaultBlockState(),3);
+        }
+        var state=Rites.PEACH_ALTAR.get().defaultBlockState().setValue(OfferingTable.FACE,front);
+        w.setBlock(at,state,3);
+        Rites.PEACH_ALTAR.get().setPlacedBy(w,at,state,p,ItemStack.EMPTY);
+        for (int x=-1;x<=1;x++) {
+            var tray=(Offerings)w.getBlockEntity(relative(3,x));
+            tray.items.set(1,new ItemStack(Gravestone.MONEY.get()));
+            tray.sync();
+        }
+        for (int x:new int[]{-2,2}) {
+            w.setBlock(relative(3,x),Gravestone.STAND.get().defaultBlockState(),3);
+            w.setBlock(relative(3,x).above(),Rites.CANDLE.get().defaultBlockState().setValue(CandleBlock.LIT,true),3);
+        }
+        w.setBlock(relative(4,1),ROUND.get().defaultBlockState(),3);
+        var ding=(IncenseEntity)w.getBlockEntity(relative(4,1));
+        ding.addAsh(); ding.insert(); ding.insert(); ding.ignite(w);
+        w.setBlock(relative(4,-1),Gravestone.STAND.get().defaultBlockState(),3);
+        w.setBlock(relative(4,-1).above(),OfferingPlate.PLATE.get().defaultBlockState(),3);
+        var dish=(OfferingPlate.Contents)w.getBlockEntity(relative(4,-1).above());
+        dish.add(new ItemStack(Economy.RICE_BOWL.get()));
+        camera(p,7,-1,1.04,-12,17);
+        p.setGameMode(GameType.CREATIVE);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,Revelation.CHARM.get().getDefaultInstance());
+        Revelation.CHARM.get().use(w,p,net.minecraft.world.InteractionHand.MAIN_HAND);
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        if (!ghost.revealed() || ghost.isInvisible()) throw new IllegalStateException("Revelation");
+    }
+    private static void spirits(Minecraft mc) throws Exception {
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        if (++ticks==12) server.execute(()->prepareGhost(server.getPlayerList().getPlayer(uuid)));
+        if (ticks==13 && !ghostChecked || ticks==80 && !mc.levelRenderer.hasRenderedAllSections() && server.getTickCount()-movedAt<160) {
+            if (++waitTicks>2400) throw new IllegalStateException("Ghost terrain timed out");
+            ticks--; return;
+        }
+        if (ticks==90) photo(mc,"ghost.png");
+        if (ticks==95) server.execute(()->layAltar(server.getPlayerList().getPlayer(uuid)));
+        if (ticks==135) photo(mc,"offerings.png");
+        if (ticks==136) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(uuid);
+            p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,owner)->new RitualMenu(id,inv,relative(3,0)),Rites.PEACH_ALTAR.get().getName()));
+        });
+        if (ticks==150 || ticks==165) {
+            if (!(mc.screen instanceof RitualScreen screen) || ticks==165 && !((RitualMenu)mc.player.containerMenu).ready()) {
+                if (++waitTicks>2600) throw new IllegalStateException("Ritual menu unavailable");
+                ticks--; return;
+            }
+            if (ticks==150) screen.mouseClicked(screen.getGuiLeft()+218,screen.getGuiTop()+37,0);
+            else {
+                if (((RitualMenu)mc.player.containerMenu).rite()!=RitualMenu.Rite.REPOSE) throw new IllegalStateException("Repose tab");
+                screen.mouseClicked(screen.getGuiLeft()+187,screen.getGuiTop()+174,0);
+            }
+        }
+        if (ticks==238) {
+            var m=(RitualMenu)mc.player.containerMenu;
+            if (m.data.get(7)<=0 || !m.ready()) throw new IllegalStateException("No countdown");
+            photo(mc,"repose.png");
+        }
+        if (ticks==380) {
+            if (((RitualMenu)mc.player.containerMenu).data.get(7)>0) {
+                if (++waitTicks>2900) throw new IllegalStateException("No settlement");
+                ticks--; return;
+            }
+            ghostChecked=false;
+            server.execute(()->{
+                var p=server.getPlayerList().getPlayer(uuid);
+                var w=p.serverLevel();
+                if (ghost.isAlive() || p.totalExperience!=5 || p.getInventory().countItem(Items.BOWL)!=1 || CoinPouch.balance(p)!=0
+                        || ((IncenseEntity)w.getBlockEntity(relative(4,1))).available(w)!=0
+                        || ((OfferingPlate.Contents)w.getBlockEntity(relative(4,-1).above())).portions()!=0)
+                    throw new IllegalStateException("Wrong settlement");
+                System.out.println("FOLKLORE_REPOSE_OK one bowl, 5 XP, no coins");
+                ghostChecked=true;
+            });
+        }
+        if (ticks==385) {
+            if (!ghostChecked) {
+                if (++waitTicks>3100) throw new IllegalStateException("Server check");
+                ticks--; return;
+            }
+            mc.stop();
+        }
+    }
     private static void graves(Minecraft mc) throws Exception {
         var server=mc.getSingleplayerServer();
         var uuid=mc.player.getUUID();
@@ -435,12 +557,13 @@ public final class ClientPreview {
             case 310 -> press(mc,257,102);
             case 319,343 -> press(mc,220,173);
             case 334 -> press(mc,58,65);
-            case 383,402 -> press(mc,231,108);
+            case 383,402 -> press(mc,231,88);
             case 419 -> press(mc,119,43);
             case 436 -> press(mc,229,82);
             case 456,550 -> press(mc,45,43);
-            case 470,565 -> press(mc,228,174);
-            case 484 -> press(mc,164,174);
+            case 461 -> press(mc,234,179);
+            case 470,565 -> press(mc,228,135);
+            case 484 -> press(mc,164,135);
             case 505 -> press(mc,179,44);
             case 530 -> {
                 var d=((TaoistMenu)mc.player.containerMenu).data;
@@ -466,7 +589,7 @@ public final class ClientPreview {
         if (ticks==450) photo(mc,"study.png");
         if (ticks==467) {
             var d=((TaoistMenu)mc.player.containerMenu).data;
-            if (d.get(TaoistMenu.KNOWN)!=1 || d.get(TaoistMenu.CASH)!=34 || d.get(TaoistMenu.JOB)!=Commission.DONE)
+            if (d.get(TaoistMenu.JOB+2)!=Commission.ACTIVE || d.get(TaoistMenu.KNOWN)!=1 || d.get(TaoistMenu.CASH)!=34 || d.get(TaoistMenu.JOB)!=Commission.DONE)
                 throw new IllegalStateException("Temple lesson sync");
             photo(mc,"commissions.png");
             System.out.println("FOLKLORE_TEMPLE_OK clue, exchange, incense, commission, lesson");

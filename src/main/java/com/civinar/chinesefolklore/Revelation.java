@@ -36,7 +36,10 @@ final class Revelation extends Item {
                 var targets=w.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(12),m->m.isAlive() && p.distanceToSqr(m)<=144
                         && (m.getType().is(SPIRITS) || Sealing.zombie(m) && m.isInvisible()));
                 if (targets.isEmpty()) { p.displayClientMessage(msg("no_spirit"),true); return InteractionResultHolder.fail(stack); }
-                for (var m:targets) m.addEffect(new MobEffectInstance(MobEffects.GLOWING,400,0,false,false,true));
+                for (var m:targets) {
+                    if (m instanceof WanderingGhost ghost) ghost.reveal(400);
+                    else m.addEffect(new MobEffectInstance(MobEffects.GLOWING,400,0,false,false,true));
+                }
                 var gold=new DustParticleOptions(new Vector3f(1,.86f,.35f),1.15f);
                 for (int i=0;i<48;i++) {
                     double a=Math.PI*i/24;

@@ -24,8 +24,8 @@ public final class TaoistClient {
         var mc=Minecraft.getInstance();
         if (mc.player==null || mc.options.hideGui || mc.screen!=null || mc.player.isSpectator()) return;
         int pin=mc.player.getPersistentData().getInt(ID+".pin"), key=pin & 3;
-        if (key==0 || key>2) return;
-        var job=Commission.values()[key-1];
+        if (key==0 || key>Commission.ALL.length) return;
+        var job=Commission.ALL[key-1];
         int n=key==1 ? Math.min(job.goal,mc.player.getInventory().countItem(CINNABAR.get())) : pin>>2;
         var label=Taoist.label("progress",Taoist.label(job.key),n,job.goal);
         var g=event.getGuiGraphics();

@@ -5,6 +5,7 @@
     "minecraft:zombie_villager",
     "minecraft:husk",
     "minecraft:drowned",
-    "chinese_folklore:qing_zombie"
+    "chinese_folklore:qing_zombie",
+    "chinese_folklore:wandering_ghost"
   ]
 }

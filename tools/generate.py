@@ -552,3 +552,5 @@ graves.generate()
 
 import scrolls
 scrolls.generate()
+import spirits
+spirits.generate()

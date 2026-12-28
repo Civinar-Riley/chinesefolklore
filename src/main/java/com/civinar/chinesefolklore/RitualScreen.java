@@ -30,6 +30,19 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
     }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(Rites.OFFERINGS.get(),ctx->new Display());
+        e.registerBlockEntityRenderer(OfferingPlate.CONTENTS.get(),ctx->new PlateDisplay());
+    }
+    private static final class PlateDisplay implements BlockEntityRenderer<OfferingPlate.Contents> {
+        @Override public void render(OfferingPlate.Contents dish,float t,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
+            if (dish.portions()==0 || dish.food().is(Economy.RICE_BOWL.get())) return;
+            pose.pushPose();
+            pose.translate(.5,.23,.5);
+            pose.mulPose(Axis.YP.rotationDegrees(20));
+            pose.mulPose(Axis.XP.rotationDegrees(-55));
+            pose.scale(.55f,.55f,.55f);
+            Minecraft.getInstance().getItemRenderer().renderStatic(dish.food(),ItemDisplayContext.FIXED,light,overlay,pose,buffers,dish.getLevel(),0);
+            pose.popPose();
+        }
     }
     private static final class Display implements BlockEntityRenderer<Offerings> {
         @Override public void render(Offerings tray,float t,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
@@ -72,12 +85,13 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
             for (int i=0;i<3;i++) for (int j=0;j<3;j++) {
                 g.renderOutline(81+i*30,53+j*30,30,30,0xffb99961);
                 Item item=j==1?Rites.PEACH_ALTAR.get().asItem():j==2 && i==1?ChineseFolklore.ROUND.get().asItem():j==0 && i!=1?Rites.CANDLE.get().asItem():Items.AIR;
+                if (rite==RitualMenu.Rite.REPOSE && j==0 && i==1) item=OfferingPlate.PLATE.get().asItem();
                 g.renderItem(new ItemStack(item),88+i*30,60+j*30);
             }
-            g.drawWordWrap(font,msg("layout_hint"),15,154,222,DARK);
+            g.drawWordWrap(font,msg(rite==RitualMenu.Rite.REPOSE?"repose_layout":"layout_hint"),15,154,222,DARK);
             return;
         }
-        for (int i=0;i<4;i++) button(g,10+i*58,30,57,msg("rite"+i),d.get(0)==i?RED:WOOD);
+        for (int i=0;i<5;i++) button(g,11+i*46,30,45,msg("rite"+i),d.get(0)==i?RED:WOOD);
         if (rite==RitualMenu.Rite.PRAYER) {
             int coins=d.get(6);
             g.renderItem(new ItemStack(ChineseFolklore.INCENSE.get().asItem()),19,55);
@@ -100,17 +114,18 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
         var d=menu.data; var rite=menu.rite();
         for (int i=0;i<5;i++) {
             int y=52+18*i;
-            var material=i==0?msg("incense"):i==1?Rites.CANDLE.get().getName():RitualMenu.material(i).getDescription();
-            var icon=i==0?ChineseFolklore.ROUND.get().asItem():i==1?Rites.CANDLE.get().asItem():RitualMenu.material(i);
+            var material=i==0?msg("incense"):i==1?Rites.CANDLE.get().getName():menu.ingredient(i).getDescription();
+            var icon=i==0?ChineseFolklore.ROUND.get().asItem():i==1?Rites.CANDLE.get().asItem():menu.ingredient(i);
             int need=rite.cost[i], have=d.get(i+1);
             int color=have>=need?JADE:RED;
             g.renderItem(new ItemStack(icon),19,y);
             text(g,material,43,y+4,DARK);
             text(g,Component.literal(have+" / "+need),160,y+4,color);
-            text(g,msg(have>=need?"ok":"lack"),205,y+4,color);
+            var status=have>=need?msg("ok"):msg("lack_count",need-have);
+            text(g,status,234-font.width(status),y+4,color);
         }
         var entity=minecraft.level.getEntity((d.get(8)&65535)|(d.get(9)<<16));
-        Component name=d.get(6)==0?msg("target_missing"):d.get(0)==0?Rites.BELL.get().getDescription():entity!=null?entity.getName():msg("ok");
+        Component name=d.get(6)==0?msg(rite==RitualMenu.Rite.REPOSE?"ghost_missing":"target_missing"):d.get(0)==0?Rites.BELL.get().getDescription():entity!=null?entity.getName():msg("ok");
         text(g,msg("target",name),18,146,d.get(6)==0?RED:JADE);
         if (d.get(6)>1 && d.get(0)!=0) text(g,msg("change"),183,146,RED);
     }
@@ -120,9 +135,9 @@ public final class RitualScreen extends AbstractContainerScreen<RitualMenu> {
         if (x>=174 && x<246 && y>=4 && y<24) { layout=!layout; return true; }
         if (layout) return false;
         int key=-1;
-        if (y>=30 && y<47 && x>=10 && x<242) {
-            int tab=(x-10)/58;
-            key=tab==3?6:tab;
+        if (y>=30 && y<47 && x>=11 && x<241) {
+            int tab=(x-11)/46;
+            key=tab>=3?tab+3:tab;
         }
         if (y>=142 && y<158 && x>=178 && x<245) key=5;
         if (y>=167 && y<184 && x>=125 && x<237) key=menu.data.get(7)>0?4:3;

@@ -13,7 +13,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 @EventBusSubscriber(modid=ID)
 public enum Commission {
-    CINNABAR_RUN("oreJob",16,20), PROCESSION("escortJob",3,24);
+    CINNABAR_RUN("oreJob",16,20), PROCESSION("escortJob",3,24), REPOSE("ghostJob",3,0);
+    static final Commission[] ALL=values();
     static final int OPEN=0, ACTIVE=1, DONE=2;
     static final String PIN="trackedJob", RETURNED="returned";
     final String key;
@@ -22,7 +23,11 @@ public enum Commission {
     int state(Player p) { return Handbook.knowledge(p).getInt(key); }
     int progress(Player p) {
         if (state(p)==DONE) return goal;
-        return this==CINNABAR_RUN ? Math.min(goal,p.getInventory().countItem(CINNABAR.get())) : Handbook.knowledge(p).getInt(RETURNED);
+        return switch (this) {
+            case CINNABAR_RUN -> Math.min(goal,p.getInventory().countItem(CINNABAR.get()));
+            case PROCESSION -> Handbook.knowledge(p).getInt(RETURNED);
+            case REPOSE -> Handbook.knowledge(p).getInt("ghostsAtRest");
+        };
     }
     boolean accept(Player p) {
         if (state(p)!=OPEN) return false;
@@ -41,22 +46,35 @@ public enum Commission {
         Handbook.knowledge(p).putInt(RETURNED,Math.min(PROCESSION.goal,PROCESSION.progress(p)+n));
         sync(p);
     }
+    static void laidToRest(Player p,WanderingGhost ghost) {
+        if (REPOSE.state(p)!=ACTIVE || !ReturnRite.allowed(ghost) || REPOSE.progress(p)>=REPOSE.goal) return;
+        var ledger=Escort.get(p.level().getServer());
+        if (!ledger.delivered.add(ghost.getUUID())) return;
+        ledger.setDirty();
+        Handbook.knowledge(p).putInt("ghostsAtRest",REPOSE.progress(p)+1);
+        sync(p);
+    }
     boolean claim(Player p) {
         if (state(p)!=ACTIVE || progress(p)<goal) return false;
         int slots=Trade.slotsNeeded(p,Fuzhou.COIN.get(),coins);
-        if (this==PROCESSION) slots+=Trade.slotsNeeded(p,Pattern.WARD.scroll.get(),1);
+        var scroll=switch (this) {
+            case PROCESSION -> Pattern.WARD.scroll.get();
+            case REPOSE -> Pattern.THUNDER.scroll.get();
+            default -> null;
+        };
+        if (scroll!=null) slots+=Trade.slotsNeeded(p,scroll,1);
         if (slots>Trade.freeSlots(p)) return false;
         if (this==CINNABAR_RUN && !Trade.take(p,CINNABAR.get(),goal)) return false;
         var data=Handbook.knowledge(p);
         data.putInt(key,DONE);
         if (data.getInt(PIN)==ordinal()+1) data.remove(PIN);
-        Trade.give(p,Fuzhou.COIN.get(),coins);
-        if (this==PROCESSION) Trade.give(p,Pattern.WARD.scroll.get(),1);
+        if (coins>0) Trade.give(p,Fuzhou.COIN.get(),coins);
+        if (scroll!=null) Trade.give(p,scroll,1);
         p.giveExperiencePoints(10);
         sync(p);
         return true;
     }
-    // Synchronize the pinned job and escort count. The client can count its own cinnabar.
+    // Send the tracked job and only its count. The client counts its own cinnabar.
     record Pin(int value) implements CustomPacketPayload {
         static final Type<Pin> TYPE=new Type<>(id("commission_pin"));
         @Override public Type<Pin> type() { return TYPE; }
@@ -66,7 +84,10 @@ public enum Commission {
                 (pin,context) -> context.player().getPersistentData().putInt(ID+".pin",pin.value));
     }
     static void sync(Player p) {
-        if (p instanceof ServerPlayer sp) PacketDistributor.sendToPlayer(sp,new Pin(Handbook.knowledge(p).getInt(PIN) | (PROCESSION.progress(p)<<2)));
+        if (!(p instanceof ServerPlayer sp)) return;
+        int pin=Handbook.knowledge(p).getInt(PIN);
+        int value=pin>0 && pin<=ALL.length ? pin | (ALL[pin-1].progress(p)<<2) : 0;
+        PacketDistributor.sendToPlayer(sp,new Pin(value));
     }
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e) { sync(e.getEntity()); }
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e) { sync(e.getEntity()); }

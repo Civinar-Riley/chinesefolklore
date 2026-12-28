@@ -76,7 +76,7 @@ public class GraveTests {
         h.assertTrue(paper.equals(Set.of(2,3,4,5,6,7,8)) && incense.equals(Set.of(1,2,3,4)),"offering ranges: paper="+paper+", incense="+incense);
         h.succeed();
     }
-    private static void craft(GameTestHelper h, int width, Item output, int count, Item... input) {
+    static void craft(GameTestHelper h, int width, Item output, int count, Item... input) {
         var w=h.getLevel();
         var grid=CraftingInput.of(width,input.length/width,Arrays.stream(input).map(ItemStack::new).toList());
         var result=w.getRecipeManager().getRecipeFor(RecipeType.CRAFTING,grid,w).orElseThrow().value().assemble(grid,w.registryAccess());

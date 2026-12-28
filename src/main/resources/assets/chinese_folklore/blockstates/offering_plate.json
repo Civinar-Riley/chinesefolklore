@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "rice=false": {
+      "model": "chinese_folklore:block/offering_plate"
+    },
+    "rice=true": {
+      "model": "chinese_folklore:block/rice_offering"
+    }
+  }
+}

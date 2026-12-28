@@ -105,31 +105,42 @@ final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
     }
     private void jobs(GuiGraphics g) {
         var d=menu.data;
-        for (var job : Commission.values()) {
-            int i=job.ordinal(), y=62+i*67, stage=d.get(JOB+i), n=d.get(PROGRESS+i);
-            boolean open=stage==Commission.OPEN, done=stage==Commission.DONE, pinned=d.get(TRACK)==i+1;
-            g.fill(15,y,281,y+60,SAND);
-            if (page==0) {
-                g.renderItem((i==0 ? ChineseFolklore.CINNABAR.get() : Rites.BELL.get()).getDefaultInstance(),21,y+4);
-                text(g,label("progress",label(job.key),n,job.goal),43,y+8,147,JADE);
-                text(g,label("state"+stage),204,y+8,72,RED);
-                text(g,label("task"+i),22,y+25,250,INK);
-                text(g,label("reward",job.coins),22,y+44,111,RED);
-                if (done) continue;
-                if (!open) button(g,136,y+38,67,label(pinned ? "unpin" : "pin"),JADE,() -> send(PIN_JOB+i));
-                button(g,207,y+38,67,label(open ? "accept" : "claim"),RED,open || n>=job.goal ? () -> send((open ? ACCEPT : CLAIM)+i) : null);
-            } else {
+        if (page==1) {
+            for (int i=0;i<TEACHERS.length;i++) {
+                int y=62+i*67;
+                var job=TEACHERS[i];
+                boolean done=d.get(JOB+job.ordinal())==Commission.DONE;
+                g.fill(15,y,281,y+60,SAND);
                 text(g,label("requires",label(job.key)),22,y+4,250,INK);
-                for (int slot=0;slot<2;slot++) {
-                    int index=i+2*slot, line=y+16+21*slot;
+                for (int index=i;index<LESSONS.length;index+=TEACHERS.length) {
+                    int line=y+16+21*(index/TEACHERS.length), key=LEARN+index;
                     var lesson=LESSONS[index];
                     g.renderItem(lesson.charm.get().getDefaultInstance(),21,line);
                     text(g,lesson.charm.get().getDescription(),42,line+4,74,JADE);
                     text(g,lesson.ingredient.get().getDescription(),119,line+4,75,RED);
                     boolean known=d.get(KNOWN+index)>0;
-                    button(g,199,line-1,75,label(known ? "known" : "study"),JADE,done && !known ? () -> send(LEARN+index) : null);
+                    button(g,199,line-1,75,label(known ? "known" : "study"),JADE,done && !known ? () -> send(key) : null);
                 }
             }
+            return;
+        }
+        for (var job : Commission.ALL) {
+            int i=job.ordinal(), y=59+i*46, stage=d.get(JOB+i), n=d.get(PROGRESS+i);
+            boolean open=stage==Commission.OPEN, done=stage==Commission.DONE, pinned=d.get(TRACK)==i+1;
+            var icon=switch (job) {
+                case CINNABAR_RUN -> ChineseFolklore.CINNABAR.get();
+                case PROCESSION -> Rites.BELL.get();
+                case REPOSE -> Revelation.CHARM.get();
+            };
+            g.fill(15,y,281,y+43,SAND);
+            g.renderItem(icon.getDefaultInstance(),19,y+3);
+            text(g,label("progress",label(job.key),n,job.goal),38,y+6,91,JADE);
+            text(g,label("state"+stage),134,y+6,55,RED);
+            text(g,job==Commission.REPOSE ? label("repose_reward") : label("reward",job.coins),193,y+6,84,RED);
+            text(g,label("task"+i),20,y+27,done?250:open?188:129,INK);
+            if (done) continue;
+            if (!open) button(g,152,y+21,58,label(pinned ? "unpin" : "pin"),JADE,() -> send(PIN_JOB+i));
+            button(g,215,y+21,61,label(open ? "accept" : "claim"),RED,open || n>=job.goal ? () -> send((open ? ACCEPT : CLAIM)+i) : null);
         }
     }
     private void rite(GuiGraphics g) {

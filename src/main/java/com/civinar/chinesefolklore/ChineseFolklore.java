@@ -144,6 +144,8 @@ public final class ChineseFolklore {
         Swiftness.register();
         Cushion.register();
         Gravestone.register();
+        OfferingPlate.register();
+        WanderingGhost.register(bus);
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);

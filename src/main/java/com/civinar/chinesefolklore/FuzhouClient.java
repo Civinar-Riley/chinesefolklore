@@ -27,6 +27,7 @@ public final class FuzhouClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e) { e.register(MENU.get(), FuzhouScreen::new); }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(DOG.get(), DogRenderer::new);
+        e.registerEntityRenderer(WanderingGhost.TYPE.get(), GhostRenderer::new);
         e.registerEntityRenderer(QING.get(), ctx -> new GeoEntityRenderer<>(ctx, new QingModel()));
         e.registerEntityRenderer(FLIGHT.get(), ThrownItemRenderer::new);
     }

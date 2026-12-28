@@ -32,7 +32,7 @@ public final class Sealing {
     static void register() { /* Load these effect registrations before the registry event. */ }
     static boolean zombie(Entity e) { return e.getType().is(ZOMBIES); }
     static boolean protectedTarget(LivingEntity e) {
-        return Escort.controlled(e) || e.hasEffect(SEALED) || e instanceof ZombieVillager villager && villager.isConverting();
+        return e instanceof WanderingGhost ghost && ghost.inRitual() || Escort.controlled(e) || e.hasEffect(SEALED) || e instanceof ZombieVillager villager && villager.isConverting();
     }
     static boolean eligible(Entity e) { return e instanceof Mob && e.isAlive() && e.getType().is(SEALABLE); }
     static boolean bind(LivingEntity target) {
