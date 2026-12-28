@@ -1,0 +1,94 @@
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+group = 'com.civinar.chinesefolklore'
+version = '0.1.0-alpha.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def testing = providers.gradleProperty('gameTests').isPresent()
+if (testing) {
+    sourceSets.main.java.srcDir('src/gametest/java')
+    sourceSets.main.resources.srcDir('src/gametest/resources')
+}
+neoForge {
+    version = '21.1.268'
+    runs {
+        client {
+            client()
+            if (testing) {
+                systemProperty 'folklore.preview', 'true'
+                if (project.hasProperty('survey')) systemProperty 'folklore.survey', 'true'
+                gameDirectory = file('build/preview')
+                programArguments.addAll '--width', '1440', '--height', '900'
+            }
+        }
+        server { server(); programArgument '--nogui' }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'chinese_folklore'
+        }
+    }
+    mods { chinese_folklore { sourceSet sourceSets.main } }
+}
+repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+// Allow the same pinned runtime jars to be used from the offline build directory.
+def runtimeMods = [
+    geckolib: ['k7D9pAsm', 'geckolib-neoforge-1.21.1-4.9.6.jar'],
+    curios: ['yohfFbgD', 'curios-neoforge-9.5.1+1.21.1.jar'],
+    patchouli: ['BIogJv2D', 'Patchouli-1.21.1-93-NEOFORGE.jar']
+]
+dependencies {
+    runtimeMods.each { slug, spec ->
+        def localJar = file('libs/' + spec[1])
+        if (localJar.isFile()) runtimeOnly files(localJar)
+        else runtimeOnly 'maven.modrinth:' + slug + ':' + spec[0]
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand(version: project.version) }
+}
+jar {
+    onlyIf { !testing }
+    def dateFormat = DateTimeFormatter.BASIC_ISO_DATE
+    def releaseDate = providers.gradleProperty('releaseDate').getOrElse(
+        LocalDate.now(ZoneId.of('Asia/Shanghai')).format(dateFormat))
+    def releaseNumber = providers.gradleProperty('releaseNumber').getOrElse('1')
+    if (!(releaseDate ==~ /[0-9]{8}/) || !(releaseNumber ==~ /[1-9][0-9]*/)) {
+        throw new GradleException('Use -PreleaseDate=yyyyMMdd and a positive -PreleaseNumber (e.g. 1).')
+    }
+    LocalDate.parse(releaseDate, dateFormat)
+    archiveFileName = "chinesefolklore-1.21.1neoforge-${releaseDate}-${releaseNumber}.jar"
+    from('LICENSE')
+}
+
+if (testing) {
+    tasks.named('runClient').configure {
+        doFirst {
+            def options = file('build/preview/options.txt')
+            options.parentFile.mkdirs()
+            options.text = '''version:3955
+onboardAccessibility:false
+renderDistance:5
+simulationDistance:5
+mipmapLevels:2
+maxFps:40
+enableVsync:false
+pauseOnLostFocus:false
+guiScale:2
+'''
+        }
+    }
+}

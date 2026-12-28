@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:blue_brick_wall",
+    "count": 6
+  },
+  "pattern": [
+    "aaa",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "item": "chinese_folklore:blue_bricks"
+    }
+  }
+}

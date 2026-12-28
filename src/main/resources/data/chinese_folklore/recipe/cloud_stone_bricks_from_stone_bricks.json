@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "result": {
+    "id": "chinese_folklore:cloud_stone_bricks",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "minecraft:stone_bricks"
+  }
+}

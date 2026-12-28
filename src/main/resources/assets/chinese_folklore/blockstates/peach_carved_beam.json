@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/peach_carved_beam"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/peach_carved_beam",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/peach_carved_beam",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/peach_carved_beam",
+      "y": 270
+    }
+  }
+}

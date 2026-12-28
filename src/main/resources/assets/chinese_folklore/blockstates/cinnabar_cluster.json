@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/cinnabar_cluster",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/cinnabar_cluster",
+      "y": 90,
+      "x": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/cinnabar_cluster",
+      "y": 180,
+      "x": 90
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/cinnabar_cluster",
+      "y": 270,
+      "x": 90
+    },
+    "facing=up": {
+      "model": "chinese_folklore:block/cinnabar_cluster"
+    },
+    "facing=down": {
+      "model": "chinese_folklore:block/cinnabar_cluster",
+      "x": 180
+    }
+  }
+}

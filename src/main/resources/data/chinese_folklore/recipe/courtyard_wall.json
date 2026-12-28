@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:courtyard_wall",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:wall_cap"
+    },
+    {
+      "item": "chinese_folklore:blue_brick_wall"
+    }
+  ]
+}

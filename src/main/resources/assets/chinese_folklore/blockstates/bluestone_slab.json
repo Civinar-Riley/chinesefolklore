@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chinese_folklore:block/bluestone_slab"
+    },
+    "type=top": {
+      "model": "chinese_folklore:block/bluestone_slab_top"
+    },
+    "type=double": {
+      "model": "chinese_folklore:block/bluestone"
+    }
+  }
+}

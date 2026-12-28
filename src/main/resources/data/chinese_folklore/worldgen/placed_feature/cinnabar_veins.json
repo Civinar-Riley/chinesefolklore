@@ -1,0 +1,8 @@
+{
+  "feature": "chinese_folklore:cinnabar_veins",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

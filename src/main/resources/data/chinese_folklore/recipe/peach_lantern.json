@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:peach_lantern",
+    "count": 2
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "minecraft:lantern"
+    }
+  ]
+}

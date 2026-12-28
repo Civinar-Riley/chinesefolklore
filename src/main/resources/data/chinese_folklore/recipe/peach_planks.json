@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:peach_planks",
+    "count": 4
+  },
+  "ingredients": [
+    {
+      "tag": "chinese_folklore:peach_logs"
+    }
+  ]
+}

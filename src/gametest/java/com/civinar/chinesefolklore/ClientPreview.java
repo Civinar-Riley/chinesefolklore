@@ -1,0 +1,236 @@
+package com.civinar.chinesefolklore;
+
+import static com.civinar.chinesefolklore.ChineseFolklore.*;
+import java.io.File;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.*;
+import net.minecraft.server.level.*;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+/** Only on the test class path. Creates a new disposable flat world, never opens a player's save. */
+@EventBusSubscriber(modid=ID, value=Dist.CLIENT)
+public final class ClientPreview {
+    private static boolean started;
+    private static int ticks;
+    private static BlockPos base;
+    private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+
+    private static BlockState block(String n) { return BuiltInRegistries.BLOCK.getOptional(id(n)).orElseThrow().defaultBlockState(); }
+    private static void put(ServerLevel w, int x, int y, int z, BlockState s) { w.setBlock(base.offset(x,y,z),s,3); }
+    private static void place(ServerLevel w, int x, int y, int z, String n) { put(w,x,y,z,block(n)); }
+    private static BlockState facing(String n, Direction direction) {
+        return block(n).setValue(BlockStateProperties.HORIZONTAL_FACING, direction);
+    }
+    private static void house(ServerLevel w) {
+        for (int x=-6; x<=6; x++) {
+            int ax=Math.abs(x);
+            for (int z=-7; z<=1; z++) {
+                int rise=Math.min(1-z, z+7);
+                if (ax<=5 && z>=-6) {
+                    place(w,x,0,z,"blue_bricks");
+                    if (z<=0) {
+                        place(w,x,4,z,"peach_planks");
+                        if (ax==5 || z==-6) for (int y=1; y<5+rise; y++) place(w,x,y,z,"lime_wall");
+                    }
+                }
+                put(w,x,5+rise,z,z==-3 ? block("roof_tiles") : facing("roof_tile_stairs",z>-3 ? Direction.NORTH : Direction.SOUTH));
+            }
+            put(w,x,10,-3, ax==6 ? facing("chiwen", x<0 ? Direction.EAST : Direction.WEST) : block("ridge"));
+            put(w,x,5,2,facing(ax==6 ? "upturned_eave" : "eave_tile",Direction.SOUTH));
+            if (ax>5) continue;
+            boolean column=ax==5 || ax==1;
+            for (int y=1; y<=3; y++) {
+                if (column) {
+                    place(w,x,y,0,"peach_log");
+                    place(w,x,y,1,"vermilion_pillar");
+                } else if (x==0) {
+                    if (y==3) place(w,x,y,0,"peach_planks");
+                } else if (y==1) place(w,x,y,0,"peach_planks");
+                else put(w,x,y,0,block(ax==3 && y==3 ? "peach_dragon_lattice" : "peach_meander_lattice")
+                        .setValue(LatticeBlock.ALONG_X,true).setValue(LatticeBlock.EAST,true).setValue(LatticeBlock.WEST,true));
+            }
+            place(w,x,4,1,column ? "vermilion_dougong" : ax==3 ? "peach_lantern" : "dark_oak_carved_beam");
+            place(w,x,0,2,column ? "square_base" : "blue_brick_stairs");
+        }
+        var door=facing("peach_door", Direction.NORTH);
+        w.setBlock(base.above(),door,2);
+        put(w,0,2,0,door.setValue(DoorBlock.HALF,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+        for (int side : new int[]{-1,1}) {
+            for (int x=1; x<=4; x++) place(w,side*x,0,4,x==2 ? "cloud_stone_bricks" : "polished_bluestone");
+            place(w,side*2,1,4,side<0 ? "round_bronze_ding" : "square_bronze_ding");
+            IncenseEntity be=(IncenseEntity)w.getBlockEntity(base.offset(side*2,1,4));
+            be.addAsh();
+            for (int j=0; j<(side<0 ? 3 : 4); j++) be.insert();
+            be.ignite(w);
+            place(w,side*4,1,4,"incense");
+            ((IncenseEntity)w.getBlockEntity(base.offset(side*4,1,4))).ignite(w);
+        }
+    }
+    private static void garden(ServerLevel w) {
+        for (int x=-17; x<=17; x++) for (int z=-10; z<=18; z++) {
+            int ax=Math.abs(x);
+            if ((ax<=6 && z>=-7 && z<=6) || (z>6 && ax<=2))
+                place(w,x,-1,z,ax==2 && z>6 ? "polished_bluestone" : "bluestone");
+            if (z==-10 || ax==17) {
+                for (int y=0; y<3; y++) place(w,x,y,z,y==0 ? "blue_bricks" : "lime_wall");
+                put(w,x,3,z,facing("wall_cap",z==-10 ? Direction.NORTH : Direction.EAST));
+            }
+            if (ax>=7 && ax<=11 && z>0 && z<=6) {
+                put(w,x,-1,z,Blocks.FARMLAND.defaultBlockState().setValue(FarmBlock.MOISTURE,7));
+                put(w,x,0,z,CROP.get().getStateForAge(7));
+            }
+            if (x>=5 && x<=15 && z>=8 && z<=15) {
+                if (x==5 || x==15 || z==8 || z==15) place(w,x,-1,z,"blue_bricks");
+                else {
+                    put(w,x,-2,z,Blocks.GRAVEL.defaultBlockState());
+                    put(w,x,-1,z,Blocks.WATER.defaultBlockState());
+                }
+            }
+        }
+        var tree=w.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(id("peach_tree"));
+        var random=net.minecraft.util.RandomSource.create(2704);
+        for (int side : new int[]{-1,1}) {
+            for (int[] site : new int[][]{{9,-4},{14,4},{10,7},{14,-6},{4,-9},{16,13}})
+                tree.place(w,w.getChunkSource().getGenerator(),random,base.offset(site[0]*side,0,site[1]));
+            int z=7;
+            place(w,side*4,0,z,"meander_stone_bricks");
+            place(w,side*4,1,z,"vermilion_pillar");
+            put(w,side*4,2,z,Blocks.DARK_OAK_PLANKS.defaultBlockState());
+            place(w,side*4,3,z,"wall_cap");
+            put(w,side*4,2,z+1,block("peach_lantern").setValue(PeachLantern.SUPPORT,Direction.NORTH));
+        }
+        var ordinary=new net.minecraft.world.entity.vehicle.Boat(w,base.getX()+8.6,base.getY(),base.getZ()+11.8);
+        var cargo=new net.minecraft.world.entity.vehicle.ChestBoat(w,base.getX()+12.1,base.getY(),base.getZ()+11.1);
+        for (var boat : new net.minecraft.world.entity.vehicle.Boat[]{ordinary,cargo}) {
+            boat.setVariant(PeachBoats.PEACH.getValue());
+            boat.setYRot(boat==ordinary ? 52 : -63);
+            w.addFreshEntity(boat);
+        }
+    }
+    private static void outcrop(ServerLevel w) {
+        var rng=net.minecraft.util.RandomSource.create(646L);
+        for(int x=-15; x<=-6; x++) for(int z=9; z<=16; z++) {
+            int edge=Math.abs(x+10);
+            int h=z<11 ? 4+rng.nextInt(3) : z==11 ? 2+rng.nextInt(2) : z==12 ? 1 : 0;
+            if(edge>2 && z<=13) h++;
+            for(int y=-1; y<h; y++) {
+                Block b=(x<-10 || y<0) ? Blocks.DEEPSLATE : Blocks.STONE;
+                if(rng.nextInt(6)==0) b=Blocks.TUFF;
+                put(w,x,y,z+16,b.defaultBlockState());
+            }
+        }
+        place(w,-12,1,27,"deepslate_cinnabar_ore");
+        place(w,-11,0,28,"deepslate_cinnabar_ore");
+        place(w,-11,1,27,"deepslate_cinnabar_ore");
+        place(w,-9,1,27,"cinnabar_ore");
+        place(w,-8,0,28,"cinnabar_ore");
+        place(w,-10,1,28,"cinnabar_cluster");
+        put(w,-12,2,28,block("cinnabar_cluster").setValue(AmethystClusterBlock.FACING,Direction.SOUTH));
+    }
+    private static void gallery(ServerLevel w) {
+        for (int x=-9; x<=10; x++) {
+            for (int z=-30; z<=-14; z++) place(w,x,-1,z,"bluestone");
+            for (int y=0; y<=6; y++) place(w,x,y,-28,"lime_wall");
+            place(w,x,0,-26,"blue_bricks");
+            place(w,x,3,-26,"dark_oak_carved_beam");
+            place(w,x,6,-26,"roof_tiles");
+            put(w,x,6,-25,facing("eave_tile",Direction.SOUTH));
+            if (x < -4 || x > 5) {
+                for (int y=1; y<6; y++) place(w,x,y,-26,x==-5 || x==6 ? "vermilion_pillar" : "lime_wall");
+                if (x==-6 || x==7) put(w,x,4,-25,block("peach_lantern").setValue(PeachLantern.SUPPORT,Direction.NORTH));
+                continue;
+            }
+            for (int r=0; r<2; r++) {
+                String wood=WOODS.get((x+4)/2+5*r);
+                var frame=block(wood+(x%2==0 ? "_meander_lattice" : "_dragon_lattice"));
+                for (int y=4-3*r; y<=5-3*r; y++) put(w,x,y,-26,frame.setValue(LatticeBlock.ALONG_X,true));
+            }
+        }
+    }
+    private static void scene(ServerPlayer p) {
+        ServerLevel w=p.serverLevel();
+        base=new BlockPos(p.getBlockX(),-60,p.getBlockZ());
+        w.setDayTime(3400);
+        p.setGameMode(GameType.SPECTATOR);
+        garden(w);
+        house(w);
+        gallery(w);
+        outcrop(w);
+        view(p,.5,1.83,14.25,180,-3);
+    }
+    private static void view(ServerPlayer p,double x,double y,double z,float yaw,float pitch) {
+        p.connection.teleport(base.getX()+x,base.getY()+y,base.getZ()+z,yaw,pitch);
+    }
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event) throws Exception {
+        if(!Boolean.getBoolean("folklore.preview"))return;
+        Minecraft mc=Minecraft.getInstance();
+        if(!started && mc.screen instanceof TitleScreen title && mc.getOverlay()==null) {
+            started=true;
+            var missing=mc.getModelManager().getMissingModel();
+            int states=0;
+            for(var b:BLOCKS.getEntries()) for (var s:b.get().getStateDefinition().getPossibleStates()) {
+                if(mc.getBlockRenderer().getBlockModel(s)==missing)throw new IllegalStateException("Missing "+s);
+                states++;
+            }
+            for(var i:ITEMS.getEntries()) if(mc.getItemRenderer().getModel(i.get().getDefaultInstance(),null,null,0)==missing)throw new IllegalStateException("Missing "+i.getId());
+            System.out.println("FOLKLORE_MODELS_OK states="+states+" items="+ITEMS.getEntries().size());
+            mc.options.hideGui=true;
+            mc.options.fov().set(62);
+            var rules=new GameRules();
+            rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
+            rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
+            rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,false,false),
+                    registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
+            return;
+        }
+        if(!started || mc.level==null || mc.player==null || mc.screen!=null || mc.getSingleplayerServer()==null)return;
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        ticks++;
+        if (SURVEY) {
+            if (ticks == 12) server.execute(() -> WorldSurvey.start(server.getPlayerList().getPlayer(uuid)));
+            if (WorldSurvey.complete) mc.stop();
+            return;
+        }
+        if(ticks==12) server.execute(() -> scene(server.getPlayerList().getPlayer(uuid)));
+        String file = switch (ticks) {
+            case 165 -> "court.png";
+            case 240 -> "bronze.png";
+            case 320 -> "boats.png";
+            case 420 -> "lattices.png";
+            case 510 -> "cinnabar.png";
+            case 625 -> "lanterns.png";
+            default -> null;
+        };
+        if (file!=null) {
+            try(var shot=Screenshot.takeScreenshot(mc.getMainRenderTarget())) { shot.writeToFile(new File(file)); }
+            System.out.println("FOLKLORE_PREVIEW_OK "+file);
+        }
+        switch (ticks) {
+            case 170 -> server.execute(() -> view(server.getPlayerList().getPlayer(uuid),.5,1.05,7.9,180,18));
+            case 245 -> server.execute(() -> view(server.getPlayerList().getPlayer(uuid),10.4,.78,16.3,180,20));
+            case 325 -> server.execute(() -> view(server.getPlayerList().getPlayer(uuid),1,1.66,-18.3,180,0));
+            case 425 -> server.execute(() -> view(server.getPlayerList().getPlayer(uuid),-9.65,1.22,31.6,180,19));
+            case 515 -> server.execute(() -> {
+                server.overworld().setDayTime(13000);
+                view(server.getPlayerList().getPlayer(uuid),-1.75,1.3,12.8,193,-9);
+            });
+            case 635 -> mc.stop();
+        }
+    }
+}

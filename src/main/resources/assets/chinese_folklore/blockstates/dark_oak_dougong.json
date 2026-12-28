@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/dark_oak_dougong"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/dark_oak_dougong",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/dark_oak_dougong",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/dark_oak_dougong",
+      "y": 270
+    }
+  }
+}

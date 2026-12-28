@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:aged_lime_wall",
+    "count": 4
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:lime_wall"
+    },
+    {
+      "item": "chinese_folklore:lime_wall"
+    },
+    {
+      "item": "chinese_folklore:lime_wall"
+    },
+    {
+      "item": "chinese_folklore:lime_wall"
+    },
+    {
+      "item": "minecraft:dirt"
+    }
+  ]
+}

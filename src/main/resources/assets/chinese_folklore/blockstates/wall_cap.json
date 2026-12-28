@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/wall_cap"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/wall_cap",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/wall_cap",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/wall_cap",
+      "y": 270
+    }
+  }
+}

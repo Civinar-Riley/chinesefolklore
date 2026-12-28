@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:jungle_meander_lattice",
+    "count": 4
+  },
+  "pattern": [
+    "sps",
+    " s ",
+    "sps"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "p": {
+      "item": "minecraft:jungle_planks"
+    }
+  }
+}

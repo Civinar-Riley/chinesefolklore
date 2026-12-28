@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chinese_folklore:block/blue_brick_slab"
+    },
+    "type=top": {
+      "model": "chinese_folklore:block/blue_brick_slab_top"
+    },
+    "type=double": {
+      "model": "chinese_folklore:block/blue_bricks"
+    }
+  }
+}

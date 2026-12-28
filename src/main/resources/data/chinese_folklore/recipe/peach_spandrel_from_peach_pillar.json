@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "result": {
+    "id": "chinese_folklore:peach_spandrel",
+    "count": 2
+  },
+  "ingredient": {
+    "item": "chinese_folklore:peach_pillar"
+  }
+}

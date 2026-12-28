@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/sloping_ridge"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/sloping_ridge",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/sloping_ridge",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/sloping_ridge",
+      "y": 270
+    }
+  }
+}

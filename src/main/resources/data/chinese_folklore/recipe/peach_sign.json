@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:peach_sign",
+    "count": 3
+  },
+  "pattern": [
+    "aaa",
+    "aaa",
+    " s "
+  ],
+  "key": {
+    "a": {
+      "item": "chinese_folklore:peach_planks"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  }
+}

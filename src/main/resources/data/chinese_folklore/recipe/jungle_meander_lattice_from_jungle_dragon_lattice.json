@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:jungle_meander_lattice",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:jungle_dragon_lattice"
+    }
+  ]
+}

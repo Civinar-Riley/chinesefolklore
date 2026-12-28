@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "result": {
+    "id": "chinese_folklore:dark_oak_spandrel",
+    "count": 2
+  },
+  "ingredient": {
+    "item": "chinese_folklore:dark_oak_pillar"
+  }
+}

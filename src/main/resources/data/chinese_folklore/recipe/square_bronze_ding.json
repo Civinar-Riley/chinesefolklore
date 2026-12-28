@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:square_bronze_ding",
+    "count": 1
+  },
+  "pattern": [
+    "imi",
+    "mcm",
+    "imi"
+  ],
+  "key": {
+    "i": {
+      "item": "minecraft:copper_ingot"
+    },
+    "m": {
+      "item": "minecraft:mossy_cobblestone"
+    },
+    "c": {
+      "item": "minecraft:copper_block"
+    }
+  }
+}

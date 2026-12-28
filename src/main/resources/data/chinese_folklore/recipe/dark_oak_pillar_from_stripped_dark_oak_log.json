@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "result": {
+    "id": "chinese_folklore:dark_oak_pillar",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "minecraft:stripped_dark_oak_log"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:vermilion_pillar",
+    "count": 8
+  },
+  "pattern": [
+    "aaa",
+    "ada",
+    "aaa"
+  ],
+  "key": {
+    "a": {
+      "tag": "chinese_folklore:stripped_overworld_logs"
+    },
+    "d": {
+      "item": "minecraft:red_dye"
+    }
+  }
+}

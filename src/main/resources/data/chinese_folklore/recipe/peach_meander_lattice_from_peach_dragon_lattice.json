@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:peach_meander_lattice",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:peach_dragon_lattice"
+    }
+  ]
+}

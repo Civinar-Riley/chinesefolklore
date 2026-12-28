@@ -1,0 +1,9 @@
+.gradle/
+build/
+run*/
+libs/
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.pyc

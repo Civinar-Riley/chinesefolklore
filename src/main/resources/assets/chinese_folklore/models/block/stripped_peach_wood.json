@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "chinese_folklore:block/stripped_peach_log",
+    "end": "chinese_folklore:block/stripped_peach_log"
+  }
+}

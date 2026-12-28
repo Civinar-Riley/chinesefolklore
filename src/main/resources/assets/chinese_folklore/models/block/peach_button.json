@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "chinese_folklore:block/peach_planks"
+  }
+}

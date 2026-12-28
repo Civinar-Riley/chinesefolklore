@@ -1,0 +1,81 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding"
+      }
+    },
+    {
+      "when": {
+        "ash_layer": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_ash"
+      }
+    },
+    {
+      "when": {
+        "sticks": "1|2|3|4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_1"
+      }
+    },
+    {
+      "when": {
+        "burning": "1|2|3|4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_1_fire"
+      }
+    },
+    {
+      "when": {
+        "sticks": "2|3|4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_2"
+      }
+    },
+    {
+      "when": {
+        "burning": "2|3|4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_2_fire"
+      }
+    },
+    {
+      "when": {
+        "sticks": "3|4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_3"
+      }
+    },
+    {
+      "when": {
+        "burning": "3|4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_3_fire"
+      }
+    },
+    {
+      "when": {
+        "sticks": "4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_4"
+      }
+    },
+    {
+      "when": {
+        "burning": "4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/square_bronze_ding_4_fire"
+      }
+    }
+  ]
+}

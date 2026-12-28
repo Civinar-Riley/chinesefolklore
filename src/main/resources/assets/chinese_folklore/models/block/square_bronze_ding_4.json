@@ -1,0 +1,74 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tex": "chinese_folklore:block/sandalwood",
+    "particle": "chinese_folklore:block/sandalwood",
+    "foot": "chinese_folklore:block/lacquer"
+  },
+  "elements": [
+    {
+      "from": [
+        10.72,
+        8,
+        7.22
+      ],
+      "to": [
+        11.28,
+        12,
+        7.78
+      ],
+      "faces": {
+        "north": {
+          "texture": "#foot"
+        },
+        "east": {
+          "texture": "#foot"
+        },
+        "south": {
+          "texture": "#foot"
+        },
+        "west": {
+          "texture": "#foot"
+        },
+        "up": {
+          "texture": "#foot"
+        },
+        "down": {
+          "texture": "#foot"
+        }
+      }
+    },
+    {
+      "from": [
+        10.72,
+        12,
+        7.22
+      ],
+      "to": [
+        11.28,
+        19,
+        7.78
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tex"
+        },
+        "east": {
+          "texture": "#tex"
+        },
+        "south": {
+          "texture": "#tex"
+        },
+        "west": {
+          "texture": "#tex"
+        },
+        "up": {
+          "texture": "#tex"
+        },
+        "down": {
+          "texture": "#tex"
+        }
+      }
+    }
+  ]
+}

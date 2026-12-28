@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:dark_oak_dragon_lattice",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:dark_oak_meander_lattice"
+    }
+  ]
+}

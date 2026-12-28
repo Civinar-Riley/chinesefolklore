@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:peach_fence_gate",
+    "count": 1
+  },
+  "pattern": [
+    "sas",
+    "sas"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stick"
+    },
+    "a": {
+      "item": "chinese_folklore:peach_planks"
+    }
+  }
+}

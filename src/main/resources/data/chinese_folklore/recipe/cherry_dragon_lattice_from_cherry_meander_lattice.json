@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:cherry_dragon_lattice",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:cherry_meander_lattice"
+    }
+  ]
+}

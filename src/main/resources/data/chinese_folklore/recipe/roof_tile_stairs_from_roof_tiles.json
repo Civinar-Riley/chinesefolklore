@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "result": {
+    "id": "chinese_folklore:roof_tile_stairs",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "chinese_folklore:roof_tiles"
+  }
+}

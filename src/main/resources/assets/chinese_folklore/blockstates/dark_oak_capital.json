@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/dark_oak_capital"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/dark_oak_capital",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/dark_oak_capital",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/dark_oak_capital",
+      "y": 270
+    }
+  }
+}

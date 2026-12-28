@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "chinese_folklore:block/peach_slab"
+    },
+    "type=top": {
+      "model": "chinese_folklore:block/peach_slab_top"
+    },
+    "type=double": {
+      "model": "chinese_folklore:block/peach_planks"
+    }
+  }
+}

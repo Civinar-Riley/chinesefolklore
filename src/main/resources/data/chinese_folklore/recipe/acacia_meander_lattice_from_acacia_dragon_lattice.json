@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:acacia_meander_lattice",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:acacia_dragon_lattice"
+    }
+  ]
+}

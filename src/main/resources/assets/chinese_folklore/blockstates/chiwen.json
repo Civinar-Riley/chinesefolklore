@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/chiwen"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/chiwen",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/chiwen",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/chiwen",
+      "y": 270
+    }
+  }
+}

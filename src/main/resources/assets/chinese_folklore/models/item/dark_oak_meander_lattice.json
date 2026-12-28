@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "chinese_folklore:block/dark_oak_meander_lattice"
+  }
+}

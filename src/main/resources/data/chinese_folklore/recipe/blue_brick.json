@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "result": {
+    "id": "chinese_folklore:blue_brick",
+    "count": 1
+  },
+  "ingredient": {
+    "item": "chinese_folklore:wet_blue_brick"
+  },
+  "experience": 0.1,
+  "cookingtime": 200,
+  "category": "blocks"
+}

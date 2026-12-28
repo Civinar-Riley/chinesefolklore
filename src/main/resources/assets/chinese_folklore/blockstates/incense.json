@@ -1,0 +1,20 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "burning": "0"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/incense"
+      }
+    },
+    {
+      "when": {
+        "burning": "1|2|3|4"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/incense_lit"
+      }
+    }
+  ]
+}
