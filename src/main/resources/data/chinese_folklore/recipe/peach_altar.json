@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:peach_altar",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:peach_long_table"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "minecraft:red_carpet"
+    }
+  ]
+}

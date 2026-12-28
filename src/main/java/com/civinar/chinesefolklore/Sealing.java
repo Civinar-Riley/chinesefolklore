@@ -32,11 +32,11 @@ public final class Sealing {
     static void register() { /* Load these effect registrations before the registry event. */ }
     static boolean zombie(Entity e) { return e.getType().is(ZOMBIES); }
     static boolean protectedTarget(LivingEntity e) {
-        return e.hasEffect(SEALED) || e instanceof ZombieVillager villager && villager.isConverting();
+        return Escort.controlled(e) || e.hasEffect(SEALED) || e instanceof ZombieVillager villager && villager.isConverting();
     }
     static boolean eligible(Entity e) { return e instanceof Mob && e.isAlive() && e.getType().is(SEALABLE); }
     static boolean bind(LivingEntity target) {
-        if (!eligible(target)) return false;
+        if (!eligible(target) || Escort.controlled(target)) return false;
         int ticks = (int)Math.round(400 * (target instanceof QingZombie ? QING_SEAL_RATE : SEAL_RATE).get());
         if (!target.addEffect(new MobEffectInstance(SEALED, ticks, 0, false, false, true)) && !target.hasEffect(SEALED)) return false;
         stop((Mob)target);
@@ -46,9 +46,9 @@ public final class Sealing {
     // Tracking clients receive movement modifiers even for mobs whose effects are server-only.
     static boolean marked(LivingEntity mob) {
         var speed = mob.getAttribute(Attributes.MOVEMENT_SPEED);
-        return speed != null && speed.hasModifier(id("sealed"));
+        return speed != null && (speed.hasModifier(id("sealed")) || speed.hasModifier(id("escort")));
     }
-    private static void stop(Mob mob) {
+    static void stop(Mob mob) {
         if (mob.getTarget() != null) mob.setTarget(null);
         mob.getNavigation().stop();
         mob.setJumping(false);
@@ -81,14 +81,15 @@ public final class Sealing {
         if (!e.getLevel().isClientSide && e.getEntity() instanceof Mob mob && eligible(mob)
                 && mob.goalSelector.getAvailableGoals().stream().noneMatch(g -> g.getGoal() instanceof Still)) {
             mob.goalSelector.addGoal(-1, new Still(mob));
+            mob.goalSelector.addGoal(-2, new Escort.March(mob));
         }
     }
     @SubscribeEvent public static void target(LivingChangeTargetEvent e) {
         var next = e.getNewAboutToBeSetTarget();
-        if (next != null && (e.getEntity().hasEffect(SEALED) || e.getEntity() instanceof BlackDog && protectedTarget(next))) e.setCanceled(true);
+        if (next != null && (Escort.controlled(e.getEntity()) || e.getEntity().hasEffect(SEALED) || e.getEntity() instanceof BlackDog && protectedTarget(next))) e.setCanceled(true);
     }
     @SubscribeEvent public static void hurt(LivingIncomingDamageEvent e) {
-        if (e.getSource().getEntity() instanceof Mob mob && (mob.hasEffect(SEALED)
+        if (e.getSource().getEntity() instanceof Mob mob && (Escort.controlled(mob) || mob.hasEffect(SEALED)
                 || mob instanceof BlackDog && protectedTarget(e.getEntity()))) e.setCanceled(true);
     }
     @SubscribeEvent public static void peel(MobEffectEvent.Expired e) {
@@ -107,8 +108,8 @@ public final class Sealing {
             }
         } else if (held.is(BLAST.get())) {
             if (!e.getLevel().isClientSide) BLAST.get().use(e.getLevel(), player, e.getHand());
-        } else if (held.isEmpty() && player.isShiftKeyDown() && e.getTarget() instanceof Mob mob && marked(mob)) {
-            if (!e.getLevel().isClientSide) mob.removeEffect(SEALED);
+        } else if (held.isEmpty() && player.isShiftKeyDown() && e.getTarget() instanceof Mob mob && marked(mob) && !Escort.controlled(mob)) {
+            if (!e.getLevel().isClientSide) Escort.peel(mob);
         } else return;
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.sidedSuccess(e.getLevel().isClientSide));

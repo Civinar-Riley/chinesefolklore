@@ -69,7 +69,7 @@ public final class QingZombie extends Monster implements GeoEntity {
     @Override public AnimatableInstanceCache getAnimatableInstanceCache() { return animations; }
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, 2, state -> state.setAndContinue(
-                Sealing.marked(this) ? BOUND : swinging ? STRIKE : !onGround() ? HOP : IDLE)));
+                Sealing.marked(this) && onGround() ? BOUND : swinging ? STRIKE : !onGround() ? HOP : IDLE)));
     }
     // Only launch from the ground so a blocked hop cannot climb a wall.
     private static final class Hopping extends MoveControl {

@@ -1,0 +1,26 @@
+{
+  "name": "开光与赶尸",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:escort_bell",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在供桌上分别放好铜铃、两份朱砂和一张镇尸符。在附近有灰的鼎里点燃三支香。潜行空手右键供桌，确认开光。$(br2)用开光铃右键被封印的僵尸编队。短按空气停走，长按一秒续铃，潜行长按两秒解散。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:red_cord",
+      "recipe2": "chinese_folklore:escort_bell"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_long_table",
+      "recipe2": "chinese_folklore:peach_altar"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "超过二十四格会失联，十五秒内靠近并摇铃找回。离线、死亡或换维度后有六十秒接管。解散后仍有十秒封印。$(br2)清朝僵尸可能传染尸毒。吃糯米可暂缓十五秒。在法坛点燃两支红烛，按提示放入供品可驱毒或驱除僵尸。"
+    }
+  ]
+}

@@ -458,6 +458,80 @@ for k,zh,english in [
     ('need','请补齐材料','Fill all slots'),('limit','可制 %s 张','Up to %s'),('max','满','Max'),
     ('retry','检查偏离与缺笔','Check strokes'),('take','点击取走成品','Take result'),('hint','沿底稿描绘','Trace the guide')]:
     tr('fuzhou.'+NS+'.'+k,zh,english)
+# The altar and escort bell are obtainable with the materials from the workshop.
+from rites import artwork as rite_art, cues
+rite_art(T)
+cues(A/'sounds')
+item('red_cord','红绳');item('corpse_residue','尸气残渣');item('peach_nail','桃木钉');item('escort_bell','赶尸铃','Procession Bell')
+mix('red_cord',4,'minecraft:string','minecraft:red_dye');mix('peach_nail',4,'peach_planks','minecraft:iron_nugget')
+shaped('escort_bell',1,' r /ccc/cgc','red_cord','minecraft:copper_ingot','minecraft:gold_nugget')
+tags['entity_type',mid('escortable')]=['#'+mid('zombie_like')]
+tags['entity_type',mid('coffinable')]=['#'+mid('zombie_like')]
+for suffix in ['','_blessed']:
+    key='escort_bell'+suffix
+    pieces=[box(q,mat) for q,mat in [([7,11,7,9,16,9],'wood'),([6,13,6,10,14,10],'rim'),
+            ([5,9,5,11,11,11],'body'),([4,4,4,12,9,12],'body'),([3,2,3,13,4,13],'rim'),
+            ([4,1,4,12,2,12],'wood'),([7,0,7,9,1,9],'rim'),([3.8,7,3.8,12.2,8,12.2],'rim')]]
+    if suffix:
+        pieces.extend([box([5.5,11,5.5,10.5,12,10.5],'red'),box([10,9,6,14,11,8],'red'),
+                       box([13,5,6,14,10,8],'red'),box([6.5,4.1,3.55,9.5,8.8,3.8],'rim'),box([7.5,5,3.4,8.5,8,3.55],'red')])
+    base=dict(parent='minecraft:block/block',textures=dict(particle=B+'bell_bronze',body=B+'bell_bronze',rim=B+'bell_gilt',wood=B+'altar_wood',red=B+'altar_red'),elements=pieces,
+        display={k:dict(rotation=[0,0,180],translation=[0,1,0],scale=[.72]*3) for k in ['firstperson_righthand','firstperson_lefthand','thirdperson_righthand','thirdperson_lefthand']})
+    base['display']['fixed']=dict(scale=[1.15]*3)
+    obj=dict(loader='neoforge:separate_transforms',base=base,perspectives=dict(gui={'parent':'minecraft:item/generated','textures':{'layer0':I+key}}))
+    if not suffix: obj['overrides']=[dict(predicate={mid('blessed'):1},model=I+'escort_bell_blessed')]
+    write(A/'models/item'/key,obj)
+for wood,cnwood in [('peach','桃木'),('dark_oak','深色橡木')]:
+    planks=(wood if wood=='peach' else 'minecraft:dark_oak')+'_planks'
+    tex=(B if wood=='peach' else 'minecraft:block/')+wood+'_planks'
+    for altar in [False,True]:
+        n=wood+('_altar' if altar else '_long_table');block(n,cnwood+('供桌' if altar else '长案'),tool='axe')
+        if altar: mix(n,1,wood+'_long_table',planks,planks,'minecraft:red_carpet')
+        else: shaped(n,1,'xxx/xxx/s s',planks,'minecraft:stick')
+        variants={}
+        for i in range(3):
+            parts=[box([0,12,0,16,14,16]),box([0,9,1,16,12,15],'trim'),box([0,10,0.8,16,11,15.2],'gold')]
+            if altar: parts.extend([box([0,14,0,16,14.2,16],'red'),box([0,6,0,16,14,.6],'red'),box([0,6,-.1,16,7,.7],'gold'),
+                                    box([6,8,-.2,10,12,0],'gold'),box([7,9,-.3,9,11,0],'red')])
+            if i!=1 or not altar:
+                x=11 if i==2 else 2
+                for z in [2,11]:parts.extend([box([x,0,z,x+3,12,z+3]),box([x-.2,1,z-.2,x+3.2,2,z+3.2],'gold')])
+                parts.append(box([x+.5,3,3,x+2.5,5,13],'trim'))
+            name=n+'_'+str(i)
+            solid(name,tex,parts,trim=B+'altar_wood',gold=B+'bell_gilt',red=B+'altar_red')
+            for j,d in enumerate(DIR): variants[f'facing={d},part={i}']=ref(name,j*90)
+        state(n,variants);icon(n,n+'_2')
+block('ritual_candle','红烛','Ritual Candle',tool=None)
+mix('ritual_candle',2,'minecraft:red_candle','red_cord');tags['block','candles'].append(mid('ritual_candle'))
+state('ritual_candle',{f'candles={i},lit={str(lit).lower()}':dict(model='minecraft:block/red_candle_'+['one_candle','two_candles','three_candles','four_candles'][i-1]+('_lit' if lit else '')) for i in range(1,5) for lit in [True,False]})
+write(A/'models/item/ritual_candle',{'parent':'minecraft:item/generated','textures':{'layer0':'minecraft:item/red_candle'}})
+drops('ritual_candle',*[entry('ritual_candle',prop('ritual_candle',candles=str(i)),functions=[{'function':'minecraft:set_count','count':i}]) for i in range(1,5)])
+tr('effect.'+NS+'.corpse_poison','尸毒','Corpse Poison')
+sounds={}
+for k,zh,eng in [('march','赶尸铃：起行','Procession starts'),('halt','赶尸铃：停步','Procession stops'),('renew','赶尸铃：续铃','Control renewed'),('dismiss','赶尸铃：解散','Procession dismissed'),('warning','赶尸铃：还剩十秒','Ten seconds left'),('lost','赶尸铃：队员失联','Follower lost')]:
+    sub='subtitles.'+NS+'.bell_'+k
+    tr(sub,zh,eng);sounds['bell_'+k]=dict(subtitle=sub,sounds=[mid('bell_'+k)])
+write(A/'sounds',sounds)
+for k,zh,eng in [
+    ('blessed','已开光','Consecrated'),('unblessed','先在供桌为赶尸铃开光','Consecrate this bell at an altar first.'),
+    ('bell_hint','短按停走，长按续铃，潜行长按解散','Tap to halt or follow. Hold to renew. Sneak and hold to dismiss.'),
+    ('no_party','附近没有可响应的队员','No followers within reach.'),('no_member','先用镇尸符封印可编队的僵尸','Seal an eligible zombie first.'),
+    ('foreign','只能移出自己的队员','You can only release your own followers.'),('full','队伍已满或等待接管','Party full or awaiting recovery.'),
+    ('march','赶尸 · 跟随 %s 具　剩 %s 秒','Following · %s members · %s s'),('halt','赶尸 · 停步 %s 具　剩 %s 秒','Halted · %s members · %s s'),
+    ('reclaim','原地等候 %s 具　%s 秒内摇铃接管','Waiting · %s members · ring within %s s'),('lost','　失联 %s 具　找回剩 %s 秒',' · %s lost · %s s to recover'),
+    ('rite0','赶尸铃开光','Bless bell'),('rite1','驱除尸毒','Cure poison'),('rite2','驱除僵尸','Banish'),('incense','鼎中燃香','Lit incense'),
+    ('begin','开始仪式','Begin'),('cancel','取消仪式','Cancel'),('target','目标　%s','Target  %s'),('target_missing','未找到目标','None in range'),
+    ('change','切换目标','Next'),('complete','仪式完成','Ritual complete.'),('interrupted','仪式中止，未消耗材料','Interrupted. No materials spent.'),
+    ('ok','齐备','OK'),('lack','缺少','Need'),('seconds','用时 %s 秒','%s seconds'),('back','返回','Back'),('layout','查看布置','Layout'),
+    ('bounds','供桌中心向外三格，上下两格','Within 3 blocks across and 2 vertically'),
+    ('layout_hint','在桌上分开放置材料。将香插入有灰的鼎中点燃。驱除还需点燃两支红烛。','Place materials on the table. Light incense in an ash-filled ding. Both purging rites also need two lit candles.')]:
+    tr('fuzhou.'+NS+'.'+k,zh,eng)
+for locale,zh in [('zh_cn',True),('en_us',False)]:
+    pages=[dict(type='patchouli:text',text='在供桌上分别放好铜铃、两份朱砂和一张镇尸符。在附近有灰的鼎里点燃三支香。潜行空手右键供桌，确认开光。$(br2)用开光铃右键被封印的僵尸编队。短按空气停走，长按一秒续铃，潜行长按两秒解散。' if zh else 'Place a bell, two cinnabar and a sealing talisman on the altar. Light three incense sticks in a nearby ash-filled ding. Sneak and interact empty-handed to bless the bell.$(br2)Use it on a sealed zombie. Tap to start or halt. Hold one second to renew or sneak and hold two to dismiss.'),
+        dict(type='patchouli:crafting',recipe=mid('red_cord'),recipe2=mid('escort_bell')),
+        dict(type='patchouli:crafting',recipe=mid('peach_long_table'),recipe2=mid('peach_altar')),
+        dict(type='patchouli:text',text='超过二十四格会失联，十五秒内靠近并摇铃找回。离线、死亡或换维度后有六十秒接管。解散后仍有十秒封印。$(br2)清朝僵尸可能传染尸毒。吃糯米可暂缓十五秒。在法坛点燃两支红烛，按提示放入供品可驱毒或驱除僵尸。' if zh else 'Beyond 24 blocks, approach and ring within 15 seconds. Recover within 60 seconds of leaving, dying or changing dimensions. Dismissed followers remain sealed for 10 seconds.$(br2)Rice suppresses corpse poison for 15 seconds. Light two candles and follow the altar instructions to cure or banish.')]
+    write(A/'patchouli_books/minsu_zhiguai'/locale/'entries/escort_bell',dict(name='开光与赶尸' if zh else 'The Procession',category=mid('basics'),icon=mid('escort_bell'),sortnum=4,pages=pages))
 for (kind,k),values in tags.items():
     ns,key=k.split(':') if ':' in k else ('minecraft',k)
     write(R/'data'/ns/'tags'/kind/key,dict(replace=False,values=values))

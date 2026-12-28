@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:escort_bell",
+    "count": 1
+  },
+  "pattern": [
+    " r ",
+    "ccc",
+    "cgc"
+  ],
+  "key": {
+    "r": {
+      "item": "chinese_folklore:red_cord"
+    },
+    "c": {
+      "item": "minecraft:copper_ingot"
+    },
+    "g": {
+      "item": "minecraft:gold_nugget"
+    }
+  }
+}

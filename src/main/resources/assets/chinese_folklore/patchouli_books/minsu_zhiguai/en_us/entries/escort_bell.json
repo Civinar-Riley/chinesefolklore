@@ -1,0 +1,26 @@
+{
+  "name": "The Procession",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:escort_bell",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Place a bell, two cinnabar and a sealing talisman on the altar. Light three incense sticks in a nearby ash-filled ding. Sneak and interact empty-handed to bless the bell.$(br2)Use it on a sealed zombie. Tap to start or halt. Hold one second to renew or sneak and hold two to dismiss."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:red_cord",
+      "recipe2": "chinese_folklore:escort_bell"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_long_table",
+      "recipe2": "chinese_folklore:peach_altar"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Beyond 24 blocks, approach and ring within 15 seconds. Recover within 60 seconds of leaving, dying or changing dimensions. Dismissed followers remain sealed for 10 seconds.$(br2)Rice suppresses corpse poison for 15 seconds. Light two candles and follow the altar instructions to cure or banish."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:peach_long_table",
+    "count": 1
+  },
+  "pattern": [
+    "xxx",
+    "xxx",
+    "s s"
+  ],
+  "key": {
+    "x": {
+      "item": "chinese_folklore:peach_planks"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "bell_march": {
+    "subtitle": "subtitles.chinese_folklore.bell_march",
+    "sounds": [
+      "chinese_folklore:bell_march"
+    ]
+  },
+  "bell_halt": {
+    "subtitle": "subtitles.chinese_folklore.bell_halt",
+    "sounds": [
+      "chinese_folklore:bell_halt"
+    ]
+  },
+  "bell_renew": {
+    "subtitle": "subtitles.chinese_folklore.bell_renew",
+    "sounds": [
+      "chinese_folklore:bell_renew"
+    ]
+  },
+  "bell_dismiss": {
+    "subtitle": "subtitles.chinese_folklore.bell_dismiss",
+    "sounds": [
+      "chinese_folklore:bell_dismiss"
+    ]
+  },
+  "bell_warning": {
+    "subtitle": "subtitles.chinese_folklore.bell_warning",
+    "sounds": [
+      "chinese_folklore:bell_warning"
+    ]
+  },
+  "bell_lost": {
+    "subtitle": "subtitles.chinese_folklore.bell_lost",
+    "sounds": [
+      "chinese_folklore:bell_lost"
+    ]
+  }
+}

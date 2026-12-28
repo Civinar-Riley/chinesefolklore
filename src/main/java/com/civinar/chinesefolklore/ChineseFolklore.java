@@ -41,6 +41,11 @@ public final class ChineseFolklore {
             .defineInRange("cinnabarRate", 1.0, 0.0, 5.0);
     static final ModConfigSpec.DoubleValue SEAL_RATE = CONFIG.defineInRange("sealDurationMultiplier", 1.0, 0.1, 10.0);
     static final ModConfigSpec.DoubleValue QING_SEAL_RATE = CONFIG.defineInRange("qingSealDurationMultiplier", .75, 0.1, 10.0);
+    static final ModConfigSpec.IntValue PARTY_LIMIT = CONFIG.defineInRange("escortLimit", 6, 1, 16);
+    static final ModConfigSpec.IntValue CONTROL_SECONDS = CONFIG.defineInRange("escortSeconds", 60, 15, 600);
+    static final ModConfigSpec.BooleanValue POISON_ENABLED = CONFIG.define("corpsePoison", true);
+    static final ModConfigSpec.IntValue POISON_RATE = CONFIG.defineInRange("infectionPercent", 20, 0, 100);
+    static final ModConfigSpec.IntValue STAGE_SECONDS = CONFIG.defineInRange("poisonStageSeconds", 60, 10, 600);
     static final ModConfigSpec SPEC = CONFIG.build();
     static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "peach");
 
@@ -125,6 +130,8 @@ public final class ChineseFolklore {
     public ChineseFolklore(IEventBus bus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, SPEC);
         Fuzhou.register(bus);
+        Rites.register();
+        EscortBell.SOUNDS.register(bus);
         woodwork();
         building();
         IncenseItem.register(bus);

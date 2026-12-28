@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:ritual_candle",
+    "count": 2
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:red_candle"
+    },
+    {
+      "item": "chinese_folklore:red_cord"
+    }
+  ]
+}

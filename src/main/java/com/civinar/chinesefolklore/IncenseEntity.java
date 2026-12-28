@@ -54,6 +54,21 @@ final class IncenseEntity extends BlockEntity {
         schedule(world);
         return true;
     }
+    int available(ServerLevel world) {
+        if (capacity == 0 || ash == 0 || isRemoved()) return 0;
+        settle(world);
+        return burning;
+    }
+    // Ritual sticks are consumed oldest first. The rest retain their original expiry.
+    boolean spend(ServerLevel world, int amount) {
+        if (amount <= 0 || available(world) < amount) return false;
+        burning -= amount;
+        count -= amount;
+        System.arraycopy(deadlines, amount, deadlines, 0, burning);
+        if (burning == 0) IncenseAura.forget(this);
+        sync();
+        return true;
+    }
     private int smokeInterval() { return capacity == 0 ? 80 : 60; }
     private void sync() {
         setChanged();

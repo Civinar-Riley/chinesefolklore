@@ -27,6 +27,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean ESCORT = Boolean.getBoolean("folklore.escort");
     private static final boolean WORKSHOP = Boolean.getBoolean("folklore.workshop");
 
     private static BlockState block(String n) { return BuiltInRegistries.BLOCK.getOptional(id(n)).orElseThrow().defaultBlockState(); }
@@ -194,12 +195,13 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,WORKSHOP ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,WORKSHOP || ESCORT ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,false,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if(ESCORT && (ticks>=100 || mc.screen==null)) { escort(mc); return; }
         if(WORKSHOP && (ticks >= 100 || mc.screen == null)) { workshop(mc); return; }
         if(mc.screen!=null)return;
         var server=mc.getSingleplayerServer();
@@ -310,5 +312,64 @@ public final class ClientPreview {
             if (mc.screen==null || !mc.screen.getClass().getName().contains("patchouli")) throw new IllegalStateException("handbook");
             photo(mc,"book.png"); mc.stop();
         }
+    }
+    private static void escort(Minecraft mc) throws Exception {
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        if (++ticks==12) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(uuid);
+            scene(p); var w=p.serverLevel(); w.setDayTime(11550);
+            var at=base.offset(0,0,7);
+            var state=Rites.PEACH_ALTAR.get().defaultBlockState().setValue(OfferingTable.FACE,Direction.SOUTH);
+            w.setBlock(at,state,3); Rites.PEACH_ALTAR.get().setPlacedBy(w,at,state,p,net.minecraft.world.item.ItemStack.EMPTY);
+            var tray=(Offerings)w.getBlockEntity(at);
+            tray.items.set(0,Fuzhou.SEAL.get().getDefaultInstance()); tray.items.set(1,Rites.BELL.get().getDefaultInstance());
+            tray.items.set(2,CINNABAR.get().getDefaultInstance()); tray.sync();
+            var side=(Offerings)w.getBlockEntity(at.east()); side.items.set(1,CINNABAR.get().getDefaultInstance()); side.sync();
+            for (int x:new int[]{-2,2}) put(w,x,0,7,Rites.CANDLE.get().defaultBlockState().setValue(CandleBlock.LIT,true).setValue(CandleBlock.CANDLES,3));
+            view(p,.5,.3,11,180,15);
+            p.setGameMode(GameType.CREATIVE);
+        });
+        if (ticks==115) photo(mc,"altar.png");
+        if (ticks==119) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(uuid);
+            var at=base.offset(0,0,7);
+            p.openMenu(new net.minecraft.world.SimpleMenuProvider((id,inv,owner)->new RitualMenu(id,inv,at),Rites.PEACH_ALTAR.get().getName()));
+        });
+        if (ticks==149) {
+            var m=(RitualMenu)mc.player.containerMenu;
+            if (!m.ready()) throw new IllegalStateException("altar requirements "+m.data.get(1));
+            photo(mc,"ritual.png");
+            mc.gameMode.handleInventoryButtonClick(m.containerId,3);
+        }
+        if (ticks==275) {
+            if (!EscortBell.blessed(((Offerings)mc.level.getBlockEntity(base.offset(0,0,7))).items.get(1)))
+                throw new IllegalStateException("altar payment");
+            mc.player.closeContainer();
+            server.execute(()->{
+                var p=server.getPlayerList().getPlayer(uuid); var world=p.serverLevel();
+                var ledger=Escort.get(server);
+                for (int i=0;i<3;i++) {
+                    var q=Fuzhou.QING.get().create(world);
+                    q.moveTo(base.getX()-.85+i*.92,base.getY(),base.getZ()+8.95+i*.88,18,0);
+                    world.addFreshEntity(q); Sealing.bind(q);
+                    if (!ledger.add(p,q,world.getGameTime())) throw new IllegalStateException("escort recruitment");
+                }
+                view(p,-2.65,.15,14.4,207,10);
+                ledger.command(p,Escort.Order.TOGGLE,world.getGameTime());
+            });
+        }
+        if (ticks==303) {
+            server.execute(()->{
+                var p=server.getPlayerList().getPlayer(uuid);
+                var ledger=Escort.get(server);
+                var party=ledger.parties.get(uuid);
+                var first=p.serverLevel().getEntity(party.members.firstEntry().getKey());
+                if (!party.following || first.getZ()<base.getZ()+9.35) throw new IllegalStateException("escort follow");
+                ledger.command(p,Escort.Order.TOGGLE,p.level().getGameTime());
+                System.out.println("FOLKLORE_ESCORT_OK");
+            });
+        }
+        if (ticks==320) { photo(mc,"escort.png"); mc.stop(); }
     }
 }

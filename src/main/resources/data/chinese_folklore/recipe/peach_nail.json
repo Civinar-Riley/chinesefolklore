@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:peach_nail",
+    "count": 4
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ]
+}

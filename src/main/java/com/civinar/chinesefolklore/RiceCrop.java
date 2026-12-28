@@ -6,7 +6,6 @@ import net.minecraft.world.*;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -29,6 +28,17 @@ public final class RiceCrop extends CropBlock {
     static class Seed extends ItemNameBlockItem {
         Seed(Block crop, Item.Properties properties) { super(crop, properties); }
 
+        @Override public InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level world, Player player, InteractionHand hand) {
+            if (!player.canEat(false) && player.hasEffect(CorpsePoison.POISON)) {
+                player.startUsingItem(hand);
+                return InteractionResultHolder.consume(player.getItemInHand(hand));
+            }
+            return super.use(world, player, hand);
+        }
+        @Override public ItemStack finishUsingItem(ItemStack stack, net.minecraft.world.level.Level world, LivingEntity entity) {
+            if (entity instanceof Player p && !world.isClientSide) CorpsePoison.relieve(p);
+            return super.finishUsingItem(stack, world, entity);
+        }
         @Override public InteractionResult place(BlockPlaceContext ctx) {
             BlockState soil = ctx.getLevel().getBlockState(ctx.getClickedPos().below());
             if (!soil.is(Blocks.FARMLAND) || soil.getValue(FarmBlock.MOISTURE) == 0) return InteractionResult.FAIL;
@@ -36,7 +46,7 @@ public final class RiceCrop extends CropBlock {
         }
 
         @Override public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-            if (!(target instanceof Zombie) || !target.isAlive()) return InteractionResult.PASS;
+            if (!Sealing.zombie(target) || !target.isAlive()) return InteractionResult.PASS;
             if (!player.level().isClientSide && target.hurt(player.damageSources().playerAttack(player), 4)) {
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60));
                 stack.consume(1, player);

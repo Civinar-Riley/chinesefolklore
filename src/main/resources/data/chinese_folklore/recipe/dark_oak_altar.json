@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:dark_oak_altar",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:dark_oak_long_table"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:red_carpet"
+    }
+  ]
+}
