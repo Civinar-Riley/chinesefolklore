@@ -1,0 +1,12 @@
+{
+  "name": "爆炸符",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:explosive_talisman",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "用一份火药作辅料。右键短投，碰到生物或方块即爆炸。半径三格半，对僵尸造成额外伤害和三秒惊惧。不会破坏建筑或引燃地面。保护投掷者及其驯服动物，小心其他同伴。"
+    }
+  ]
+}

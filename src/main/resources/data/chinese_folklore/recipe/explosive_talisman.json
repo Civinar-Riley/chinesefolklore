@@ -1,0 +1,9 @@
+{
+  "type": "chinese_folklore:fuzhou_crafting",
+  "catalyst": {
+    "item": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "chinese_folklore:explosive_talisman"
+  }
+}

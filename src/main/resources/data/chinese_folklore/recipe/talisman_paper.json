@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:talisman_paper",
+    "count": 4
+  },
+  "pattern": [
+    "pyp"
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:paper"
+    },
+    "y": {
+      "item": "minecraft:yellow_dye"
+    }
+  }
+}

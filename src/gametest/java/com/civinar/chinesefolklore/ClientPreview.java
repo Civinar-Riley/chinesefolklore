@@ -27,6 +27,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean WORKSHOP = Boolean.getBoolean("folklore.workshop");
 
     private static BlockState block(String n) { return BuiltInRegistries.BLOCK.getOptional(id(n)).orElseThrow().defaultBlockState(); }
     private static void put(ServerLevel w, int x, int y, int z, BlockState s) { w.setBlock(base.offset(x,y,z),s,3); }
@@ -193,12 +194,14 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,WORKSHOP ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,false,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
-        if(!started || mc.level==null || mc.player==null || mc.screen!=null || mc.getSingleplayerServer()==null)return;
+        if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if(WORKSHOP && (ticks >= 100 || mc.screen == null)) { workshop(mc); return; }
+        if(mc.screen!=null)return;
         var server=mc.getSingleplayerServer();
         var uuid=mc.player.getUUID();
         ticks++;
@@ -231,6 +234,81 @@ public final class ClientPreview {
                 view(server.getPlayerList().getPlayer(uuid),-1.75,1.3,12.8,193,-9);
             });
             case 635 -> mc.stop();
+        }
+    }
+    private static void photo(Minecraft mc, String path) throws Exception {
+        try(var shot=Screenshot.takeScreenshot(mc.getMainRenderTarget())) { shot.writeToFile(new File(path)); }
+        System.out.println("FOLKLORE_PREVIEW_OK "+path);
+    }
+    private static void workshop(Minecraft mc) throws Exception {
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        if (++ticks == 12) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            scene(p);
+            var world=p.serverLevel();
+            place(world,0,0,7,"talisman_table");
+            var dog=Fuzhou.DOG.get().create(world);
+            dog.moveTo(base.getX()-1,base.getY(),base.getZ()+7.5,-16,0);
+            dog.setNoAi(true); world.addFreshEntity(dog);
+            var husk=net.minecraft.world.entity.EntityType.HUSK.create(world);
+            husk.moveTo(base.getX()+3,base.getY(),base.getZ()+6.4,18,0);
+            world.addFreshEntity(husk); Sealing.bind(husk);
+            var qing=Fuzhou.QING.get().create(world);
+            qing.moveTo(base.getX()+1.65,base.getY(),base.getZ()+7.9,22,0);
+            world.addFreshEntity(qing); Sealing.bind(qing);
+            view(p,.5,0,11.75,180,9);
+        });
+        if (ticks==118) photo(mc,"workshop.png");
+        if (ticks==121) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            p.setGameMode(GameType.SURVIVAL);
+            var world=p.serverLevel(); var pos=base.offset(0,0,7);
+            world.getBlockState(pos).useWithoutItem(world,p,new net.minecraft.world.phys.BlockHitResult(pos.getCenter(),Direction.UP,pos,false));
+            var menu=(FuzhouMenu)p.containerMenu;
+            menu.inputs.setItem(0,new net.minecraft.world.item.ItemStack(Fuzhou.PAPER.get(),8));
+            menu.inputs.setItem(1,new net.minecraft.world.item.ItemStack(Fuzhou.INK.get(),8));
+            menu.inputs.setItem(2,new net.minecraft.world.item.ItemStack(Fuzhou.DOG_BLOOD.get(),2));
+            menu.inputs.setItem(3,new net.minecraft.world.item.ItemStack(Fuzhou.BRUSH.get()));
+        });
+        if (ticks==146) {
+            var m=(FuzhouMenu)mc.player.containerMenu;
+            if (m.limit()!=8) throw new IllegalStateException("recipe sync");
+            var screen=(FuzhouScreen)mc.screen;
+            int x=screen.getGuiLeft(), y=screen.getGuiTop();
+            Trace.SEAL.stream().forEach(i -> {
+                int a=x+103+i%Trace.W, b=y+20+i/Trace.W;
+                screen.mouseClicked(a,b,0); screen.mouseReleased(a,b,0);
+            });
+        }
+        // Buttons are enabled on the next render after the last stroke.
+        if (ticks==152) {
+            var screen=(FuzhouScreen)mc.screen;
+            int x=screen.getGuiLeft(), y=screen.getGuiTop();
+            screen.mouseClicked(x+180,y+63,0); screen.mouseReleased(x+180,y+63,0);
+        }
+        if (ticks==164) {
+            var screen=(FuzhouScreen)mc.screen;
+            if (!screen.getMenu().mastered(0)) throw new IllegalStateException("trace submission");
+            int x=screen.getGuiLeft(), y=screen.getGuiTop();
+            screen.mouseClicked(x+196,y+84,0); screen.mouseReleased(x+196,y+84,0);
+        }
+        if (ticks==175) {
+            var m=(FuzhouMenu)mc.player.containerMenu;
+            if (m.getSlot(4).getItem().getCount()!=4) throw new IllegalStateException("preview sync");
+            photo(mc,"table.png");
+            mc.gameMode.handleInventoryMouseClick(m.containerId,4,0,net.minecraft.world.inventory.ClickType.PICKUP,mc.player);
+        }
+        if (ticks==189) {
+            var m=(FuzhouMenu)mc.player.containerMenu;
+            if (m.getCarried().getCount()!=4 || m.limit()!=4 || m.inputs.getItem(3).getDamageValue()!=4) throw new IllegalStateException("output sync");
+            System.out.println("FOLKLORE_TABLE_SYNC_OK");
+            mc.player.closeContainer();
+        }
+        if (ticks==202) vazkii.patchouli.api.PatchouliAPI.get().openBookGUI(Handbook.BOOK);
+        if (ticks==230) {
+            if (mc.screen==null || !mc.screen.getClass().getName().contains("patchouli")) throw new IllegalStateException("handbook");
+            photo(mc,"book.png"); mc.stop();
         }
     }
 }

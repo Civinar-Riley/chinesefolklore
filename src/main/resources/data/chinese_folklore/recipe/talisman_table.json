@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "chinese_folklore:talisman_table",
+    "count": 1
+  },
+  "pattern": [
+    "s s",
+    " r ",
+    "s s"
+  ],
+  "key": {
+    "s": {
+      "item": "minecraft:stone_bricks"
+    },
+    "r": {
+      "item": "minecraft:red_carpet"
+    }
+  }
+}

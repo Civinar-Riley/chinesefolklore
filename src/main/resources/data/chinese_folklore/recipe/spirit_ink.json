@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:spirit_ink",
+    "count": 2
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:cinnabar"
+    },
+    {
+      "item": "chinese_folklore:cinnabar"
+    },
+    {
+      "item": "minecraft:charcoal"
+    },
+    {
+      "item": "chinese_folklore:chicken_blood"
+    }
+  ]
+}

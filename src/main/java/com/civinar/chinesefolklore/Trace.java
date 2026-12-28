@@ -1,0 +1,58 @@
+package com.civinar.chinesefolklore;
+
+import static com.civinar.chinesefolklore.ChineseFolklore.*;
+import java.util.BitSet;
+import net.minecraft.network.codec.*;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+/** A bounded raster is sufficient for coverage. Strokes and undo history stay client-side. */
+record Trace(int menuId, int pattern, byte[] ink) implements CustomPacketPayload {
+    static final int W = 54, H = 100;
+    static final Type<Trace> TYPE = new Type<>(id("trace"));
+    static void register(PayloadRegistrar registrar) {
+        registrar.playToServer(TYPE, StreamCodec.composite(ByteBufCodecs.VAR_INT, Trace::menuId,
+                ByteBufCodecs.VAR_INT, Trace::pattern, ByteBufCodecs.byteArray((W * H + 7) / 8), Trace::ink, Trace::new),
+                (packet, context) -> {
+                    var player = context.player();
+                    if (player.containerMenu instanceof FuzhouMenu menu && menu.containerId == packet.menuId
+                            && menu.stillValid(player) && !player.isSpectator() && packet.pattern == menu.pattern()) {
+                        menu.submit(BitSet.valueOf(packet.ink));
+                    }
+                });
+    }
+    @Override public Type<Trace> type() { return TYPE; }
+    static final BitSet SEAL = draw(new int[][]{
+            {9,19,17,9,26,18,35,9,44,19}, {10,27,43,27,37,35}, {19,22,19,41,36,41},
+            {28,28,28,54,15,63,39,63,28,54}, {11,47,44,47}, {27,63,27,88,20,82},
+            {18,71,9,81}, {36,71,45,81}});
+    static final BitSet BLAST = draw(new int[][]{
+            {9,14,44,14}, {17,8,17,24}, {36,8,36,24}, {26,20,14,41,27,41,19,56,41,33,28,33,35,20},
+            {11,56,18,64}, {44,56,36,64}, {27,54,27,69,10,86}, {27,69,44,86}, {21,89,33,89}});
+    static BitSet guide(int pattern) { return pattern == 1 ? BLAST : SEAL; }
+    private static BitSet draw(int[][] strokes) {
+        var points = new BitSet(W * H);
+        for (int[] s : strokes) for (int i = 2; i < s.length; i += 2) line(points, s[i-2], s[i-1], s[i], s[i+1]);
+        return points;
+    }
+    static void line(BitSet points, int x, int y, int endX, int endY) {
+        int dx = endX - x, dy = endY - y, steps = Math.max(1, Math.max(Math.abs(dx), Math.abs(dy)));
+        for (int i = 0; i <= steps; i++) points.set(x + Math.round(dx * i / (float)steps) + W * (y + Math.round(dy * i / (float)steps)));
+    }
+    static boolean near(BitSet target, int index, int r) {
+        int x = index % W, y = index / W;
+        for (int j = Math.max(0, y-r); j <= Math.min(H-1, y+r); j++) {
+            int first = target.nextSetBit(j * W + Math.max(0, x-r));
+            if (first >= 0 && first <= j * W + Math.min(W-1, x+r)) return true;
+        }
+        return false;
+    }
+    static int coverage(BitSet goal, BitSet ink, int r) {
+        return (int)(goal.stream().filter(p -> near(ink, p, r)).count() * 100 / goal.cardinality());
+    }
+    static boolean passes(int pattern, BitSet ink, int r) {
+        BitSet goal = guide(pattern);
+        return !ink.isEmpty() && ink.length() <= W * H && ink.cardinality() >= goal.cardinality() / 2
+                && coverage(goal, ink, r) >= 85 && coverage(ink, goal, r) >= 85;
+    }
+}

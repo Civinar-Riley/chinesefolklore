@@ -400,9 +400,64 @@ for n in ['wild_peach','cinnabar_veins','cinnabar_outcrop']:
     write(D/'worldgen/placed_feature'/n,dict(feature=mid(n),placement=[{'type':'minecraft:biome'}] if not tree else [{'type':'minecraft:heightmap','heightmap':'MOTION_BLOCKING_NO_LEAVES'},{'type':'minecraft:biome'}]))
     biomes=['minecraft:'+s for s in 'plains sunflower_plains forest birch_forest flower_forest meadow cherry_grove'.split()] if tree else '#minecraft:is_overworld'
     write(D/'neoforge/biome_modifier'/n,dict(type='neoforge:add_features',biomes=biomes,features=mid(n),step='vegetal_decoration' if tree else 'underground_ores'))
-# Hidden persistent milestone, consumed by the future handbook grant logic.
+# The same milestone also grants a handbook to existing phase-one players.
 tags['item',mid('handbook_materials')]=[mid(k) for k in logs+[plank,'cinnabar',rice]]
 write(D/'advancement/first_material',{'criteria':{'obtained':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':'#'+mid('handbook_materials')}]}}}})
+from fuzhou import artwork, guide
+artwork(T)
+guide(A,D,write,mid)
+for n,zh in [('spirit_ink','灵墨'),('black_dog_blood','黑狗血'),('chicken_blood','鸡血'),('talisman_brush','符笔'),
+             ('talisman_paper','符纸'),('sealing_talisman','镇尸符'),('explosive_talisman','爆炸符')]: item(n,zh)
+item('black_dog_spawn_egg','黑狗刷怪蛋')
+write(A/'models/item/black_dog_spawn_egg',{'parent':'minecraft:item/template_spawn_egg'})
+block('talisman_table','制符台');state('talisman_table')
+solid('talisman_table', B+'meander_stone_bricks', [box((1,0,1,15,2,15),'base'),box((2,2,2,14,12,14)),
+      box((1,11,1,15,12,15),'trim'),box((0,12,0,16,15,16),'base'),box((0,15,0,16,16,16),'top')],
+      top=B+'talisman_desk',base=B+'polished_bluestone',trim=B+'bronze_rim')
+shaped('talisman_paper',4,'pyp','minecraft:paper','minecraft:yellow_dye')
+shaped('talisman_table',1,'s s/ r /s s','minecraft:stone_bricks','minecraft:red_carpet')
+mix('talisman_brush',1,'minecraft:stick','minecraft:feather','minecraft:ink_sac')
+mix('spirit_ink',2,'cinnabar','cinnabar','minecraft:charcoal','chicken_blood')
+write(D/'recipe/minsu_zhiguai',{'type':'minecraft:crafting_shapeless','ingredients':[ing(n) for n in ['minecraft:book','cinnabar','talisman_paper']],
+      'result':{'id':'patchouli:guide_book','components':{'patchouli:book':mid('minsu_zhiguai')}}})
+for n,extra in [('sealing_talisman','black_dog_blood'),('explosive_talisman','minecraft:gunpowder')]:
+    write(D/'recipe'/n,dict(type=mid('fuzhou_crafting'),catalyst=ing(extra),result=dict(id=mid(n))))
+from qing import generate_qing
+generate_qing(A,T,write)
+item('copper_coin','铜钱');item('qing_zombie_spawn_egg','清朝僵尸刷怪蛋')
+tr('entity.'+NS+'.qing_zombie','清朝僵尸','Qing Zombie')
+write(A/'models/item/qing_zombie_spawn_egg',{'parent':'minecraft:item/template_spawn_egg'})
+tags['item',mid('handbook_materials')].append(mid('copper_coin'))
+tags['entity_type',mid('zombie_like')]=['minecraft:'+k for k in ['zombie','zombie_villager','husk','drowned']]+[mid('qing_zombie')]
+tags['entity_type','undead'].append(mid('qing_zombie'))
+write(D/'neoforge/biome_modifier/qing_zombie',dict(type='neoforge:add_spawns',
+    biomes=['minecraft:'+b for b in ['plains','sunflower_plains','forest','birch_forest','taiga','meadow']],
+    spawners=[dict(type=mid('qing_zombie'),weight=3,minCount=1,maxCount=2)]))
+bonus={'function':'minecraft:enchanted_count_increase','enchantment':'minecraft:looting','count':{'type':'minecraft:uniform','min':0,'max':1}}
+write(D/'loot_table/entities/qing_zombie',dict(type='minecraft:entity',pools=[
+    dict(rolls=1,entries=[entry('copper_coin',functions=[count(1,3),bonus])]),
+    dict(rolls=1,conditions=[dict(condition='minecraft:random_chance',chance=.5)],
+         entries=[dict(type='minecraft:item',name='minecraft:rotten_flesh',functions=[count(0,2)])])]))
+tags['entity_type',mid('sealable')]=['#'+mid('zombie_like')]
+write(D/'neoforge/biome_modifier/black_dog',dict(type='neoforge:add_spawns',
+    biomes=['minecraft:'+b for b in ['plains','forest','birch_forest','taiga','meadow','cherry_grove']],
+    spawners=[dict(type=mid('black_dog'),weight=8,minCount=1,maxCount=2)]))
+for kind,n,zh,english in [('entity','black_dog','黑狗','Black Dog'),('entity','talisman_projectile','飞符','Flying Talisman'),
+        ('effect','sealed','封印','Sealed'),('effect','fear','惊惧','Fear'),('book','name','民俗志怪','Folklore & Spirits'),
+        ('book','intro','先采朱砂，用玻璃瓶收集鸡血，制成灵墨。备好符纸与符笔，在制符台描出第一张符。$(br2)镇尸符用黑狗血，爆炸符用火药。','Start with cinnabar and a bottle of chicken blood. Mix ink, dye paper, craft a brush and trace a pattern at the table.$(br2)Use black dog blood for a seal or gunpowder for a blast.')]:
+    tr(kind+'.'+NS+'.'+n,zh,english)
+for k,zh,english in [
+    ('gift','已获《民俗志怪》，翻开手册学习制符。','Open Folklore & Spirits to learn your first talismans.'),
+    ('portions','剩余 %s/4 瓶','%s/4 left'),('owner','仅限主人采集','Only the owner may collect blood.'),
+    ('young','幼崽不能采血','Only adults can give blood.'),('health','生命过低，不能采血','Too little health to give blood.'),
+    ('wait','还需等待 %s 秒','Wait %s seconds.'),('invalid','此物不受镇尸符所制','This creature cannot be sealed.'),
+    ('no_post','此处不能张贴','Cannot post a talisman here.'),('slot0','符纸','Paper'),('slot1','灵墨','Ink'),
+    ('slot2','黑狗血或火药','Blood or powder'),('slot3','符笔','Brush'),('trace','首次描绘','First tracing'),
+    ('learned','已掌握','Mastered'),('coverage','覆盖 %s%%','Coverage %s%%'),('undo','撤销','Undo'),('clear','重画','Clear'),
+    ('done','完成描绘','Finish'),('assist','开启辅助','Enable assist'),('assist_on','辅助已开启','Assist on'),
+    ('need','请补齐材料','Fill all slots'),('limit','可制 %s 张','Up to %s'),('max','满','Max'),
+    ('retry','检查偏离与缺笔','Check strokes'),('take','点击取走成品','Take result'),('hint','沿底稿描绘','Trace the guide')]:
+    tr('fuzhou.'+NS+'.'+k,zh,english)
 for (kind,k),values in tags.items():
     ns,key=k.split(':') if ':' in k else ('minecraft',k)
     write(R/'data'/ns/'tags'/kind/key,dict(replace=False,values=values))

@@ -1,0 +1,17 @@
+{
+  "name": "第一张符",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:talisman_table",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "向制符台放入符纸、灵墨、黑狗血或火药，最后放符笔。按住左键描淡线，可分多笔。覆盖约 85% 后点完成。连续失败三次可开启辅助。掌握后可批量制作。取走成品才扣料，每张耗一点笔耐久，墨囊可在铁砧上修笔。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:talisman_table",
+      "recipe2": "chinese_folklore:talisman_brush"
+    }
+  ]
+}

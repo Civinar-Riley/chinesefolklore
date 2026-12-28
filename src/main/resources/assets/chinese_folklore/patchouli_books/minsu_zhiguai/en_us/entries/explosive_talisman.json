@@ -1,0 +1,12 @@
+{
+  "name": "Explosive Talisman",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:explosive_talisman",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Use one gunpowder per sheet. Throw to detonate on contact within a 3.5-block radius. Zombies take extra damage and suffer fear for three seconds. Buildings, the caster and their tamed pets are safe. Watch for other companions."
+    }
+  ]
+}

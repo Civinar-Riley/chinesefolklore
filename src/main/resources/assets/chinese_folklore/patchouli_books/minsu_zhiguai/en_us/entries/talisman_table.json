@@ -1,0 +1,17 @@
+{
+  "name": "First Strokes",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:talisman_table",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Insert paper, ink, dog blood or gunpowder, then a brush. Drag over the guide in strokes. Cover 85% and finish. Assist unlocks after three misses. Mastery enables batches. Taking each sheet costs one brush use. Repair with ink sacs on an anvil."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:talisman_table",
+      "recipe2": "chinese_folklore:talisman_brush"
+    }
+  ]
+}

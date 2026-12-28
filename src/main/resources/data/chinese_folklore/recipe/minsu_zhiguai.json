@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "chinese_folklore:cinnabar"
+    },
+    {
+      "item": "chinese_folklore:talisman_paper"
+    }
+  ],
+  "result": {
+    "id": "patchouli:guide_book",
+    "components": {
+      "patchouli:book": "chinese_folklore:minsu_zhiguai"
+    }
+  }
+}

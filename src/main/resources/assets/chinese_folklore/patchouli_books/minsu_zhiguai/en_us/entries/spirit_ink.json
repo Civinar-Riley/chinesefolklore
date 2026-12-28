@@ -1,0 +1,17 @@
+{
+  "name": "Spirit Ink",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:spirit_ink",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Use a glass bottle on an adult chicken once a minute. The bird takes no damage. Mix two cinnabar, one charcoal and chicken blood for two ink. Keep the empty bottle."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:spirit_ink",
+      "recipe2": "chinese_folklore:talisman_paper"
+    }
+  ]
+}

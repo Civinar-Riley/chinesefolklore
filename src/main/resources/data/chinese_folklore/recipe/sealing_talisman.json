@@ -1,0 +1,9 @@
+{
+  "type": "chinese_folklore:fuzhou_crafting",
+  "catalyst": {
+    "item": "chinese_folklore:black_dog_blood"
+  },
+  "result": {
+    "id": "chinese_folklore:sealing_talisman"
+  }
+}

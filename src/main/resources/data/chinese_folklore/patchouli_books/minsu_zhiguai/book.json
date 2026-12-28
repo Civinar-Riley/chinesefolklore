@@ -1,0 +1,9 @@
+{
+  "name": "book.chinese_folklore.name",
+  "landing_text": "book.chinese_folklore.intro",
+  "version": 1,
+  "use_resource_pack": true,
+  "show_progress": false,
+  "creative_tab": "chinese_folklore:chinese_folklore",
+  "i18n": true
+}

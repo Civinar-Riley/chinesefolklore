@@ -1,0 +1,12 @@
+{
+  "name": "镇尸符",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:sealing_talisman",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在平原或森林找成年黑狗。用玻璃瓶采血，黑狗扣两点生命，剩六点或更少时不能采。冷却三十秒。驯服后仅限主人。每瓶能做四张符。$(br2)右键近贴或短投，封住僵尸二十秒。落空可拾回。潜行空手右键揭符，不返还。"
+    }
+  ]
+}

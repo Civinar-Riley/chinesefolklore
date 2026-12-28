@@ -1,0 +1,12 @@
+{
+  "name": "Sealing Talisman",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:sealing_talisman",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Bottle blood from an adult black dog above six health. Each draw costs two health. Wait 30 seconds between draws. Only the owner may draw from a tame dog. One bottle makes four seals.$(br2)Use on a zombie or throw. Seals last 20 seconds. Recover misses. Sneak with an empty hand to release."
+    }
+  ]
+}

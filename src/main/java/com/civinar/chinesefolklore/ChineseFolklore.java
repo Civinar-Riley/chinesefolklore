@@ -39,6 +39,8 @@ public final class ChineseFolklore {
             .defineInRange("peachTreeRate", 1.0, 0.0, 3.0);
     static final ModConfigSpec.DoubleValue ORE_RATE = CONFIG.comment("Density of cinnabar deposits in new chunks")
             .defineInRange("cinnabarRate", 1.0, 0.0, 5.0);
+    static final ModConfigSpec.DoubleValue SEAL_RATE = CONFIG.defineInRange("sealDurationMultiplier", 1.0, 0.1, 10.0);
+    static final ModConfigSpec.DoubleValue QING_SEAL_RATE = CONFIG.defineInRange("qingSealDurationMultiplier", .75, 0.1, 10.0);
     static final ModConfigSpec SPEC = CONFIG.build();
     static final List<String> WOODS = List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "peach");
 
@@ -122,6 +124,7 @@ public final class ChineseFolklore {
 
     public ChineseFolklore(IEventBus bus, ModContainer container) {
         container.registerConfig(ModConfig.Type.SERVER, SPEC);
+        Fuzhou.register(bus);
         woodwork();
         building();
         IncenseItem.register(bus);
