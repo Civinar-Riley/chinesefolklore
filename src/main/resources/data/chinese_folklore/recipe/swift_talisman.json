@@ -1,0 +1,9 @@
+{
+  "type": "chinese_folklore:fuzhou_crafting",
+  "catalyst": {
+    "item": "minecraft:feather"
+  },
+  "result": {
+    "id": "chinese_folklore:swift_talisman"
+  }
+}

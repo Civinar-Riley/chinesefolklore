@@ -86,11 +86,11 @@ public final class Sealing {
     }
     @SubscribeEvent public static void target(LivingChangeTargetEvent e) {
         var next = e.getNewAboutToBeSetTarget();
-        if (next != null && (Escort.controlled(e.getEntity()) || e.getEntity().hasEffect(SEALED) || e.getEntity() instanceof BlackDog && protectedTarget(next))) e.setCanceled(true);
+        if (next != null && (Escort.controlled(e.getEntity()) || e.getEntity().hasEffect(SEALED) || (e.getEntity() instanceof BlackDog || e.getEntity() instanceof Taoist) && protectedTarget(next))) e.setCanceled(true);
     }
     @SubscribeEvent public static void hurt(LivingIncomingDamageEvent e) {
         if (e.getSource().getEntity() instanceof Mob mob && (Escort.controlled(mob) || mob.hasEffect(SEALED)
-                || mob instanceof BlackDog && protectedTarget(e.getEntity()))) e.setCanceled(true);
+                || (mob instanceof BlackDog || mob instanceof Taoist) && protectedTarget(e.getEntity()))) e.setCanceled(true);
     }
     @SubscribeEvent public static void peel(MobEffectEvent.Expired e) {
         var target = e.getEntity();

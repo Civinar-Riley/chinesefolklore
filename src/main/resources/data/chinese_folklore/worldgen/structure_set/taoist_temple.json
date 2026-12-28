@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "chinese_folklore:taoist_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 49,
+    "separation": 21,
+    "salt": 271228603,
+    "exclusion_zone": {
+      "other_set": "chinese_folklore:earth_shrine",
+      "chunk_count": 3
+    }
+  }
+}

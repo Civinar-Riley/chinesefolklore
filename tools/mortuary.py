@@ -213,8 +213,9 @@ def exploration():
                               entry(V+'glowstone_dust',1,3),entry('incense',1,4),entry('glutinous_rice',2,5)])]))
 
 
-# The structure format here needs only integer, string, list and compound tags.
+# Structure entities also use doubles for their position.
 def nbt(obj):
+    if isinstance(obj,float): return 6,struct.pack('>d',obj)
     if isinstance(obj,int): return 3,struct.pack('>i',obj)
     if isinstance(obj,str):
         text=obj.encode('utf8')
@@ -247,7 +248,7 @@ class Court:
         name=name if ':' in name else M+name
         self.blocks[x,y,z]=(name,tuple((k,str(v).lower()) for k,v in props.items()),tag)
 
-    def save(self, name, folder='mortuary', height=15):
+    def save(self, name, folder='mortuary', height=15, entities=None):
         palette={}; blocks=[]
         for pos,(item,props,tag) in self.blocks.items():
             index=palette.setdefault((item,props),len(palette))
@@ -255,7 +256,7 @@ class Court:
             if tag: b['nbt']=tag
             blocks.append(b)
         states=[dict(Name=k,Properties=dict(v)) if v else dict(Name=k) for k,v in palette]
-        root=dict(DataVersion=3955,size=[self.width,height,self.depth],palette=states,blocks=blocks,entities=[])
+        root=dict(DataVersion=3955,size=[self.width,height,self.depth],palette=states,blocks=blocks,entities=entities or [])
         path=D/f'structure/{folder}/{name}.nbt'
         path.parent.mkdir(parents=True,exist_ok=True)
         path.write_bytes(gzip.compress(b'\x0a\0\0'+nbt(root)[1],mtime=0))

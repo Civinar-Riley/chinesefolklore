@@ -75,7 +75,9 @@ public final class FuzhouMenu extends AbstractContainerMenu {
         int next = (recipe == null ? extra.is(Items.GUNPOWDER) : recipe.result().is(BLAST.get())) ? 1 : 0;
         if (recipe==null ? extra.is(Items.GLOWSTONE_DUST) : recipe.result().is(Revelation.CHARM.get())) next=2;
         if (recipe==null ? extra.is(ChineseFolklore.PLANKS.get().asItem()) : recipe.result().is(HouseWard.PAPER.get())) next=3;
+        if (recipe==null ? extra.is(Items.FEATHER) : recipe.result().is(Swiftness.CHARM.get())) next=4;
         locked.set(switch (next) {
+            case 4 -> Swiftness.known(owner) ? 0 : 1;
             case 2 -> Revelation.known(owner) ? 0 : 1;
             case 3 -> HouseWard.known(owner) ? 0 : 1;
             default -> 0;

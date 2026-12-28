@@ -545,3 +545,5 @@ import economy
 economy.generate()
 import shrine
 shrine.generate()
+import temple
+temple.generate()

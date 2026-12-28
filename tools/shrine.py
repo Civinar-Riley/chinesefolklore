@@ -171,12 +171,13 @@ def localized():
             ('offering','额外献供一份（可选）','Offer one serving (optional)'),('none','不献供','None'),
             ('food1','馒头','Bun'),('food2','糯米饭','Rice'),('food3','饺子','Dumpling'),
             ('light','在神位前的鼎里插一支香，用打火石点燃。','Light incense in the ding in front of the tablet.'),
-            ('optional','只上香即可获得庇佑。献供还有机会得到义庄线索。','Food is optional. Offer it for a chance at a clue.'),
+            ('optional','只上香即可获得庇佑。献供还有机会得到道观或义庄的线索。','Food is optional. Offer it for a chance at a clue.'),
             ('missing','缺少所选供品，可改选「不献供」。','No serving available. Choose None to continue.'),
-            ('draw','有三成机会得知义庄方位。未得线索也会扣一份供品。','30% chance of a mortuary clue. The serving is spent either way.'),
+            ('draw','有三成机会得知道观或义庄方位。未得线索也会扣一份供品。','30% chance of a temple or mortuary clue. The serving is spent either way.'),
             ('complete','祈福已成。二十分钟内免于新染尸毒。','Blessed for 20 minutes.'),
-            ('searching','已获庇佑。正在寻访附近的义庄……','Blessed. Looking for a nearby mortuary...'),
+            ('searching','已获庇佑。正在寻访附近的道观或义庄……','Blessed. Looking for a nearby temple or mortuary...'),
             ('no_clue','已获庇佑。供品已献，此次未得线索。','Blessed. Offering accepted, no clue this time.'),
+            ('temple_clue','已获庇佑。循此庙的%s方，可寻得一座道观。','Blessed. Look %s of this shrine for a temple.'),
             ('clue','已获庇佑。循此庙的%s方，可寻得一处义庄。','Blessed. Look %s of this shrine for a mortuary.')]:
             lang[prefix+name] = [zh,en][i]
         directions = ['北','东北','东','东南','南','西南','西','西北'] if i == 0 else ['north','northeast','east','southeast','south','southwest','west','northwest']
@@ -184,8 +185,8 @@ def localized():
             lang[prefix+'dir'+str(number)] = direction
         write(path,lang)
         pages = [dict(type='patchouli:text',text=[
-            '在平原、林间寻找小巧的灰瓦土地庙。将香插进神位前的圆鼎，用打火石点燃。空手右键神位，确认后等五秒。消耗一支燃香和四枚铜钱，可免于新染尸毒二十分钟。原有尸毒仍需驱除。$(br2)可另献一份馒头、糯米饭或饺子。有三成机会获得附近义庄的方位。未得线索仍会消耗供品，糯米饭会返碗。',
-            'Look for a tiled shrine in a forest or on the plains. Light incense in the ding. Use the tablet empty-handed and pray for five seconds. One lit stick and four coins prevent new infections for 20 minutes.$(br2)Offer a bun, rice or dumpling for a 30% chance of a mortuary clue. Food is spent either way. Rice returns a bowl.'][i]),
+            '在平原、林间寻找小巧的灰瓦土地庙。将香插进神位前的圆鼎，用打火石点燃。空手右键神位，确认后等五秒。消耗一支燃香和四枚铜钱，可免于新染尸毒二十分钟。原有尸毒仍需驱除。$(br2)可另献一份馒头、糯米饭或饺子。有三成机会获得附近道观或义庄的方位。未得线索仍会消耗供品，糯米饭会返碗。',
+            'Look for a tiled shrine in a forest or on the plains. Light incense in the ding. Use the tablet empty-handed and pray for five seconds. One lit stick and four coins prevent new infections for 20 minutes.$(br2)Offer a bun, rice or dumpling for a 30% chance of a temple or mortuary clue. Food is spent either way. Rice returns a bowl.'][i]),
             dict(type='patchouli:crafting',recipe=M+'sticky_rice_bowl',recipe2=M+'dumpling'),
             dict(type='patchouli:spotlight',item=M+'house_ward',text=[
                 '在神位界面右上角观摩镇宅符图样，不需上香。回到制符台，以桃木木板作辅料，描完底稿即可制符。$(br2)潜行持符右键坚固墙面或地面，驱避六格内的僵尸。已封印、正在赶尸或治疗中的目标可以通过。潜行空手右键揭下回收。',

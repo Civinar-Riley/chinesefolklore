@@ -33,6 +33,7 @@ public final class Escort extends SavedData {
     static final AttributeModifier MARK = new AttributeModifier(id("escort"),0,AttributeModifier.Operation.ADD_VALUE);
     static final int RECOVER = 300, OFFLINE = 1200, BUFFER = 200;
     static final Factory<Escort> FACTORY = new Factory<>(Escort::new,Escort::load);
+    final Set<UUID> delivered = new HashSet<>();
     final Map<UUID,Party> parties = new HashMap<>();
     // Unloaded members need only a short tombstone. After it expires, a stale owner tag is cleared on load.
     final Map<UUID,Long> released = new HashMap<>();
@@ -74,6 +75,7 @@ public final class Escort extends SavedData {
         var party=parties.computeIfAbsent(p.getUUID(),k->new Party(p.level().dimension(),now+CONTROL_SECONDS.get()*20L));
         if (party.end<=now || party.members.putIfAbsent(mob.getUUID(),0L)!=null) return false;
         peel(mob);
+        if (!mob.getPersistentData().hasUUID(ReturnRite.FIRST)) mob.getPersistentData().putUUID(ReturnRite.FIRST,p.getUUID());
         mob.getPersistentData().putUUID(OWNER,p.getUUID());
         mark(mob);
         setDirty();
@@ -258,7 +260,10 @@ public final class Escort extends SavedData {
         }
     }
     @Override public CompoundTag save(CompoundTag root, HolderLookup.Provider registries) {
-        root.putInt("Version",1);
+        root.putInt("Version",2);
+        var history = new ListTag();
+        delivered.forEach(id -> history.add(NbtUtils.createUUID(id)));
+        root.put("Delivered",history);
         ListTag list=new ListTag();
         parties.forEach((owner,party)->{
             var t=new CompoundTag();
@@ -278,6 +283,7 @@ public final class Escort extends SavedData {
     }
     static Escort load(CompoundTag root, HolderLookup.Provider registries) {
         Escort ledger=new Escort();
+        for (Tag id : root.getList("Delivered",Tag.TAG_INT_ARRAY)) ledger.delivered.add(NbtUtils.loadUUID(id));
         for (Tag value:root.getList("Parties",Tag.TAG_COMPOUND)) {
             var t=(CompoundTag)value;
             var party=new Party(ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(t.getString("World"))),t.getLong("End"));

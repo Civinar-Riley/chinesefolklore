@@ -31,6 +31,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean TEMPLE = Boolean.getBoolean("folklore.temple");
     private static final boolean SHRINE = Boolean.getBoolean("folklore.shrine");
     private static final boolean MORTUARY = Boolean.getBoolean("folklore.mortuary");
     private static final boolean ESCORT = Boolean.getBoolean("folklore.escort");
@@ -201,12 +202,13 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,SHRINE || MORTUARY && SURVEY,false),
-                    registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,TEMPLE || SHRINE || MORTUARY && SURVEY,false),
+                    registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (TEMPLE && (ticks >= 12 || mc.screen == null)) { temple(mc); return; }
         if (SHRINE && (ticks >= 12 || mc.screen == null)) { shrine(mc); return; }
         if (Boolean.getBoolean("folklore.economy") && (ticks >= 12 || mc.screen == null)) { economy(mc); return; }
         if(MORTUARY && mc.screen==null) { mortuary(mc); return; }
@@ -254,6 +256,160 @@ public final class ClientPreview {
     private static volatile boolean clueVerified;
     private static int waitTicks;
     private static Direction front;
+    private static int expectedCoins, terrainWait;
+    private static Taoist young, elder;
+    private static BlockPos relative(int forward, int side) {
+        return base.relative(front,forward).relative(front.getClockWise(),side);
+    }
+    private static void camera(ServerPlayer p,int forward,int side,double up,float turn,float pitch) {
+        var delta=relative(forward,side).subtract(base);
+        view(p,delta.getX()+.5,up,delta.getZ()+.5,front.toYRot()+180+turn,pitch);
+    }
+    private static int clickWait;
+    private static void press(Minecraft mc,int x,int y) {
+        if (mc.screen instanceof TaoistScreen screen && screen.mouseClicked(screen.getGuiLeft()+x,screen.getGuiTop()+y,0)) {
+            clickWait=0;
+            return;
+        }
+        if (++clickWait>80) throw new IllegalStateException("Inactive temple control at tick "+ticks);
+        ticks--;
+    }
+    private static void temple(Minecraft mc) throws Exception {
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        if (++ticks==12) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            var w=p.serverLevel();
+            w.setDayTime(9200);
+            p.setGameMode(GameType.SPECTATOR);
+            var type=w.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolder(id("taoist_temple")).orElseThrow();
+            var located=w.getChunkSource().getGenerator().findNearestMapStructure(w,HolderSet.direct(type),new BlockPos(0,80,0),10,false);
+            if (located==null) throw new IllegalStateException("No temple");
+            var start=w.getChunkAt(located.getFirst()).getStartForStructure(type.value());
+            var bounds=start.getPieces().getFirst().getBoundingBox();
+            base=BlockPos.betweenClosedStream(bounds).filter(pos -> {
+                var s=w.getBlockState(pos);
+                return s.is(Rites.PEACH_ALTAR.get()) && s.getValue(OfferingTable.PART)==1;
+            }).findFirst().orElseThrow().immutable();
+            front=w.getBlockState(base).getValue(OfferingTable.FACE);
+            var chest=(net.minecraft.world.level.block.entity.ChestBlockEntity)w.getBlockEntity(relative(-1,-5));
+            int coins=chest.countItem(Fuzhou.COIN.get());
+            if (coins<3 || coins>16 || chest.countItem(Swiftness.TOME.get())!=1 || chest.countItem(Items.FEATHER)<1
+                    || !(w.getBlockEntity(relative(2,0)) instanceof IncenseEntity ding) || ding.ashes()!=1)
+                throw new IllegalStateException("Temple loot or altar");
+            System.out.println("FOLKLORE_TEMPLE seed="+w.getSeed()+" bounds="+bounds+" altar="+base+" front="+front+" coins="+coins);
+            ShrineClue.award(w,p,located.getFirst().offset(16,0,16),result -> {
+                var data=Handbook.knowledge(p);
+                if (result<8 || !data.contains("templeClue") || !BlockPos.of(data.getLong("templeClue")).equals(located.getFirst()))
+                    throw new IllegalStateException("Wrong temple clue");
+                clueVerified=true;
+            });
+            camera(p,37,16,27,31,39);
+        });
+        if (ticks==13 && !clueVerified) {
+            if (++waitTicks>1600) throw new IllegalStateException("Temple clue timeout");
+            ticks--; return;
+        }
+        if (ticks==110 && ++terrainWait<225) { ticks--; return; }
+        if (ticks==160) photo(mc,"temple.png");
+        if (ticks==161) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            camera(p,20,0,1.4,0,-10);
+            var people=p.serverLevel().getEntitiesOfClass(Taoist.class,new net.minecraft.world.phys.AABB(base).inflate(32));
+            System.out.println("FOLKLORE_TEMPLE_RESIDENTS "+people);
+            young=people.stream().filter(t -> !t.elder() && t.resident).findFirst().orElseThrow();
+            elder=people.stream().filter(Taoist::atTemple).findFirst().orElseThrow();
+            if (people.size()!=2) throw new IllegalStateException("Duplicate residents");
+        });
+        if (ticks==208) photo(mc,"hall.png");
+        if (ticks==209) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            p.serverLevel().setDayTime(12000);
+            elder.setNoAi(true);
+            elder.moveTo(relative(1,-6),front.toYRot(),0);
+            camera(p,7,0,.3,0,-5);
+        });
+        if (ticks==255) photo(mc,"altar.png");
+        if (ticks==256) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            p.serverLevel().setDayTime(7500);
+            for (var npc : new Taoist[]{young,elder}) {
+                npc.setNoAi(true);
+                npc.moveTo(relative(8,npc==young ? 1 : -1),front.toYRot(),0);
+                npc.setYHeadRot(front.toYRot()); npc.setYBodyRot(front.toYRot());
+            }
+            camera(p,12,0,-.25,0,3);
+        });
+        if (ticks==290) photo(mc,"priests.png");
+        if (ticks==291) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            p.setGameMode(GameType.SURVIVAL);
+            p.getInventory().setItem(1,new ItemStack(Items.EMERALD,4));
+            p.getInventory().setItem(2,new ItemStack(CINNABAR.get(),16));
+            young.mobInteract(p,net.minecraft.world.InteractionHand.MAIN_HAND);
+        });
+        // Several game ticks can share a render frame. Wait for a clickable control before moving on.
+        switch (ticks) {
+            case 310 -> press(mc,257,102);
+            case 319,343 -> press(mc,220,173);
+            case 334 -> press(mc,58,65);
+            case 383,402 -> press(mc,231,108);
+            case 419 -> press(mc,139,43);
+            case 436 -> press(mc,229,82);
+            case 456,550 -> press(mc,45,43);
+            case 470,565 -> press(mc,228,174);
+            case 484 -> press(mc,164,174);
+            case 505 -> press(mc,229,44);
+            case 530 -> {
+                var d=((TaoistMenu)mc.player.containerMenu).data;
+                if (d.get(TaoistMenu.COUNT)!=3 || (mc.player.getPersistentData().getInt(ID+".pin") & 3)!=2)
+                    throw new IllegalStateException("Party or track sync failed");
+                expectedCoins=34+d.get(TaoistMenu.PAY)+24;
+                photo(mc,"return.png");
+                press(mc,154,177);
+            }
+        }
+        if (ticks==354) {
+            var d=((TaoistMenu)mc.player.containerMenu).data;
+            if (d.get(TaoistMenu.CASH)!=14 || d.get(TaoistMenu.GEMS)!=0 || d.get(TaoistMenu.STOCK)!=0
+                    || d.get(TaoistMenu.STOCK+1)!=15) throw new IllegalStateException("Temple trade sync");
+            photo(mc,"trade.png");
+            mc.player.closeContainer();
+        }
+        if (ticks==362) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            if (p.getInventory().countItem(INCENSE.get().asItem())!=4) throw new IllegalStateException("Missing incense");
+            elder.mobInteract(p,net.minecraft.world.InteractionHand.MAIN_HAND);
+        });
+        if (ticks==450) photo(mc,"study.png");
+        if (ticks==467) {
+            var d=((TaoistMenu)mc.player.containerMenu).data;
+            if (d.get(TaoistMenu.KNOWN)!=1 || d.get(TaoistMenu.CASH)!=34 || d.get(TaoistMenu.JOB)!=Commission.DONE)
+                throw new IllegalStateException("Temple lesson sync");
+            photo(mc,"commissions.png");
+            System.out.println("FOLKLORE_TEMPLE_OK clue, exchange, incense, commission, lesson");
+        }
+        // Shorten the journey for the UI test. Native coffins and the origin checks are tested separately.
+        if (ticks==489) server.execute(() -> {
+            var p=server.getPlayerList().getPlayer(uuid);
+            var w=p.serverLevel();
+            for (int i=-1;i<=1;i++) {
+                var mob=Fuzhou.QING.get().create(w);
+                mob.moveTo(relative(10,i),front.toYRot(),0);
+                mob.getPersistentData().putString(ID+".origin","mortuary");
+                w.addFreshEntity(mob);
+                if (!Sealing.bind(mob) || !Escort.get(server).add(p,mob,w.getGameTime())) throw new IllegalStateException("Party setup");
+            }
+        });
+        if (ticks==584) {
+            var d=((TaoistMenu)mc.player.containerMenu).data;
+            if (d.get(TaoistMenu.JOB+1)!=Commission.DONE || d.get(TaoistMenu.CASH)!=expectedCoins || d.get(TaoistMenu.COUNT)!=0
+                    || (mc.player.getPersistentData().getInt(ID+".pin") & 3)!=0) throw new IllegalStateException("Return payout");
+            System.out.println("FOLKLORE_RETURN_OK 34 + "+(expectedCoins-58)+" + 24 = "+expectedCoins);
+            mc.player.closeContainer();
+        }
+        if (ticks==595) mc.stop();
+    }
     private static void shrine(Minecraft mc) throws Exception {
         var server = mc.getSingleplayerServer();
         var uuid = mc.player.getUUID();
@@ -275,12 +431,13 @@ public final class ClientPreview {
             long before = System.nanoTime();
             ShrineClue.award(w, p, pos, direction -> {
                 var knowledge = Handbook.knowledge(p);
-                if (direction < 0 || !knowledge.contains("mortuaryClue") || knowledge.contains("pendingShrineClues"))
-                    throw new IllegalStateException("no mortuary clue");
-                var clue = BlockPos.of(knowledge.getLong("mortuaryClue"));
-                if (direction != Shrine.bearing(pos,clue)) throw new IllegalStateException("wrong bearing");
+                String key = direction >= 8 ? "templeClue" : "mortuaryClue";
+                if (direction < 0 || !knowledge.contains(key) || knowledge.contains("pendingShrineClues"))
+                    throw new IllegalStateException("no structure clue");
+                var clue = BlockPos.of(knowledge.getLong(key));
+                if (direction%8 != Shrine.bearing(pos,clue)) throw new IllegalStateException("wrong bearing");
                 long elapsed = (System.nanoTime()-before)/1_000_000;
-                var court = w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id("mortuary"));
+                var court = w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(id(direction>=8 ? "taoist_temple" : "mortuary"));
                 var destination = w.getChunkAt(clue).getStartForStructure(court);
                 if (destination == null || !destination.isValid()) throw new IllegalStateException("false clue");
                 System.out.println("FOLKLORE_SHRINE_NATURAL seed="+w.getSeed()+" bounds="+bounds+" tablet="+pos+" front="+front

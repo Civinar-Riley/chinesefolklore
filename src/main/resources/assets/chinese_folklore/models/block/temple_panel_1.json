@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "chinese_folklore:block/temple_panel_1",
+    "side": "chinese_folklore:block/altar_wood",
+    "top": "chinese_folklore:block/altar_wood"
+  }
+}

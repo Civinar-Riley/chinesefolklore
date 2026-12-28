@@ -35,8 +35,11 @@ record Trace(int menuId, int pattern, byte[] ink) implements CustomPacketPayload
     static final BitSet WARD = draw(new int[][]{
             {9,14,20,20,27,8,34,20,45,14},{27,9,27,29},{7,41,27,26,47,41},{12,44,42,44},
             {17,44,17,66,37,66,37,44},{11,55,43,55},{27,40,27,90,20,84},{19,73,10,82},{35,73,44,82}});
+    static final BitSet SWIFT = draw(new int[][]{
+            {9,14,17,20,27,8,37,20,45,14},{27,9,27,27},{11,28,42,28,32,45,18,45,23,36},
+            {9,53,44,53},{27,46,27,64,13,78,8,78},{27,64,42,81,47,76},{21,88,31,79},{14,61,7,66}});
     static BitSet guide(int pattern) {
-        return switch (pattern) { case 1 -> BLAST; case 2 -> REVEAL; case 3 -> WARD; default -> SEAL; };
+        return switch (pattern) { case 1 -> BLAST; case 2 -> REVEAL; case 3 -> WARD; case 4 -> SWIFT; default -> SEAL; };
     }
     private static BitSet draw(int[][] strokes) {
         var points = new BitSet(W * H);

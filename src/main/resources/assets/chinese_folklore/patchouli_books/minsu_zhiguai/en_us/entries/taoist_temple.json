@@ -1,0 +1,26 @@
+{
+  "name": "Taoist Temples",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:swift_tome",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Look for red columns and peach trees. A young Taoist exchanges one emerald for four coins, up to four times per day across all temples. The shop spends belt coins first. Use a cushion empty-handed to sit. Sneak to rise."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:swift_tome",
+      "text": "Find a tome by the bookshelves, or complete the elder’s cinnabar job and study the lesson. Trace with a feather. Use on yourself or another player for 30% more speed for 60s. Cooldown 30s."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:escort_bell",
+      "text": "Accept the procession job. Bring your own wild or mortuary zombies within 8 blocks of the resident elder. Each departs for good for 6–10 coins and 5 XP. After three, claim 24 coins, 10 XP and access to Revelation."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:rush_cushion"
+    }
+  ]
+}

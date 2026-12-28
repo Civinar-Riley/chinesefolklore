@@ -1,0 +1,26 @@
+{
+  "name": "道观与归观超度",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:swift_tome",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "认准朱漆立柱和院里的桃树。青年道士收一颗绿宝石，给四枚铜钱。默认每人每天能换四次，换道观也共用当天的余量。买香、符纸和灵墨时先扣腰间钱袋，再扣背包。$(br2)空手右键蒲团可坐下，潜行起身。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:swift_tome",
+      "text": "正殿书架旁的箱中有神行篇。也可向老道士接取采集朱砂，交十六份，再到传授页学习。用羽毛描神行符，右键为自己或其他玩家提速三成，持续一分钟，冷却三十秒。"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:escort_bell",
+      "text": "先接赶尸归观，再带队到观内老道士身旁八格内。只收由你首次编队的自然或义庄僵尸。每具给六至十枚铜钱和五点经验。累计三具另交委托，可领二十四枚和十点经验，并请教显形符。超度后无法找回队员。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:rush_cushion"
+    }
+  ]
+}

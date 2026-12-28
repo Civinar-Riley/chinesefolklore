@@ -1,0 +1,142 @@
+package com.civinar.chinesefolklore;
+
+import static com.civinar.chinesefolklore.Taoist.label;
+import static com.civinar.chinesefolklore.TaoistMenu.*;
+import java.util.*;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.*;
+
+final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
+    static final int JADE=0xff184941, GOLD=0xffefca81, INK=0xff392923, RED=0xff983d26,
+            PAPER=0xfffaebc8, LINE=0xffceab70, MUTE=0xff886e55, SAND=0xffeed7a6;
+    private record Hit(int x,int y,int w,int h,Runnable act) {
+        boolean over(int a,int b) { return a>=x && b>=y && a<x+w && b<y+h; }
+    }
+    private final List<Hit> hits=new ArrayList<>();
+    private int page, row, qty=1, mx, my, messagePage=-1;
+    TaoistScreen(TaoistMenu m, Inventory inv, Component title) {
+        super(m,inv,title);
+        imageWidth=296; imageHeight=224;
+    }
+    @Override protected void renderBg(GuiGraphics g,float dt,int x,int y) {
+        g.fill(leftPos,topPos,leftPos+296,topPos+224,JADE);
+        g.renderOutline(leftPos+3,topPos+3,290,218,GOLD);
+        g.fill(leftPos+7,topPos+29,leftPos+289,topPos+217,PAPER);
+    }
+    private void text(GuiGraphics g,Component str,int x,int y,int w,int color) {
+        float scale=Math.min(1f,w/(float)Math.max(1,font.width(str)));
+        g.pose().pushPose(); g.pose().translate(x,y,0); g.pose().scale(scale,scale,1);
+        g.drawString(font,str,0,0,color,false); g.pose().popPose();
+    }
+    private void button(GuiGraphics g,int x,int y,int w,Component str,int color,Runnable action) {
+        Hit hit=new Hit(x,y,w,18,action);
+        if (action!=null) hits.add(hit);
+        g.fill(x,y,x+w,y+18,action==null ? MUTE : hit.over(mx,my) ? 0xffb65c2f : color);
+        int span=Math.min(w-6,font.width(str));
+        text(g,str,x+(w-span)/2,y+5,w-6,PAPER);
+    }
+    private void send(int key) {
+        messagePage=page;
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId,key);
+    }
+    @Override protected void renderLabels(GuiGraphics g,int x,int y) {
+        mx=x-leftPos; my=y-topPos; hits.clear();
+        var d=menu.data;
+        boolean elder=d.get(ELDER)>0;
+        text(g,title,16,11,78,GOLD);
+        text(g,label(elder ? "temple" : "shop"),104,11,82,PAPER);
+        g.renderItem(Fuzhou.COIN.get().getDefaultInstance(),199,7);
+        text(g,label("cash",d.get(CASH)),217,11,64,GOLD);
+        if (elder) {
+            for (int i=0;i<3;i++) {
+                int tab=i;
+                button(g,15+90*i,36,86,label("page"+i),page==i ? RED : JADE,() -> page=tab);
+            }
+            if (page==2) rite(g); else jobs(g);
+        } else shop(g);
+        g.fill(15,195,281,196,LINE);
+        int result=page==messagePage ? d.get(MESSAGE) : 0;
+        text(g,label(result==0 ? elder ? "guide" : "refill" : result==1 ? "ok" : "failed"),16,202,263,result==2 ? RED : JADE);
+    }
+    private void shop(GuiGraphics g) {
+        var d=menu.data;
+        for (int i=0;i<Trade.ALL.length;i++) {
+            int which=i, y=34+i*20;
+            var item=Trade.ALL[i];
+            var hit=new Hit(14,y,150,19,() -> { row=which; qty=1; });
+            hits.add(hit);
+            g.fill(14,y,164,y+19,row==i ? JADE : hit.over(mx,my) ? 0xfffff4db : SAND);
+            g.renderItem(item.output.get().getDefaultInstance(),17,y+1);
+            text(g,label("bundle",item.output.get().getDescription(),item.count),37,y+5,80,row==i ? PAPER : INK);
+            g.renderItem((i==0 ? Items.EMERALD : Fuzhou.COIN.get()).getDefaultInstance(),119,y+1);
+            text(g,Component.literal("×"+d.get(PRICE+i)),136,y+5,27,row==i ? GOLD : RED);
+        }
+        Trade t=Trade.ALL[row];
+        int remaining=d.get(STOCK+row), price=d.get(PRICE+row), total=price*qty;
+        boolean gem=row==0;
+        int funds=d.get(gem ? GEMS : CASH);
+        g.fill(170,36,171,190,LINE);
+        text(g,label("left",remaining),180,40,102,JADE);
+        text(g,label(gem ? "gems" : "funds",funds),180,58,102,INK);
+        text(g,label("units",qty),180,79,102,INK);
+        button(g,180,93,28,Component.literal("−"),JADE,qty>1 ? () -> qty-- : null);
+        button(g,212,93,28,Component.literal("+"),JADE,qty<remaining ? () -> qty++ : null);
+        int max=Math.min(remaining,funds/Math.max(1,price));
+        button(g,244,93,37,Fuzhou.msg("max"),JADE,max>0 ? () -> qty=max : null);
+        text(g,label("receive",t.output.get().getDescription(),qty*t.count),180,120,100,INK);
+        text(g,label(gem ? "gemPay" : "pay",total),180,139,100,RED);
+        button(g,180,165,101,label(gem ? "exchange" : "buy"),RED,
+                funds>=total && remaining>=qty && price>0 ? () -> send(order(row,qty)) : null);
+    }
+    private void jobs(GuiGraphics g) {
+        var d=menu.data;
+        for (var job : Commission.values()) {
+            int i=job.ordinal(), y=62+i*67, stage=d.get(JOB+i), n=d.get(PROGRESS+i);
+            boolean open=stage==Commission.OPEN, done=stage==Commission.DONE, pinned=d.get(TRACK)==i+1;
+            g.fill(15,y,281,y+60,SAND);
+            if (page==0) {
+                g.renderItem((i==0 ? ChineseFolklore.CINNABAR.get() : Rites.BELL.get()).getDefaultInstance(),21,y+4);
+                text(g,label("progress",label(job.key),n,job.goal),43,y+8,147,JADE);
+                text(g,label("state"+stage),204,y+8,72,RED);
+                text(g,label("task"+i),22,y+25,250,INK);
+                text(g,label("reward",job.coins),22,y+44,111,RED);
+                if (done) continue;
+                if (!open) button(g,136,y+38,67,label(pinned ? "unpin" : "pin"),JADE,() -> send(PIN_JOB+i));
+                button(g,207,y+38,67,label(open ? "accept" : "claim"),RED,open || n>=job.goal ? () -> send((open ? ACCEPT : CLAIM)+i) : null);
+            } else {
+                var charm=i==0 ? Swiftness.CHARM.get() : Revelation.CHARM.get();
+                g.renderItem(charm.getDefaultInstance(),21,y+6);
+                text(g,charm.getDescription(),42,y+10,138,JADE);
+                text(g,label("requires",label(job.key)),22,y+28,173,INK);
+                text(g,label("trace"+i),22,y+43,245,RED);
+                boolean known=d.get(KNOWN+i)>0;
+                button(g,199,y+12,75,label(known ? "known" : "study"),JADE,done && !known ? () -> send(LEARN+i) : null);
+            }
+        }
+    }
+    private void rite(GuiGraphics g) {
+        var d=menu.data;
+        int count=d.get(COUNT), quote=d.get(QUOTE);
+        g.fill(15,64,281,121,SAND);
+        g.renderItem(Rites.BELL.get().getDefaultInstance(),23,72);
+        var roster=new LinkedHashMap<Integer,Integer>();
+        for (int i=0;i<count;i++) roster.merge(d.get(TYPES+i),1,Integer::sum);
+        var names=Component.empty().append(label("targets",count));
+        roster.forEach((type,n) -> {
+            var kind=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.byId(type);
+            if (kind!=null) names.append("  ").append(kind.getDescription()).append(" ×"+n);
+        });
+        text(g,names,46,76,224,JADE);
+        g.renderItem(Fuzhou.COIN.get().getDefaultInstance(),23,95);
+        text(g,label("payout",d.get(PAY),5*count),46,99,224,RED);
+        g.drawWordWrap(font,label(d.get(TEMPLE)==0 ? "resident" : "eligibility"),17,129,260,INK);
+        button(g,87,170,122,label("deliver"),RED,count>0 ? () -> send(DELIVER+quote) : null);
+    }
+    @Override public boolean mouseClicked(double x,double y,int button) {
+        if (button==0) for (Hit h : hits) if (h.over((int)x-leftPos,(int)y-topPos)) { h.act.run(); return true; }
+        return false;
+    }
+}

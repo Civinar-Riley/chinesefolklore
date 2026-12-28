@@ -57,10 +57,11 @@ public final class FuzhouScreen extends AbstractContainerScreen<FuzhouMenu> {
             case 1 -> BLAST.get();
             case 2 -> Revelation.CHARM.get();
             case 3 -> HouseWard.PAPER.get();
+            case 4 -> Swiftness.CHARM.get();
             default -> SEAL.get();
         };
         label(g, charm.getDescription(), 103, 9, 55, gold);
-        label(g, msg(menu.locked() ? (p == 3 ? "ward_locked" : "reveal_locked") : menu.mastered(p) ? "learned" : "trace"), 167, 9, 79, gold);
+        label(g, msg(menu.locked() ? (p == 4 ? "swift_locked" : p == 3 ? "ward_locked" : "reveal_locked") : menu.mastered(p) ? "learned" : "trace"), 167, 9, 79, gold);
         for (int i = 0; i < 4; i++) {
             var s = menu.inputs.getItem(i);
             int y = 28 + 24*i;

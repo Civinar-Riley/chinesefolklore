@@ -68,7 +68,7 @@ final class ShrineScreen extends AbstractContainerScreen<ShrineMenu> {
             case BLESSED -> label("complete");
             case SEARCHING -> label("searching");
             case NO_CLUE -> label("no_clue");
-            default -> label("clue", label("dir"+(result-DIRECTION)));
+            default -> label(result>=DIRECTION+8 ? "temple_clue" : "clue", label("dir"+(result-DIRECTION)%8));
         };
         g.drawWordWrap(font, status, 17, 159, 237, result == INTERRUPTED ? RED : INK);
         g.fill(16,182,254,184,LINE);

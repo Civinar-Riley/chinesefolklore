@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Look for a tiled shrine in a forest or on the plains. Light incense in the ding. Use the tablet empty-handed and pray for five seconds. One lit stick and four coins prevent new infections for 20 minutes.$(br2)Offer a bun, rice or dumpling for a 30% chance of a mortuary clue. Food is spent either way. Rice returns a bowl."
+      "text": "Look for a tiled shrine in a forest or on the plains. Light incense in the ding. Use the tablet empty-handed and pray for five seconds. One lit stick and four coins prevent new infections for 20 minutes.$(br2)Offer a bun, rice or dumpling for a 30% chance of a temple or mortuary clue. Food is spent either way. Rice returns a bowl."
     },
     {
       "type": "patchouli:crafting",
