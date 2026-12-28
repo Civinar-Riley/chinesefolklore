@@ -27,6 +27,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean MORTUARY = Boolean.getBoolean("folklore.mortuary");
     private static final boolean ESCORT = Boolean.getBoolean("folklore.escort");
     private static final boolean WORKSHOP = Boolean.getBoolean("folklore.workshop");
 
@@ -195,12 +196,13 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,WORKSHOP || ESCORT ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,false,false),
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(271228L,MORTUARY && SURVEY,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if(MORTUARY && mc.screen==null) { mortuary(mc); return; }
         if(ESCORT && (ticks>=100 || mc.screen==null)) { escort(mc); return; }
         if(WORKSHOP && (ticks >= 100 || mc.screen == null)) { workshop(mc); return; }
         if(mc.screen!=null)return;
@@ -312,6 +314,109 @@ public final class ClientPreview {
             if (mc.screen==null || !mc.screen.getClass().getName().contains("patchouli")) throw new IllegalStateException("handbook");
             photo(mc,"book.png"); mc.stop();
         }
+    }
+    private static void mortuary(Minecraft mc) throws Exception {
+        var server=mc.getSingleplayerServer(); var id=mc.player.getUUID();
+        ++ticks;
+        if (ticks==15) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(id); var w=p.serverLevel();
+            p.setGameMode(GameType.SPECTATOR); w.setDayTime(9500);
+            if (SURVEY) {
+                var registry=w.registryAccess().registryOrThrow(Registries.STRUCTURE);
+                var holder=registry.getHolder(id("mortuary")).orElseThrow();
+                var result=w.getChunkSource().getGenerator().findNearestMapStructure(w,HolderSet.direct(holder),p.blockPosition(),32,false);
+                if (result==null) throw new IllegalStateException("no generated mortuary");
+                var chunk=w.getChunkAt(result.getFirst());
+                var start=chunk.getStartForStructure(holder.value());
+                if (start==null || !start.isValid()) throw new IllegalStateException("no valid structure start");
+                var bounds=start.getPieces().getFirst().getBoundingBox();
+                int coffins=0,chests=0;
+                for (var pos:BlockPos.betweenClosed(bounds.minX(),bounds.minY(),bounds.minZ(),bounds.maxX(),bounds.maxY(),bounds.maxZ())) {
+                    var block=w.getBlockState(pos);
+                    if (block.getBlock() instanceof CoffinBlock && block.getBlock()!=CoffinBlock.ROYAL.get() && !block.getValue(CoffinBlock.HEAD)
+                            && w.getBlockEntity(pos) instanceof Coffin c && !c.empty()) coffins++;
+                    if (block.is(Blocks.CHEST)) chests++;
+                }
+                if (coffins!=4 || chests!=1) throw new IllegalStateException("incomplete mortuary "+coffins+" / "+chests);
+                System.out.println("FOLKLORE_NATURAL_OK seed="+w.getSeed()+" at="+bounds+" coffins="+coffins+" chests="+chests);
+                base=bounds.getCenter().atY(bounds.minY());
+                var rot=start.getPieces().getFirst().getRotation();
+                var offset=new BlockPos(-16,0,31).rotate(rot);
+                view(p,offset.getX()+.5,20,offset.getZ()+.5,207+rot.ordinal()*90,29);
+                return;
+            }
+            base=new BlockPos(p.getBlockX(),-61,p.getBlockZ());
+            var template=w.getStructureManager().get(id("mortuary/pond_rear")).orElseThrow();
+            var start=base.offset(-14,0,-10);
+            if (!template.placeInWorld(w,start,start,new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(),w.random,2))
+                throw new IllegalStateException("mortuary template");
+            var chest=(net.minecraft.world.level.block.entity.ChestBlockEntity)w.getBlockEntity(base.offset(10,2,10));
+            chest.unpackLootTable(p);
+            if (!chest.hasAnyOf(java.util.Set.of(Revelation.TOME.get())) || !chest.hasAnyOf(java.util.Set.of(Fuzhou.COIN.get())))
+                throw new IllegalStateException("mortuary supplies");
+            System.out.println("FOLKLORE_CHEST_OK");
+            view(p,17.3,17.4,33,150,29);
+        });
+        if (SURVEY) {
+            if (ticks==270) photo(mc,"natural.png");
+            if (ticks==282) mc.stop();
+            return;
+        }
+        if (ticks==138) photo(mc,"mortuary.png");
+        if (ticks==142) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(id); var w=p.serverLevel();
+            w.setDayTime(12600);
+            view(p,.5,2.3,14,180,-7);
+        });
+        if (ticks==218) photo(mc,"hall.png");
+        if (ticks==221) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(id); var w=p.serverLevel();
+            w.setDayTime(5200);
+            int x=-3;
+            for (var b:java.util.List.of(CoffinBlock.WOOD.get(),CoffinBlock.BLACK.get(),CoffinBlock.RED.get(),CoffinBlock.WARD.get())) {
+                var pos=base.offset(x,2,9); var s=b.defaultBlockState().setValue(CoffinBlock.UP,true);
+                w.setBlock(pos,s,3); b.setPlacedBy(w,pos,s,p,net.minecraft.world.item.ItemStack.EMPTY);
+                var coffin=CoffinTests.nativeBody(w,pos,36000);
+                coffin.seal(w.getGameTime());
+                if (x==-1) coffin.interact(w,p,net.minecraft.world.InteractionHand.MAIN_HAND);
+                x+=2;
+            }
+            view(p,.5,2.3,14.55,180,10);
+        });
+        if (ticks==310) {
+            var c=(Coffin)mc.level.getBlockEntity(base.offset(-1,2,9));
+            if (c==null || c.model()==null || !Sealing.marked(c.model())) throw new IllegalStateException("missing open display");
+            photo(mc,"coffins.png");
+        }
+        if (ticks==315) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(id); var w=p.serverLevel();
+            w.setDayTime(14500);
+            var c=(Coffin)w.getBlockEntity(base.offset(-5,2,2));
+            c.interact(w,p,net.minecraft.world.InteractionHand.MAIN_HAND);
+            view(p,-2.35,3.8,3.45,132,42);
+        });
+        if (ticks==393) photo(mc,"resting.png");
+        if (ticks==398) server.execute(()->{
+            var p=server.getPlayerList().getPlayer(id); var w=p.serverLevel();
+            var at=base.offset(-5,2,2); var c=(Coffin)w.getBlockEntity(at);
+            p.setGameMode(GameType.SURVIVAL);
+            var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+            var bell=new net.minecraft.world.item.ItemStack(Rites.BELL.get());bell.set(Rites.BLESSED.get(),true);
+            var paper=new net.minecraft.world.item.ItemStack(Fuzhou.SEAL.get());
+            var hit=new net.minecraft.world.phys.BlockHitResult(at.getCenter(),Direction.UP,at,false);
+            p.setItemInHand(hand,bell);p.setShiftKeyDown(true);
+            p.gameMode.useItemOn(p,w,bell,hand,hit);
+            var party=Escort.get(server).parties.get(id);
+            if (!c.empty() || party==null || party.members.size()!=1 || bell.getDamageValue()!=1) throw new IllegalStateException("night extraction");
+            var target=party.members.firstEntry().getKey();
+            p.setShiftKeyDown(false); p.gameMode.useItemOn(p,w,bell,hand,hit);
+            if (c.empty() || w.getEntity(target)!=null || Escort.get(server).parties.containsKey(id)) throw new IllegalStateException("night return");
+            p.setItemInHand(hand,paper);p.setShiftKeyDown(true);p.gameMode.useItemOn(p,w,paper,hand,hit);
+            if (!c.sealed(w.getGameTime()) || !paper.isEmpty() || c.getBlockState().getValue(CoffinBlock.OPEN)) throw new IllegalStateException("night reseal");
+            p.setShiftKeyDown(false);p.setGameMode(GameType.SPECTATOR);
+            System.out.println("FOLKLORE_NIGHT_RETURN_OK id="+target);
+        });
+        if (ticks==420) mc.stop();
     }
     private static void escort(Minecraft mc) throws Exception {
         var server=mc.getSingleplayerServer();

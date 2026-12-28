@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:vermilion_coffin"
+  },
+  "ingredients": [
+    {
+      "item": "chinese_folklore:wooden_coffin"
+    },
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    }
+  ]
+}

@@ -53,8 +53,8 @@ public final class FuzhouScreen extends AbstractContainerScreen<FuzhouMenu> {
         int dark = 0xff462b21, red = 0xff952e1c, gold = 0xfffce2a5;
         label(g, title, 13, 9, 78, gold);
         int p = menu.pattern();
-        label(g, (p == 0 ? SEAL : BLAST).get().getDescription(), 103, 9, 55, gold);
-        label(g, msg(menu.mastered(p) ? "learned" : "trace"), 167, 9, 79, gold);
+        label(g, (p == 2 ? Revelation.CHARM.get() : p == 0 ? SEAL.get() : BLAST.get()).getDescription(), 103, 9, 55, gold);
+        label(g, msg(menu.locked() ? "reveal_locked" : menu.mastered(p) ? "learned" : "trace"), 167, 9, 79, gold);
         for (int i = 0; i < 4; i++) {
             var s = menu.inputs.getItem(i);
             int y = 28 + 24*i;
@@ -62,14 +62,14 @@ public final class FuzhouScreen extends AbstractContainerScreen<FuzhouMenu> {
             if (s.is(DOG_BLOOD.get())) label(g, msg("portions", portions(s)), 36, y+10, 55, red);
             if (s.is(BRUSH.get())) label(g, Component.literal((s.getMaxDamage()-s.getDamageValue()) + " / " + s.getMaxDamage()), 36, y+10, 55, red);
         }
-        BitSet guide = Trace.guide(p);
+        BitSet guide = menu.locked() ? new BitSet() : Trace.guide(p);
         guide.stream().forEach(i -> dot(g, i, 0xffd39b64));
         int start = p == 0 ? 19*Trace.W + 9 : 14*Trace.W + 9;
-        dot(g, start, 0xff39574a);
+        if (!menu.locked()) dot(g, start, 0xff39574a);
         ink.stream().forEach(i -> dot(g, i, Trace.near(guide, i, menu.tolerance()) ? 0xffa62e1c : 0xfff22921));
         ink.stream().filter(i -> !Trace.near(guide, i, menu.tolerance())).findFirst().ifPresent(i ->
                 g.drawString(font, "!", LEFT+i%Trace.W, TOP+i/Trace.W-5, 0xffffffff));
-        int progress = Trace.coverage(guide, ink, menu.tolerance());
+        int progress = menu.locked() ? 0 : Trace.coverage(guide, ink, menu.tolerance());
         label(g, msg("coverage", progress), 167, 25, 82, dark);
         g.fill(167, 36, 248, 38, 0xffb79c70);
         g.fill(167, 36, 167+81*progress/100, 38, red);
@@ -98,7 +98,7 @@ public final class FuzhouScreen extends AbstractContainerScreen<FuzhouMenu> {
         int x = (int)mx-leftPos, y = (int)my-topPos;
         if (button == 0 && menu.getCarried().isEmpty()) {
             for (var b : controls) if (b.hit(x, y)) { b.action.run(); return true; }
-            if (inside(x-LEFT, y-TOP)) {
+            if (!menu.locked() && inside(x-LEFT, y-TOP)) {
                 writing = true;
                 lastX = x-LEFT; lastY = y-TOP;
                 var stroke = new BitSet();

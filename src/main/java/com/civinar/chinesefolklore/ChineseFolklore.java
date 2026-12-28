@@ -131,6 +131,9 @@ public final class ChineseFolklore {
         container.registerConfig(ModConfig.Type.SERVER, SPEC);
         Fuzhou.register(bus);
         Rites.register();
+        CoffinBlock.register();
+        Revelation.register();
+        BLOCKS.register("old_paper",OldPaper::new);
         EscortBell.SOUNDS.register(bus);
         woodwork();
         building();

@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "id": "chinese_folklore:warded_coffin"
+  },
+  "ingredients": [
+    [
+      {
+        "item": "chinese_folklore:black_coffin"
+      },
+      {
+        "item": "chinese_folklore:vermilion_coffin"
+      }
+    ],
+    {
+      "item": "chinese_folklore:corpse_residue"
+    },
+    {
+      "item": "chinese_folklore:corpse_residue"
+    },
+    {
+      "item": "chinese_folklore:corpse_residue"
+    },
+    {
+      "item": "chinese_folklore:corpse_residue"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "chinese_folklore:sealing_talisman"
+    },
+    {
+      "item": "chinese_folklore:red_cord"
+    }
+  ]
+}

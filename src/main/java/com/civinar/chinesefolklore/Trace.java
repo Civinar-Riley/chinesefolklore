@@ -29,7 +29,10 @@ record Trace(int menuId, int pattern, byte[] ink) implements CustomPacketPayload
     static final BitSet BLAST = draw(new int[][]{
             {9,14,44,14}, {17,8,17,24}, {36,8,36,24}, {26,20,14,41,27,41,19,56,41,33,28,33,35,20},
             {11,56,18,64}, {44,56,36,64}, {27,54,27,69,10,86}, {27,69,44,86}, {21,89,33,89}});
-    static BitSet guide(int pattern) { return pattern == 1 ? BLAST : SEAL; }
+    static final BitSet REVEAL = draw(new int[][]{
+            {9,14,27,8,44,14},{27,8,27,25},{11,24,43,24},{8,43,27,30,46,43,27,56,8,43},
+            {27,35,34,43,27,51,20,43,27,35},{27,57,27,85,20,80},{12,64,42,64},{16,71,9,85},{37,71,45,85}});
+    static BitSet guide(int pattern) { return pattern == 2 ? REVEAL : pattern == 1 ? BLAST : SEAL; }
     private static BitSet draw(int[][] strokes) {
         var points = new BitSet(W * H);
         for (int[] s : strokes) for (int i = 2; i < s.length; i += 2) line(points, s[i-2], s[i-1], s[i], s[i+1]);

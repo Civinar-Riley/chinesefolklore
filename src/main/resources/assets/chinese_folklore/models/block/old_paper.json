@@ -1,0 +1,40 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "chinese_folklore:block/coffin_seal2"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        1,
+        15.6
+      ],
+      "to": [
+        11,
+        15,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#particle"
+        },
+        "down": {
+          "texture": "#particle"
+        },
+        "north": {
+          "texture": "#particle"
+        },
+        "south": {
+          "texture": "#particle"
+        },
+        "west": {
+          "texture": "#particle"
+        },
+        "east": {
+          "texture": "#particle"
+        }
+      }
+    }
+  ]
+}

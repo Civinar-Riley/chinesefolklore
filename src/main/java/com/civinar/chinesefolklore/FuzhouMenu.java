@@ -18,6 +18,8 @@ public final class FuzhouMenu extends AbstractContainerMenu {
     private final DataSlot learned = DataSlot.standalone(), selected = DataSlot.standalone();
     private final DataSlot failures = DataSlot.standalone(), assisted = DataSlot.standalone();
     private final DataSlot pattern = DataSlot.standalone(), maximum = DataSlot.standalone();
+    private final DataSlot locked=DataSlot.standalone();
+    boolean locked() { return locked.get()!=0; }
     private boolean settling;
 
     FuzhouMenu(int id, Inventory inv) { this(id, inv, ContainerLevelAccess.NULL); }
@@ -26,7 +28,7 @@ public final class FuzhouMenu extends AbstractContainerMenu {
         this.access = access;
         owner = inv.player;
         addDataSlot(learned); addDataSlot(selected); addDataSlot(failures); addDataSlot(assisted);
-        addDataSlot(pattern); addDataSlot(maximum);
+        addDataSlot(pattern); addDataSlot(maximum); addDataSlot(locked);
         selected.set(1);
         if (!owner.level().isClientSide) learned.set(Handbook.knowledge(owner).getInt("patterns"));
         for (int i = 0; i < 4; i++) {
@@ -71,6 +73,8 @@ public final class FuzhouMenu extends AbstractContainerMenu {
         var extra = inputs.getItem(2);
         var pen = inputs.getItem(3);
         int next = (recipe == null ? extra.is(Items.GUNPOWDER) : recipe.result().is(BLAST.get())) ? 1 : 0;
+        if (recipe==null ? extra.is(Items.GLOWSTONE_DUST) : recipe.result().is(Revelation.CHARM.get())) next=2;
+        locked.set(next==2 && !Revelation.known(owner)?1:0);
         if (next != pattern()) {
             pattern.set(next);
             selected.set(1);
@@ -78,7 +82,7 @@ public final class FuzhouMenu extends AbstractContainerMenu {
             assisted.set(0);
         }
         int count = 0;
-        if (recipe != null) {
+        if (recipe != null && !locked()) {
             int supply = extra.getCount() * (extra.is(DOG_BLOOD.get()) ? portions(extra) : 1);
             count = Math.min(Math.min(inputs.getItem(0).getCount(), inputs.getItem(1).getCount()),
                     Math.min(supply, pen.getMaxDamage() - pen.getDamageValue()));

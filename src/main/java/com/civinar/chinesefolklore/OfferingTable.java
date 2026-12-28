@@ -34,6 +34,7 @@ final class OfferingTable extends Block implements EntityBlock {
     static BlockPos section(BlockPos pos,BlockState state,int part) {
         return pos.relative(state.getValue(FACE).getClockWise(),part-state.getValue(PART));
     }
+    @Override protected BlockState rotate(BlockState s,Rotation r) { return s.setValue(FACE,r.rotate(s.getValue(FACE))); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         var state=defaultBlockState().setValue(FACE,ctx.getHorizontalDirection().getOpposite());
         var world=ctx.getLevel();

@@ -1,0 +1,30 @@
+{
+  "name": "The Mortuary",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:vermilion_coffin",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sneak to place upright. Use an empty hand to toggle the lid. Sneak empty-handed to sleep in an empty horizontal coffin.$(br2)Bring a follower within 3 blocks of an open coffin. Use a blessed bell to store it, then sneak with a seal within 10 seconds."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Wood lasts 3 days and lacquer 7. A peach nail doubles the duration once. A warded coffin holds a permanent seal.$(br2)Sneak with a blessed bell to recruit a sealed occupant. Sneak empty-handed to peel the seal and wake it in 3 seconds. Breaking releases it."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Look for a tome in the side room. Read it, then trace the pattern with glowstone dust at a talisman table. Watch for torn seals and knocking at night."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:wooden_coffin",
+      "recipe2": "chinese_folklore:black_coffin"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:vermilion_coffin",
+      "recipe2": "chinese_folklore:warded_coffin"
+    }
+  ]
+}

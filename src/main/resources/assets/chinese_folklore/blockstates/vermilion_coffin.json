@@ -1,0 +1,644 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "head": "true",
+        "open": "true",
+        "facing": "north",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head_open",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "true",
+        "facing": "north",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head_open",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "true",
+        "facing": "east",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head_open",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "true",
+        "facing": "east",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head_open",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "true",
+        "facing": "south",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head_open",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "true",
+        "facing": "south",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head_open",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "true",
+        "facing": "west",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head_open",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "true",
+        "facing": "west",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head_open",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "north",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "north",
+        "upright": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal1",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "north",
+        "upright": "false",
+        "seal": "2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal2",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "north",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "north",
+        "upright": "true",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal1",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "north",
+        "upright": "true",
+        "seal": "2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal2",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "east",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "east",
+        "upright": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal1",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "east",
+        "upright": "false",
+        "seal": "2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal2",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "east",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "east",
+        "upright": "true",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal1",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "east",
+        "upright": "true",
+        "seal": "2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal2",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "south",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "south",
+        "upright": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal1",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "south",
+        "upright": "false",
+        "seal": "2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal2",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "south",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "south",
+        "upright": "true",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal1",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "south",
+        "upright": "true",
+        "seal": "2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal2",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "west",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "west",
+        "upright": "false",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal1",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "west",
+        "upright": "false",
+        "seal": "2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal2",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "west",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_head",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "west",
+        "upright": "true",
+        "seal": "1"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal1",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "true",
+        "open": "false",
+        "facing": "west",
+        "upright": "true",
+        "seal": "2"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/coffin_seal2",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "true",
+        "facing": "north",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot_open",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "true",
+        "facing": "north",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot_open",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "true",
+        "facing": "east",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot_open",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "true",
+        "facing": "east",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot_open",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "true",
+        "facing": "south",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot_open",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "true",
+        "facing": "south",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot_open",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "true",
+        "facing": "west",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot_open",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "true",
+        "facing": "west",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot_open",
+        "x": 270,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "false",
+        "facing": "north",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot",
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "false",
+        "facing": "north",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot",
+        "x": 270,
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "false",
+        "facing": "east",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot",
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "false",
+        "facing": "east",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot",
+        "x": 270,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "false",
+        "facing": "south",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot",
+        "x": 0,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "false",
+        "facing": "south",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot",
+        "x": 270,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "false",
+        "facing": "west",
+        "upright": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot",
+        "x": 0,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "head": "false",
+        "open": "false",
+        "facing": "west",
+        "upright": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/vermilion_coffin_foot",
+        "x": 270,
+        "y": 270
+      }
+    }
+  ]
+}

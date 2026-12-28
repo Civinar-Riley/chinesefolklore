@@ -34,5 +34,23 @@
     "sounds": [
       "chinese_folklore:bell_lost"
     ]
+  },
+  "coffin_open": {
+    "subtitle": "subtitles.chinese_folklore.coffin_open",
+    "sounds": [
+      "chinese_folklore:coffin_open"
+    ]
+  },
+  "coffin_close": {
+    "subtitle": "subtitles.chinese_folklore.coffin_close",
+    "sounds": [
+      "chinese_folklore:coffin_close"
+    ]
+  },
+  "coffin_knock": {
+    "subtitle": "subtitles.chinese_folklore.coffin_knock",
+    "sounds": [
+      "chinese_folklore:coffin_knock"
+    ]
   }
 }

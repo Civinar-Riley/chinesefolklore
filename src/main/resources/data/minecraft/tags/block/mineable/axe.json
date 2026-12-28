@@ -60,6 +60,10 @@
     "chinese_folklore:peach_long_table",
     "chinese_folklore:peach_altar",
     "chinese_folklore:dark_oak_long_table",
-    "chinese_folklore:dark_oak_altar"
+    "chinese_folklore:dark_oak_altar",
+    "chinese_folklore:wooden_coffin",
+    "chinese_folklore:black_coffin",
+    "chinese_folklore:vermilion_coffin",
+    "chinese_folklore:warded_coffin"
   ]
 }

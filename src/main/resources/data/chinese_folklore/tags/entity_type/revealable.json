@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "chinese_folklore:wandering_ghost",
+      "required": false
+    },
+    {
+      "id": "chinese_folklore:hostile_paper_doll",
+      "required": false
+    }
+  ]
+}

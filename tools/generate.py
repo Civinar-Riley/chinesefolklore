@@ -537,3 +537,7 @@ for (kind,k),values in tags.items():
     write(R/'data'/ns/'tags'/kind/key,dict(replace=False,values=values))
 write(A/'lang/zh_cn',cn);write(A/'lang/en_us',en)
 print(f'{len(blocks)} blocks, {len(items)} items, {len(recipes)} recipes, {len(cn)} translations per locale')
+
+# Extend the base translations, sounds and block tags.
+import mortuary
+mortuary.generate()

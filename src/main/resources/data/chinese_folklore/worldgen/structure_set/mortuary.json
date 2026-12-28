@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "chinese_folklore:mortuary",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 33,
+    "separation": 14,
+    "salt": 271227396
+  }
+}
