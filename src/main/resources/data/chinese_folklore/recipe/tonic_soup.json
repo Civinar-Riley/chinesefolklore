@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:deer_velvet"
+    },
+    {
+      "item": "chinese_folklore:deer_blood"
+    },
+    {
+      "item": "chinese_folklore:glutinous_rice"
+    },
+    {
+      "item": "minecraft:bowl"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:tonic_soup",
+    "count": 1
+  }
+}

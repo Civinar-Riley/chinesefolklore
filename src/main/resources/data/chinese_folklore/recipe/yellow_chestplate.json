@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "c c",
+    "cec",
+    "cxc"
+  ],
+  "key": {
+    "c": {
+      "item": "chinese_folklore:yellow_cloth"
+    },
+    "e": {
+      "item": "chinese_folklore:embroidery"
+    },
+    "x": {
+      "item": "chinese_folklore:cinnabar"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:yellow_chestplate"
+  }
+}

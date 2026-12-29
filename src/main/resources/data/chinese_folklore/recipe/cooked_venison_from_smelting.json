@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": {
+    "item": "chinese_folklore:venison"
+  },
+  "result": {
+    "id": "chinese_folklore:cooked_venison"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

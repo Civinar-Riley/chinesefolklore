@@ -565,3 +565,8 @@ relics.generate()
 
 import ornaments
 ornaments.generate()
+
+import wildlife
+wildlife.generate()
+import garments
+garments.generate()

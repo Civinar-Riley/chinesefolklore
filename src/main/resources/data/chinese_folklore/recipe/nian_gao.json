@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:glutinous_rice"
+    },
+    {
+      "item": "chinese_folklore:glutinous_rice"
+    },
+    {
+      "item": "chinese_folklore:glutinous_rice"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:nian_gao",
+    "count": 2
+  }
+}

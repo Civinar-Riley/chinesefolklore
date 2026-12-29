@@ -1,0 +1,31 @@
+{
+  "name": "灶边小食",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:tanghulu",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)灶边小食$()$(br2)饺子和包子可用生猪排、生牛肉、生鸡肉或生鹿肉。汤圆和糯米饭吃完返碗。鹿肉与鳄鱼肉都能用熔炉、烟熏炉或营火烤熟。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:dumpling",
+      "recipe2": "chinese_folklore:baozi"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:mantou",
+      "recipe2": "chinese_folklore:sticky_rice_bowl"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:tangyuan",
+      "recipe2": "chinese_folklore:nian_gao"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:tanghulu"
+    }
+  ]
+}

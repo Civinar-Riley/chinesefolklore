@@ -1,0 +1,101 @@
+{
+  "name": "Robes and Saber",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:guard_chestplate",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Use two wool of the same color and one string for four cloth. Combine gold thread, string and paper for two panels. Equip the matching head, chest, legs and feet for a full bonus."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:indigo_cloth",
+      "recipe2": "chinese_folklore:yellow_cloth"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:black_cloth",
+      "recipe2": "chinese_folklore:scarlet_cloth"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:gold_thread",
+      "recipe2": "chinese_folklore:embroidery"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Indigo Taoist$()$(br2)Repair with indigo cloth. Each talisman has a 20% chance to save its ink. Ritual tools have the same chance to avoid wear. Blood use stays the same."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:indigo_helmet",
+      "recipe2": "chinese_folklore:indigo_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:indigo_leggings",
+      "recipe2": "chinese_folklore:indigo_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Yellow Ritual$()$(br2)Repair with yellow cloth. Deal 10% more and take 15% less damage against spirits. Halve infection risk. Seals last 25% longer, except on the Corpse King."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:yellow_helmet",
+      "recipe2": "chinese_folklore:yellow_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:yellow_leggings",
+      "recipe2": "chinese_folklore:yellow_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Brocade Guard$()$(br2)Repair with black wool. Gain 10% speed and 5% attack speed, and take 20% less fall damage. The Xiuchun Saber deals 5% more melee damage. Repair it with iron ingots."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:guard_helmet",
+      "recipe2": "chinese_folklore:guard_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:guard_leggings",
+      "recipe2": "chinese_folklore:guard_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:xiuchun_saber"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Ming Official$()$(br2)Use red wool for all four repairs, even the black cap. Pay 15% fewer emeralds, at least one. Save 10% on temple orders and get 10% more commission coins, rounded down."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:official_helmet",
+      "recipe2": "chinese_folklore:official_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:official_leggings",
+      "recipe2": "chinese_folklore:official_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Crocodile Hide$()$(br2)Repair with hide. Two pieces deter crocodiles. All four grant 25% swim speed, 30s of air, clearer underwater vision and protection for your pets within eight blocks. They still retaliate."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:crocodile_helmet",
+      "recipe2": "chinese_folklore:crocodile_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:crocodile_leggings",
+      "recipe2": "chinese_folklore:crocodile_boots"
+    }
+  ]
+}

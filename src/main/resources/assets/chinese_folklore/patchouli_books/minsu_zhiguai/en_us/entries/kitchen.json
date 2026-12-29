@@ -1,0 +1,31 @@
+{
+  "name": "At the Hearth",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:tanghulu",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Dumplings and baozi take raw pork, beef, chicken or venison. Tangyuan and sticky rice return a bowl. Roast venison or crocodile over a campfire or in a smoker or furnace."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:dumpling",
+      "recipe2": "chinese_folklore:baozi"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:mantou",
+      "recipe2": "chinese_folklore:sticky_rice_bowl"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:tangyuan",
+      "recipe2": "chinese_folklore:nian_gao"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:tanghulu"
+    }
+  ]
+}

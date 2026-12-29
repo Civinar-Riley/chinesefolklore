@@ -11,7 +11,7 @@ final class TaoistMenu extends AbstractContainerMenu {
     static final int JOB=PRICE+Trade.ALL.length, PROGRESS=JOB+ALL.length, TRACK=PROGRESS+ALL.length, KNOWN=TRACK+1;
     static final int TEMPLE=KNOWN+4, COUNT=TEMPLE+1, PAY=COUNT+1, QUOTE=PAY+1, MESSAGE=QUOTE+1;
     static final int BUY=1000, ACCEPT=10, PIN_JOB=ACCEPT+ALL.length, CLAIM=PIN_JOB+ALL.length, LEARN=CLAIM+ALL.length, DELIVER=100;
-    static final int TYPES=MESSAGE+1, MAX_TYPES=16;
+    static final int DISCOUNT=MESSAGE+1, TYPES=DISCOUNT+1, MAX_TYPES=16;
     final ContainerData data=new SimpleContainerData(TYPES+MAX_TYPES);
     private final Taoist host;
     private final Player visitor;
@@ -34,6 +34,7 @@ final class TaoistMenu extends AbstractContainerMenu {
         long now=visitor.level().getGameTime();
         refreshAt=now+10;
         data.set(CASH,CoinPouch.balance(visitor));
+        data.set(DISCOUNT,Garments.OFFICIAL.full(visitor) ? 1 : 0);
         data.set(ELDER,host.elder() ? 1 : 0);
         var stock=Trade.ledger(visitor,now);
         for (var row : Trade.ALL) {
@@ -72,7 +73,8 @@ final class TaoistMenu extends AbstractContainerMenu {
         }
         super.broadcastChanges();
     }
-    static int order(int row,int n) { return BUY+row*256+n-1; }
+    // Echo the displayed total with the row and quantity. The 256-unit cap fits in eight bits.
+    static int order(int row,int n,int total) { return BUY+(total*Trade.ALL.length+row)*256+n-1; }
     static final Commission[] TEACHERS={CINNABAR_RUN,PROCESSION};
     static final Pattern[] LESSONS={Pattern.SWIFT,Pattern.REVEAL,Pattern.CLEANSE,Pattern.GUARD};
     private boolean elderAction(int key) {
@@ -90,11 +92,14 @@ final class TaoistMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player p,int key) {
         if (host==null || !stillValid(p) || p.level().isClientSide) return false;
         boolean success;
-        if (key>=BUY && key<BUY+Trade.ALL.length*256) {
-            int row=(key-BUY)/256, n=(key-BUY)%256+1;
+        if (key>=BUY) {
+            int order=(key-BUY)/256, n=(key-BUY)%256+1;
+            int row=order%Trade.ALL.length, shown=order/Trade.ALL.length;
             var trade=Trade.ALL[row];
             if (trade.soldByElder()!=host.elder()) return false;
-            success=trade.buy(p,n,data.get(PRICE+row));
+            int price=data.get(PRICE+row);
+            boolean discount=trade!=Trade.EXCHANGE && Garments.OFFICIAL.full(p);
+            success=shown==Trade.total(price,n,discount) && trade.buy(p,n,price);
         } else success=host.elder() && elderAction(key);
         data.set(MESSAGE,success ? 1 : 2);
         inspect();

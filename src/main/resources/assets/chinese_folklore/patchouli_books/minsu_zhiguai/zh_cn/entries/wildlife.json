@@ -1,0 +1,34 @@
+{
+  "name": "看家与采茸",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:deer_velvet",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)看家$()$(br2)骨头驯狗，肉能喂养和繁育。主人空手右键切换坐下与跟随，潜行空手右键在当前位置看家，再按一次恢复跟随。黑狗在家周围十六格内巡守，主动攻击十二格内的僵尸。留意附近的低吼声。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)林中采茸$()$(br2)用小麦或胡萝卜繁育鹿。成年雄鹿长茸后可用剪刀采一次，三个游戏日后再生。用玻璃瓶向生命高于六点的成年鹿采血，扣两点，间隔三十秒。鹿血可代鸡血制墨。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)沿河而行$()$(br2)鳄鱼出没于河流和沼泽，水中能发现十格内的猎物。被咬中会被拖近一格。两件鳄鱼皮防具护身，穿齐还可保护八格内自己的宠物。先动手仍会遭到反击。鳄鱼肉应烤熟再吃。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)十全大补汤$()$(br2)在工作台放鹿茸、鹿血、糯米和碗各一份。制作返瓶，食用返碗。喝下后尸毒降低一级，剩余时间不变。轻微尸毒消退。还可获得十秒生命恢复Ⅱ与一分钟伤害吸收。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:tonic_soup",
+      "recipe2": "chinese_folklore:spirit_ink"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:leather_from_deer",
+      "recipe2": "chinese_folklore:leather_from_crocodile"
+    }
+  ]
+}

@@ -31,6 +31,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean WILDLIFE = Boolean.getBoolean("folklore.wildlife");
     private static final boolean RELICS = Boolean.getBoolean("folklore.relics");
     private static final boolean KING = Boolean.getBoolean("folklore.king");
     private static final boolean PAPER = Boolean.getBoolean("folklore.paper");
@@ -207,12 +208,13 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,WILDLIFE || RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(GRAVES ? Long.getLong("folklore.graveSeed",271230L) : 271228L,GRAVES || TEMPLE || SHRINE || MORTUARY && SURVEY,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(GRAVES || TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (WILDLIFE && (ticks>=12 || mc.screen==null)) { ticks++; WildlifePreview.tick(mc); return; }
         if (RELICS && (ticks>=12 || mc.screen==null)) { RelicPreview.tick(mc,++ticks); return; }
         if (KING && (ticks>=12 || mc.screen==null)) { KingPreview.tick(mc,++ticks); return; }
         if (PAPER && (ticks >= 12 || mc.screen == null)) { paper(mc); return; }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "cgc",
+    "c c"
+  ],
+  "key": {
+    "c": {
+      "item": "chinese_folklore:indigo_cloth"
+    },
+    "g": {
+      "item": "chinese_folklore:gold_thread"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:indigo_helmet"
+  }
+}

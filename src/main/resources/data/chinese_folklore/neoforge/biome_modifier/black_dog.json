@@ -1,5 +1,5 @@
 {
-  "type": "neoforge:add_spawns",
+  "type": "chinese_folklore:wildlife",
   "biomes": [
     "minecraft:plains",
     "minecraft:forest",
@@ -8,12 +8,10 @@
     "minecraft:meadow",
     "minecraft:cherry_grove"
   ],
-  "spawners": [
-    {
-      "type": "chinese_folklore:black_dog",
-      "weight": 8,
-      "minCount": 1,
-      "maxCount": 2
-    }
-  ]
+  "group": {
+    "type": "chinese_folklore:black_dog",
+    "weight": 8,
+    "minCount": 1,
+    "maxCount": 2
+  }
 }

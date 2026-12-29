@@ -95,8 +95,8 @@ def guide(A,D,write,mid):
         write(folder/'categories/basics',dict(name='制符入门' if zh else 'Talisman Craft',icon=mid('talisman_brush'),
             description='从第一瓶灵墨到夜间防身。以下均为模组原创玩法。' if zh else 'From fresh ink to night defense. These are original game mechanics.'))
         entries=[('spirit_ink','准备灵墨','Spirit Ink',
-            '拿玻璃瓶右键成年鸡，鸡不会受伤。每只鸡每分钟可采一次。用两份朱砂、一份木炭和一瓶鸡血合成两份灵墨，工作台会返还空瓶。',
-            'Use a glass bottle on an adult chicken once a minute. The bird takes no damage. Mix two cinnabar, one charcoal and chicken blood for two ink. Keep the empty bottle.', ['spirit_ink','talisman_paper']),
+            '拿玻璃瓶右键成年鸡，鸡不会受伤。每只鸡每分钟可采一次。用两份朱砂、一份木炭和一瓶鸡血或鹿血合成两份灵墨，工作台会返还空瓶。',
+            'Use a glass bottle on an adult chicken once a minute. The bird takes no damage. Mix two cinnabar, one charcoal and chicken or deer blood for two ink. Keep the empty bottle.', ['spirit_ink','talisman_paper']),
             ('talisman_table','第一张符','First Strokes',
             '向制符台放入符纸、灵墨、黑狗血或火药，最后放符笔。按住左键描淡线，可分多笔。覆盖约 85% 后点完成。连续失败三次可开启辅助。掌握后可批量制作。取走成品才扣料，每张耗一点笔耐久，墨囊可在铁砧上修笔。',
             'Insert paper, ink, dog blood or gunpowder, then a brush. Drag over the guide in strokes. Cover 85% and finish. Assist unlocks after three misses. Mastery enables batches. Taking each sheet costs one brush use. Repair with ink sacs on an anvil.', ['talisman_table','talisman_brush']),

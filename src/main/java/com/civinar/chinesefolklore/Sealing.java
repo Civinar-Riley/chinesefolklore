@@ -39,7 +39,8 @@ public final class Sealing {
     static boolean bind(LivingEntity target,net.minecraft.world.entity.player.Player caster) {
         if (target instanceof CorpseKing king) return king.bind(caster);
         if (!eligible(target) || Escort.controlled(target)) return false;
-        int ticks = (int)Math.round(400 * (target instanceof QingZombie ? QING_SEAL_RATE : SEAL_RATE).get());
+        double bonus = caster != null && Garments.YELLOW.full(caster) ? 1.25 : 1;
+        int ticks = (int)Math.round(400 * (target instanceof QingZombie ? QING_SEAL_RATE : SEAL_RATE).get() * bonus);
         if (!target.addEffect(new MobEffectInstance(SEALED, ticks, 0, false, false, true)) && !target.hasEffect(SEALED)) return false;
         stop((Mob)target);
         target.level().playSound(null, target.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1, .75f);

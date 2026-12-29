@@ -40,7 +40,10 @@ public final class EscortBell extends Item {
     }
     @Override public boolean isValidRepairItem(ItemStack tool, ItemStack repair) { return repair.is(Items.COPPER_INGOT); }
     static void spend(Player p, InteractionHand hand) {
-        p.getItemInHand(hand).hurtAndBreak(1,p,LivingEntity.getSlotForHand(hand));
+        var tool = p.getItemInHand(hand);
+        // The swords use damageItem for both ordinary strikes and their active skill.
+        if (tool.getItem() instanceof RitualWeapons.Blade || !Garments.conserve(p))
+            tool.hurtAndBreak(1,p,LivingEntity.getSlotForHand(hand));
     }
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract e) {
         Player p=e.getEntity();

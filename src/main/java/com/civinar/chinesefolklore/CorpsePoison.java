@@ -29,6 +29,7 @@ public final class CorpsePoison {
         if (!POISON_ENABLED.get() || p.isSpectator() || p.isCreative()) return;
         var effect = p.getEffect(POISON);
         if (effect == null ? p.hasEffect(Prayer.SHRINE) : effect.getAmplifier() >= 2) return;
+        if (effect == null && Garments.YELLOW.full(p) && p.getRandom().nextBoolean()) return;
         stage(p, effect == null ? 0 : effect.getAmplifier()+1, p.level().getGameTime() + STAGE_SECONDS.get()*20L);
     }
     private static void stage(Player p, int amp, long end) {
@@ -37,6 +38,19 @@ public final class CorpsePoison {
         p.removeEffect(POISON);
         p.addEffect(new MobEffectInstance(POISON, (int)(end-p.level().getGameTime())+1, amp, false, false, true));
         modifiers(p, amp, p.level().getGameTime());
+    }
+    static void reduce(Player p) {
+        if (!p.hasEffect(POISON)) return;
+        long now = p.level().getGameTime();
+        long end = p.getPersistentData().getLong(END);
+        if (end <= now) {
+            update(p, now);
+            end = p.getPersistentData().getLong(END);
+        }
+        var illness = p.getEffect(POISON);
+        if (illness == null) return;
+        if (illness.getAmplifier() == 0) cure(p);
+        else stage(p, illness.getAmplifier() - 1, end);
     }
     static void relieve(Player p) {
         long now = p.level().getGameTime();

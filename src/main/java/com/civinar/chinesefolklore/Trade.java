@@ -48,6 +48,20 @@ enum Trade {
     }
     static int unit(int base, double rate) { return Math.max(1,(int)Math.round(base*rate)); }
     int price() { return this == EXCHANGE ? 1 : unit(base,TRADE_RATE.get()); }
+    static int total(int price, int count, boolean official) {
+        int subtotal = price * count;
+        return official ? subtotal - subtotal / 10 : subtotal;
+    }
+    static int affordable(int price, int stock, int funds, boolean official) {
+        if (price <= 0) return 0;
+        int lo = 0, hi = stock;
+        while (lo < hi) {
+            int mid = (lo + hi + 1) / 2;
+            if (total(price, mid, official) <= funds) lo = mid;
+            else hi = mid - 1;
+        }
+        return lo;
+    }
     static CompoundTag ledger(Player p, long time) {
         var data=Handbook.knowledge(p);
         long day = time / 24000;
@@ -74,6 +88,17 @@ enum Trade {
     static int freeSlots(Player p) {
         return (int)p.getInventory().items.stream().filter(ItemStack::isEmpty).count();
     }
+    // take() consumes the main inventory in slot order, before armor or the off hand.
+    static int freedBy(Player p, Item item, int count) {
+        int freed=0;
+        for (var stack:p.getInventory().items) {
+            if (!stack.is(item)) continue;
+            count-=stack.getCount();
+            if (count>=0) freed++;
+            if (count<=0) break;
+        }
+        return freed;
+    }
     static int slotsNeeded(Player p, Item item, int total) {
         var sample=new ItemStack(item);
         for (var s : p.getInventory().items) {
@@ -86,7 +111,7 @@ enum Trade {
         if (p.level().isClientSide || !p.isAlive() || p.isSpectator() || n<1 || n>256 || quoted!=price()) return false;
         var stock=ledger(p,p.level().getGameTime());
         if (!unlocked(p) || n>remaining(stock) || !room(p,output.get(),count*n)) return false;
-        if (this == EXCHANGE ? !take(p,Items.EMERALD,n) : !CoinPouch.pay(p,quoted*n)) return false;
+        if (this == EXCHANGE ? !take(p,Items.EMERALD,n) : !CoinPouch.pay(p,total(quoted,n,Garments.OFFICIAL.full(p)))) return false;
         stock.putInt(key,stock.getInt(key)+n);
         give(p,output.get(),count*n);
         return true;

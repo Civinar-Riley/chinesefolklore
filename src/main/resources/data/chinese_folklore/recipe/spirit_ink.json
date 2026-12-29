@@ -14,8 +14,13 @@
     {
       "item": "minecraft:charcoal"
     },
-    {
-      "item": "chinese_folklore:chicken_blood"
-    }
+    [
+      {
+        "item": "chinese_folklore:chicken_blood"
+      },
+      {
+        "item": "chinese_folklore:deer_blood"
+      }
+    ]
   ]
 }

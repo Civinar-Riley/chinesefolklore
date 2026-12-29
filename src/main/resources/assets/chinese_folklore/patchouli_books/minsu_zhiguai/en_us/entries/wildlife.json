@@ -1,0 +1,34 @@
+{
+  "name": "Guard Dogs and Wildlife",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:deer_velvet",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tame with bones. Feed meat to heal or breed. Interact empty-handed to sit or follow. Sneak to guard this spot within 16 blocks. Repeat to follow. Dogs hunt zombies within 12 blocks and growl near hidden spirits."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Breed deer with wheat or carrots. Shear adult stags for velvet every three game days. Draw blood with a glass bottle from an adult above six health. Each draw costs two health, with a 30 second cooldown. Deer blood works in ink."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Watch rivers and swamps. Crocodiles spot prey within ten blocks in water and pull victims one block closer. Wear two hide pieces to avoid bites. A full set also protects your pets within eight blocks. They still retaliate. Cook the meat."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Combine velvet, deer blood, sticky rice and a bowl. Recover the bottle on crafting and the bowl on eating. Lower corpse poison one stage without restarting its timer. Mild cases clear. Gain Regeneration II for 10s and Absorption for 60s."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:tonic_soup",
+      "recipe2": "chinese_folklore:spirit_ink"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:leather_from_deer",
+      "recipe2": "chinese_folklore:leather_from_crocodile"
+    }
+  ]
+}

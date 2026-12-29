@@ -1,0 +1,14 @@
+{
+  "type": "chinese_folklore:wildlife",
+  "biomes": [
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:river"
+  ],
+  "group": {
+    "type": "chinese_folklore:crocodile",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 2
+  }
+}

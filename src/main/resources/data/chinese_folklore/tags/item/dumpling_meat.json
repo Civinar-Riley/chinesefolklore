@@ -4,9 +4,6 @@
     "minecraft:porkchop",
     "minecraft:beef",
     "minecraft:chicken",
-    {
-      "id": "chinese_folklore:venison",
-      "required": false
-    }
+    "chinese_folklore:venison"
   ]
 }

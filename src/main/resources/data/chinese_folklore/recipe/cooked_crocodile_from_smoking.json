@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": {
+    "item": "chinese_folklore:raw_crocodile"
+  },
+  "result": {
+    "id": "chinese_folklore:cooked_crocodile"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

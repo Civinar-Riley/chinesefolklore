@@ -50,6 +50,8 @@ public final class Prayer {
         var attacker = event.getSource().getEntity();
         if (!(event.getEntity() instanceof Player p) || event.getNewDamage()<=0) return;
         int reduction=attacker!=null && p.hasEffect(PROTECTION) && attacker.getType().is(SPIRITS) ? 5 : 0;
+        if (attacker != null && attacker.getType().is(SPIRITS) && Garments.YELLOW.full(p)) reduction += 15;
+        if (event.getSource().is(net.minecraft.world.damagesource.DamageTypes.FALL) && Garments.GUARD.full(p)) reduction += 20;
         if (attacker!=null) reduction+=Ornament.reduction(Ornament.worn(p),attacker);
         if (p.hasEffect(Charm.SHELTER)) {
             reduction+=15;

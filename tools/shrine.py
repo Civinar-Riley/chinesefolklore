@@ -77,7 +77,7 @@ def structure():
 
 
 def recipes():
-    write(D/'tags/item/dumpling_meat.json', dict(replace=False,values=[V+'porkchop',V+'beef',V+'chicken',dict(id=M+'venison',required=False)]))
+    write(D/'tags/item/dumpling_meat.json', dict(replace=False,values=[V+'porkchop',V+'beef',V+'chicken',M+'venison']))
     for name, count, materials in [('sticky_rice_bowl',1,[M+'glutinous_rice']*2+[V+'bowl']),
                                     ('dumpling',4,[V+'wheat']*2+[V+'carrot','#'+M+'dumpling_meat'])]:
         ingredients = [dict(tag=m[1:]) if m.startswith('#') else dict(item=m) for m in materials]

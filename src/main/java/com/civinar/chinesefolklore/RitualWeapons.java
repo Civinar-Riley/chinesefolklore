@@ -55,7 +55,7 @@ public final class RitualWeapons {
         lines.add(msg(!blessed(s)?"tool_altar":s.is(MIRROR.get())?"mirror_hint":s.is(COINS.get())?"wave_hint":"peach_hint"));
     }
     enum Material implements Tier {
-        PEACH(250,15), COINS(300,12);
+        PEACH(250,15), COINS(300,12), SABER(768,18);
         private final int uses,enchant;
         Material(int uses,int enchant) { this.uses=uses; this.enchant=enchant; }
         public int getUses() { return uses; }
@@ -63,7 +63,7 @@ public final class RitualWeapons {
         public float getSpeed() { return 5; }
         public float getAttackDamageBonus() { return 0; }
         public TagKey<Block> getIncorrectBlocksForDrops() { return Tiers.IRON.getIncorrectBlocksForDrops(); }
-        public Ingredient getRepairIngredient() { return Ingredient.of(this==PEACH?PLANKS.get().asItem():Fuzhou.COIN.get()); }
+        public Ingredient getRepairIngredient() { return Ingredient.of(this==SABER ? Items.IRON_INGOT : this==PEACH ? PLANKS.get().asItem() : Fuzhou.COIN.get()); }
     }
     static boolean corpse(Entity target) { return target instanceof CorpseKing || Sealing.zombie(target); }
     static float bonus(ItemStack s,Entity target) {
@@ -84,6 +84,9 @@ public final class RitualWeapons {
         @Override public void appendHoverText(ItemStack s,TooltipContext ctx,List<Component> lines,TooltipFlag flag) { tooltip(s,lines); }
         @Override public float getAttackDamageBonus(Entity target,float damage,DamageSource source) {
             return source.getEntity() instanceof LivingEntity attacker?bonus(attacker.getMainHandItem(),target):0;
+        }
+        @Override public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, T user, java.util.function.Consumer<Item> onBroken) {
+            return amount > 0 && user instanceof Player player && Garments.conserve(player) ? 0 : amount;
         }
         @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker) {
             if (stack.is(PEACH.get()) && corpse(target)) attacker.playSound(WOOD.get(),.75f,1);

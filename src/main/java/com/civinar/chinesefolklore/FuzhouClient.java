@@ -27,11 +27,23 @@ public final class FuzhouClient {
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent e) { e.register(MENU.get(), FuzhouScreen::new); e.register(KingRitual.MENU.get(),KingScreen::new); }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(DOG.get(), DogRenderer::new);
+        e.registerEntityRenderer(Wildlife.DEER.get(), ctx -> new WildlifeRenderer<>(ctx, new WildlifeRenderer.Sika(), "deer", .5f));
+        e.registerEntityRenderer(Wildlife.CROC.get(), ctx -> new WildlifeRenderer<>(ctx, new WildlifeRenderer.Reptile(), "crocodile", .65f));
         e.registerEntityRenderer(CorpseKing.TYPE.get(), KingRenderer::new);
         e.registerEntityRenderer(PaperDoll.TYPE.get(), PaperDollRenderer::new);
         e.registerEntityRenderer(WanderingGhost.TYPE.get(), GhostRenderer::new);
         e.registerEntityRenderer(QING.get(), ctx -> new GeoEntityRenderer<>(ctx, new QingModel()));
         e.registerEntityRenderer(FLIGHT.get(), ThrownItemRenderer::new);
+    }
+    @SubscribeEvent public static void clearWater(ViewportEvent.RenderFog event) {
+        if (event.getType() != net.minecraft.world.level.material.FogType.WATER
+                || !(event.getCamera().getEntity() instanceof net.minecraft.world.entity.player.Player viewer)
+                || !Garments.CROCODILE.full(viewer) || viewer.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)
+                || viewer.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS)) return;
+        float far = Minecraft.getInstance().gameRenderer.getRenderDistance();
+        event.setNearPlaneDistance(far);
+        event.setFarPlaneDistance(far + 16);
+        event.setCanceled(true);
     }
     private static final class QingModel extends GeoModel<QingZombie> {
         @Override public ResourceLocation getModelResource(QingZombie mob) {

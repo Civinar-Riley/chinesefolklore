@@ -33,7 +33,7 @@ public class KingPartyTests {
         h.assertTrue(Commission.KING.accept(player),"accept "+role);
         return player;
     }
-    private static ServerPlayer connect(GameTestHelper h,GameProfile profile,int offset) {
+    static ServerPlayer connect(GameTestHelper h,GameProfile profile,int offset) {
         var w=h.getLevel(); var server=w.getServer();
         var cookie=CommonListenerCookie.createInitial(profile,false);
         var player=new ServerPlayer(server,w,cookie.gameProfile(),cookie.clientInformation());
@@ -45,7 +45,7 @@ public class KingPartyTests {
         player.teleportTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
         return player;
     }
-    private static void leave(ServerPlayer... players) {
+    static void leave(ServerPlayer... players) {
         for (var player:players) {
             player.server.getPlayerList().remove(player);
             ((EmbeddedChannel)player.connection.getConnection().channel()).finishAndReleaseAll();

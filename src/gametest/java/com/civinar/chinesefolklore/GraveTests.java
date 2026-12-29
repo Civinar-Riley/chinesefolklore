@@ -3,6 +3,7 @@ package com.civinar.chinesefolklore;
 import static com.civinar.chinesefolklore.ChineseFolklore.*;
 import static com.civinar.chinesefolklore.EscortTests.*;
 import static com.civinar.chinesefolklore.TaoistMenu.*;
+import static com.civinar.chinesefolklore.TempleTests.order;
 import static net.minecraft.world.InteractionHand.MAIN_HAND;
 import java.util.*;
 import net.minecraft.core.BlockPos;

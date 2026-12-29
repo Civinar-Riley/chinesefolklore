@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "cxc",
+    "c c",
+    "c c"
+  ],
+  "key": {
+    "c": {
+      "item": "chinese_folklore:yellow_cloth"
+    },
+    "x": {
+      "item": "chinese_folklore:cinnabar"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:yellow_leggings"
+  }
+}

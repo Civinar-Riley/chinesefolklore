@@ -13,7 +13,8 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 @EventBusSubscriber(modid=ID)
 public enum Commission {
-    CINNABAR_RUN("oreJob",16,20), PROCESSION("escortJob",3,24), REPOSE("ghostJob",3,0), KING("kingJob",1,0);
+    CINNABAR_RUN("oreJob",16,20), PROCESSION("escortJob",3,24), REPOSE("ghostJob",3,0), KING("kingJob",1,0),
+    MEDICINE("medicineJob",5,0), PATROL("patrolJob",5,30);
     static final Commission[] ALL=values();
     static final int OPEN=0, ACTIVE=1, DONE=2;
     static final String PIN="trackedJob", RETURNED="returned";
@@ -28,7 +29,20 @@ public enum Commission {
             case PROCESSION -> Handbook.knowledge(p).getInt(RETURNED);
             case REPOSE -> Handbook.knowledge(p).getInt("ghostsAtRest");
             case KING -> Handbook.knowledge(p).getInt("kingWins");
+            case MEDICINE -> supplies(p);
+            case PATROL -> Handbook.knowledge(p).getInt("nightPatrol");
         };
+    }
+    static int supplies(Player p) {
+        return Math.min(4, p.getInventory().countItem(RICE.get())) + Math.min(1, p.getInventory().countItem(Wildlife.VELVET.get()));
+    }
+    int reward(boolean official) { return coins + (official ? coins / 10 : 0); }
+    @SubscribeEvent public static void patrol(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof net.minecraft.world.entity.Mob mob) || !(event.getSource().getEntity() instanceof Player p)
+                || p.level().isClientSide || !p.level().isNight() || p.isSpectator() || !mob.getType().is(Prayer.SPIRITS)
+                || !ReturnRite.allowed(mob) || PATROL.state(p) != ACTIVE || PATROL.progress(p) >= PATROL.goal) return;
+        Handbook.knowledge(p).putInt("nightPatrol", PATROL.progress(p) + 1);
+        sync(p);
     }
     boolean accept(Player p) {
         if (state(p)!=OPEN) return false;
@@ -57,26 +71,40 @@ public enum Commission {
     }
     boolean claim(Player p) {
         if (state(p)!=ACTIVE || progress(p)<goal) return false;
-        int slots=Trade.slotsNeeded(p,Fuzhou.COIN.get(),coins);
+        int payment=reward(Garments.OFFICIAL.full(p));
+        int slots=Trade.slotsNeeded(p,Fuzhou.COIN.get(),payment);
         var scroll=switch (this) {
             case PROCESSION -> Pattern.WARD.scroll.get();
             case REPOSE -> Pattern.THUNDER.scroll.get();
             case KING -> CorpseKing.SHARD.get();
+            case MEDICINE -> Charm.CLEANSE.get();
+            case PATROL -> Fuzhou.INK.get();
             default -> null;
         };
-        if (scroll!=null) slots+=Trade.slotsNeeded(p,scroll,1);
-        if (slots>Trade.freeSlots(p)) return false;
+        int quantity = this==MEDICINE || this==PATROL ? 2 : 1;
+        if (scroll!=null) slots+=Trade.slotsNeeded(p,scroll,quantity);
+        int freed=switch (this) {
+            case CINNABAR_RUN -> Trade.freedBy(p,CINNABAR.get(),goal);
+            case MEDICINE -> Trade.freedBy(p,RICE.get(),4)+Trade.freedBy(p,Wildlife.VELVET.get(),1);
+            default -> 0;
+        };
+        if (slots>Trade.freeSlots(p)+freed) return false;
         if (this==CINNABAR_RUN && !Trade.take(p,CINNABAR.get(),goal)) return false;
+        // progress() already checked both capped counts before any inventory change.
+        if (this==MEDICINE) {
+            Trade.take(p, RICE.get(), 4);
+            Trade.take(p, Wildlife.VELVET.get(), 1);
+        }
         var data=Handbook.knowledge(p);
         data.putInt(key,DONE);
         if (data.getInt(PIN)==ordinal()+1) data.remove(PIN);
-        if (coins>0) Trade.give(p,Fuzhou.COIN.get(),coins);
-        if (scroll!=null) Trade.give(p,scroll,1);
+        if (payment>0) Trade.give(p,Fuzhou.COIN.get(),payment);
+        if (scroll!=null) Trade.give(p,scroll,quantity);
         p.giveExperiencePoints(10);
         sync(p);
         return true;
     }
-    // Send the tracked job and only its count. The client counts its own cinnabar.
+    // Send the tracked job and only its count. The client counts supplies in its own inventory.
     record Pin(int value) implements CustomPacketPayload {
         static final Type<Pin> TYPE=new Type<>(id("commission_pin"));
         @Override public Type<Pin> type() { return TYPE; }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ccc",
+    "c c",
+    "c c"
+  ],
+  "key": {
+    "c": {
+      "item": "chinese_folklore:scarlet_cloth"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:official_leggings"
+  }
+}

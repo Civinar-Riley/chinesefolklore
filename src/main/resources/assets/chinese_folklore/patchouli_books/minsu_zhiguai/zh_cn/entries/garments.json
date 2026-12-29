@@ -1,0 +1,101 @@
+{
+  "name": "衣冠与佩刀",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:guard_chestplate",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)制衣$()$(br2)两块同色羊毛加一根线，得四匹布。金线、线和纸能绣出两件通用刺绣。穿齐同一套的头、胸、腿和足，才能发挥全套效果。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:indigo_cloth",
+      "recipe2": "chinese_folklore:yellow_cloth"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:black_cloth",
+      "recipe2": "chinese_folklore:scarlet_cloth"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:gold_thread",
+      "recipe2": "chinese_folklore:embroidery"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)靛蓝道袍$()$(br2)靛蓝布匹修补。每张符有两成机会省一份灵墨，法器也有两成机会免一次磨损。黑狗血仍按张扣除。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:indigo_helmet",
+      "recipe2": "chinese_folklore:indigo_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:indigo_leggings",
+      "recipe2": "chinese_folklore:indigo_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)明黄法衣$()$(br2)明黄布匹修补。对志怪增伤一成，受伤少一成半。尸毒感染概率减半。普通封印延长四分之一，尸王仍只定身两秒。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:yellow_helmet",
+      "recipe2": "chinese_folklore:yellow_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:yellow_leggings",
+      "recipe2": "chinese_folklore:yellow_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)锦衣卫飞鱼服$()$(br2)黑色羊毛修补。移速提高一成，攻速提高百分之五，摔伤减少两成。配绣春刀近战增伤百分之五。刀用铁锭修补。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:guard_helmet",
+      "recipe2": "chinese_folklore:guard_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:guard_leggings",
+      "recipe2": "chinese_folklore:guard_boots"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:xiuchun_saber"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)大明官服$()$(br2)四件均用红色羊毛修补，包括乌纱帽。村民绿宝石报价降一成半，最低一枚。道观按整单减一成，委托铜钱多一成，零头舍去。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:official_helmet",
+      "recipe2": "chinese_folklore:official_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:official_leggings",
+      "recipe2": "chinese_folklore:official_boots"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)鳄鱼皮套装$()$(br2)鳄鱼皮修补。穿两件鳄鱼便不主动攻击你。穿齐后，游速提升四分之一，水下呼吸可达三十秒，水中看得更远。八格内自己的宠物也受保护。攻击鳄鱼后仍会遭到反击。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:crocodile_helmet",
+      "recipe2": "chinese_folklore:crocodile_chestplate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:crocodile_leggings",
+      "recipe2": "chinese_folklore:crocodile_boots"
+    }
+  ]
+}

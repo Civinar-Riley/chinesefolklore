@@ -145,7 +145,7 @@ public final class FuzhouMenu extends AbstractContainerMenu {
         settling = true;
         try {
             inputs.removeItem(0, n);
-            inputs.removeItem(1, n);
+            inputs.removeItem(1, Garments.inkCost(owner, n));
             var pen = inputs.getItem(3);
             if (pen.getDamageValue() + n >= pen.getMaxDamage()) inputs.removeItem(3, 1);
             else pen.setDamageValue(pen.getDamageValue() + n);

@@ -27,6 +27,7 @@ public final class TaoistClient {
         if (key==0 || key>Commission.ALL.length) return;
         var job=Commission.ALL[key-1];
         int n=key==1 ? Math.min(job.goal,mc.player.getInventory().countItem(CINNABAR.get())) : pin>>4;
+        if (job==Commission.MEDICINE) n=Commission.supplies(mc.player);
         var label=Taoist.label("progress",Taoist.label(job.key),n,job.goal);
         var g=event.getGuiGraphics();
         int end=g.guiWidth()-8, x=end-mc.font.width(label)-12, y=g.guiHeight()/3;

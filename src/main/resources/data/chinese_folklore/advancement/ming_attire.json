@@ -1,0 +1,101 @@
+{
+  "parent": "chinese_folklore:first_material",
+  "display": {
+    "icon": {
+      "id": "chinese_folklore:official_helmet"
+    },
+    "title": {
+      "translate": "advancement.chinese_folklore.ming_attire"
+    },
+    "description": {
+      "translate": "advancement.chinese_folklore.ming_attire_desc"
+    },
+    "frame": "challenge",
+    "hidden": true
+  },
+  "criteria": {
+    "guard_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chinese_folklore:guard_helmet"
+          }
+        ]
+      }
+    },
+    "guard_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chinese_folklore:guard_chestplate"
+          }
+        ]
+      }
+    },
+    "guard_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chinese_folklore:guard_leggings"
+          }
+        ]
+      }
+    },
+    "guard_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chinese_folklore:guard_boots"
+          }
+        ]
+      }
+    },
+    "official_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chinese_folklore:official_helmet"
+          }
+        ]
+      }
+    },
+    "official_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chinese_folklore:official_chestplate"
+          }
+        ]
+      }
+    },
+    "official_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chinese_folklore:official_leggings"
+          }
+        ]
+      }
+    },
+    "official_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "chinese_folklore:official_boots"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 10
+  }
+}

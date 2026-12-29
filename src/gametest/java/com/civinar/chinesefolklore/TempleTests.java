@@ -20,6 +20,9 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder(ID)
 @PrefixGameTestTemplate(false)
 public class TempleTests {
+    static int order(int row,int count) {
+        return TaoistMenu.order(row,count,Trade.ALL[row].price()*count);
+    }
     private static Taoist elder(GameTestHelper h) {
         var npc=h.spawn(Taoist.ELDER.get(),P.east());
         npc.resident=true;

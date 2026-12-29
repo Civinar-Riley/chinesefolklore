@@ -35,6 +35,8 @@ public final class ChineseFolklore {
     static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, ID);
     static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     static final ModConfigSpec.Builder CONFIG = new ModConfigSpec.Builder();
+    static final ModConfigSpec.DoubleValue ANIMAL_RATE = CONFIG.comment("Natural spawn weight multiplier for black dogs, deer and crocodiles")
+            .defineInRange("animalSpawnRate", 1.0, 0.0, 5.0);
     static final ModConfigSpec.DoubleValue PEACH_RATE = CONFIG.comment("Density of wild peach trees in new chunks")
             .defineInRange("peachTreeRate", 1.0, 0.0, 3.0);
     static final ModConfigSpec.DoubleValue ORE_RATE = CONFIG.comment("Density of cinnabar deposits in new chunks")
@@ -151,6 +153,8 @@ public final class ChineseFolklore {
         CorpseKing.register(bus);
         RitualWeapons.register();
         Ornament.register(bus);
+        Wildlife.register(bus);
+        Garments.register(bus);
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);

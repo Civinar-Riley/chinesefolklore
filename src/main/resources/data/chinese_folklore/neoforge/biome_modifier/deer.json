@@ -1,0 +1,17 @@
+{
+  "type": "chinese_folklore:wildlife",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:taiga",
+    "minecraft:dark_forest",
+    "minecraft:meadow",
+    "minecraft:cherry_grove"
+  ],
+  "group": {
+    "type": "chinese_folklore:deer",
+    "weight": 10,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

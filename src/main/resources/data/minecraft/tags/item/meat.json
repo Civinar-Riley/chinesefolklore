@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "chinese_folklore:venison",
+    "chinese_folklore:cooked_venison",
+    "chinese_folklore:raw_crocodile",
+    "chinese_folklore:cooked_crocodile"
+  ]
+}
