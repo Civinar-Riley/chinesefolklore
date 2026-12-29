@@ -156,6 +156,8 @@ public final class ChineseFolklore {
         Wildlife.register(bus);
         Garments.register(bus);
         HouseholdLights.register();
+        SpringCouplet.register(bus);
+        FuPaper.register();
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);

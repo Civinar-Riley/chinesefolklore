@@ -1,0 +1,15 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "chinese_folklore:font/couplet_script.png",
+      "ascent": 8,
+      "height": 9,
+      "chars": [
+        "春风送暖千家乐瑞气盈门万事兴阖平",
+        "安岁添百福年如意纳祥满人间桃符护",
+        "宅迎新灯火庭报好\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    }
+  ]
+}

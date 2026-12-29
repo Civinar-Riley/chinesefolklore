@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/inverted_fu_paper"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/inverted_fu_paper",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/inverted_fu_paper",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/inverted_fu_paper",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Couplets and Fu",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:spring_couplet_set",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Combine three paper, red dye and an ink sac into a set. Use it to unpack both lines and the header together. If all three do not fit in your inventory, the set stays intact.$(br2)Lines span two blocks vertically; the header spans two horizontally. Both halves need solid backing. Breaking either half returns one piece."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:spring_couplet_set",
+      "recipe2": "chinese_folklore:fu_paper"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use empty-handed to pick one of three presets or write your own. Each vertical line accepts 11 characters; the horizontal header accepts 6. Choose gold or black ink and preview before saving. Cancel leaves the original unchanged.$(br2)Use honeycomb to seal the paper. This costs one honeycomb and prevents further edits. Removing and replacing the paper keeps its writing, ink and seal."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:inverted_fu_paper",
+      "recipe2": "chinese_folklore:fu_paper_from_inverted"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "One paper, red dye and an ink sac make two Fu papers. Attach them to solid walls, glass, panes or wooden lattice. Use empty-handed to turn them upside down, or convert one for one in a crafting grid.$(br2)These are wall decorations. Door-mounted designs, door gods and the Spring Festival challenge follow in later work."
+    }
+  ]
+}

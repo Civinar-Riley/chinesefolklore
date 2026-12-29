@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:inverted_fu_paper"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:fu_paper",
+    "count": 1
+  }
+}

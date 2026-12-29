@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,second=false": {
+      "model": "chinese_folklore:block/spring_couplet_lower"
+    },
+    "facing=north,second=true": {
+      "model": "chinese_folklore:block/spring_couplet_lower_second"
+    },
+    "facing=east,second=false": {
+      "model": "chinese_folklore:block/spring_couplet_lower",
+      "y": 90
+    },
+    "facing=east,second=true": {
+      "model": "chinese_folklore:block/spring_couplet_lower_second",
+      "y": 90
+    },
+    "facing=south,second=false": {
+      "model": "chinese_folklore:block/spring_couplet_lower",
+      "y": 180
+    },
+    "facing=south,second=true": {
+      "model": "chinese_folklore:block/spring_couplet_lower_second",
+      "y": 180
+    },
+    "facing=west,second=false": {
+      "model": "chinese_folklore:block/spring_couplet_lower",
+      "y": 270
+    },
+    "facing=west,second=true": {
+      "model": "chinese_folklore:block/spring_couplet_lower_second",
+      "y": 270
+    }
+  }
+}

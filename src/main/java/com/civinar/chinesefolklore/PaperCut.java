@@ -10,7 +10,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.*;
 
 /** A thin, non-colliding cut-paper panel attached to a wall or window. */
-final class PaperCut extends Block {
+class PaperCut extends Block {
     static final DirectionProperty FACE = BlockStateProperties.HORIZONTAL_FACING;
     PaperCut() { super(Properties.of().strength(0).sound(SoundType.GRASS).noOcclusion().noCollission().pushReaction(PushReaction.DESTROY)); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) { b.add(FACE); }

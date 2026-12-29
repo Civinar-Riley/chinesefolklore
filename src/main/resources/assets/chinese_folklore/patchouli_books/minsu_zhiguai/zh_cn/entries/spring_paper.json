@@ -1,0 +1,30 @@
+{
+  "name": "春联与福字",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:spring_couplet_set",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "三张纸、一份红色染料和一只墨囊做成一套春联。手持套件右键，一次拆出上联、下联和横批各一件。背包必须能收下全部三件，空间不足保留原套件。$(br2)上、下联各占竖直两格；横批占横向两格。两格都要有坚固墙面支撑，拆任一半只返一件。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:spring_couplet_set",
+      "recipe2": "chinese_folklore:fu_paper"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "空手右键春联可选三款内置题字，或写自己的内容。上、下联最多十一字、竖排；横批最多六字、横排。可选金字或黑字，保存前显示预览。取消不改动原字。$(br2)手持蜜脾右键封存，消耗一份蜜脾。封存后不可再次改字；拆下会保留文字、字色和封存状态，重新贴上继续有效。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:inverted_fu_paper",
+      "recipe2": "chinese_folklore:fu_paper_from_inverted"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "一张纸、一份红色染料和一只墨囊可做两张福字。可贴在坚固墙面、玻璃、玻璃板和木窗格，空手右键正倒翻转。也可在工作台一比一转换。$(br2)本轮为墙面布置；随门扇开合的附着、门神和春节活动将在后续接入。"
+    }
+  ]
+}

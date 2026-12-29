@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "chinese_folklore:spring_couplet_upper",
+    "chinese_folklore:spring_couplet_lower",
+    "chinese_folklore:spring_couplet_header"
+  ]
+}

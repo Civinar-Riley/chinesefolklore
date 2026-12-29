@@ -573,3 +573,6 @@ garments.generate()
 
 import household_lights
 household_lights.generate()
+
+import spring_paper
+spring_paper.generate()
