@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/red_papercut"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/red_papercut",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/red_papercut",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/red_papercut",
+      "y": 270
+    }
+  }
+}

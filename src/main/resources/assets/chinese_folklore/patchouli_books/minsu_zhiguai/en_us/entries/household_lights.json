@@ -1,0 +1,36 @@
+{
+  "name": "Lanterns and Cut Paper",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:red_lantern",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Hang the six basic lanterns on walls or ceilings. They start lit; interact empty-handed to toggle. Redstone forces them on, then restores your manual setting when power ends. No fuel needed."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_lantern",
+      "recipe2": "chinese_folklore:red_lantern"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:white_paper_lantern",
+      "recipe2": "chinese_folklore:palace_lantern"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:shadow_lantern",
+      "recipe2": "chinese_folklore:red_lantern_string"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:red_papercut",
+      "recipe2": "chinese_folklore:river_lantern"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Attach cut paper to solid walls, glass, panes or wooden lattice. Stonecutters swap all four designs one for one. Combine any two cuts with a palace lantern for a static shadow lantern.$(br2)Use a river lantern on still water. It stays in place and shines at light level 12. Removing its supporting water drops it once."
+    }
+  ]
+}

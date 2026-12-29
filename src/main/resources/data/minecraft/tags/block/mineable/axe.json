@@ -66,6 +66,11 @@
     "chinese_folklore:vermilion_coffin",
     "chinese_folklore:warded_coffin",
     "chinese_folklore:offering_plate",
-    "chinese_folklore:crocodile_head"
+    "chinese_folklore:crocodile_head",
+    "chinese_folklore:red_lantern",
+    "chinese_folklore:white_paper_lantern",
+    "chinese_folklore:palace_lantern",
+    "chinese_folklore:shadow_lantern",
+    "chinese_folklore:red_lantern_string"
   ]
 }

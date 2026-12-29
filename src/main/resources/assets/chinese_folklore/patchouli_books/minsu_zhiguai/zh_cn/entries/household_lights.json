@@ -1,0 +1,36 @@
+{
+  "name": "灯火与剪纸",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:red_lantern",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "六款基础灯笼可挂在墙面或天花板，放下就亮，空手右键切换。红石有信号时强制点亮，断电后恢复手动状态。无需燃料。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_lantern",
+      "recipe2": "chinese_folklore:red_lantern"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:white_paper_lantern",
+      "recipe2": "chinese_folklore:palace_lantern"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:shadow_lantern",
+      "recipe2": "chinese_folklore:red_lantern_string"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:red_papercut",
+      "recipe2": "chinese_folklore:river_lantern"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "窗花可贴在坚固墙面、玻璃、玻璃板与木窗格上。切石机可在四种剪纸之间无损转换，两片任意剪纸配一盏六角宫灯制作走马灯。图案为静态剪影。$(br2)手持普通河灯，对静水水面右键放出。河灯静浮发光，不会漂走；撤去承托水面只掉落自身一次。普通河灯亮度为 12。"
+    }
+  ]
+}

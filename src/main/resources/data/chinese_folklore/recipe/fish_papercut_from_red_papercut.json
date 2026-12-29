@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "chinese_folklore:red_papercut"
+  },
+  "result": {
+    "id": "chinese_folklore:fish_papercut",
+    "count": 1
+  }
+}

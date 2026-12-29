@@ -1,0 +1,63 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "OR": [
+          {
+            "powered": "true"
+          },
+          {
+            "manual": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "chinese_folklore:block/red_lantern"
+      }
+    },
+    {
+      "when": {
+        "powered": "false",
+        "manual": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/red_lantern_off"
+      }
+    },
+    {
+      "when": {
+        "support": "north"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_lantern_mount"
+      }
+    },
+    {
+      "when": {
+        "support": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_lantern_mount",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "support": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_lantern_mount",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "support": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_lantern_mount",
+        "y": 270
+      }
+    }
+  ]
+}

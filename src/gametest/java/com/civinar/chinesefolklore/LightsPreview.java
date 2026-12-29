@@ -1,0 +1,109 @@
+package com.civinar.chinesefolklore;
+
+import static com.civinar.chinesefolklore.ChineseFolklore.*;
+import static com.civinar.chinesefolklore.ClientPreview.photo;
+import java.util.*;
+import java.util.function.Consumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.*;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
+
+/** Opt-in temporary courtyard, model checks and client/server lighting synchronization. */
+final class LightsPreview {
+    private static int ticks;
+    private static BlockPos base;
+    private static volatile boolean pending;
+    private static volatile Throwable failure;
+    private static void require(boolean ok,String what) { if(!ok)throw new IllegalStateException(what); }
+    private static void run(Minecraft mc,Consumer<ServerPlayer> action) {
+        pending=true;var server=mc.getSingleplayerServer();var uuid=mc.player.getUUID();
+        server.execute(()->{try{action.accept(server.getPlayerList().getPlayer(uuid));}catch(Throwable e){failure=e;}finally{pending=false;}});
+    }
+    private static Block block(String name) { return BuiltInRegistries.BLOCK.get(id(name)); }
+    private static void put(ServerLevel w,int x,int y,int z,Block b) { put(w,x,y,z,b.defaultBlockState()); }
+    private static void put(ServerLevel w,int x,int y,int z,BlockState s) { w.setBlock(base.offset(x,y,z),s,3); }
+    private static void view(ServerPlayer p,double x,double y,double z,float yaw,float pitch) {
+        p.connection.teleport(base.getX()+.5+x,base.getY()+y,base.getZ()+.5+z,yaw,pitch);
+    }
+    private static void court(ServerPlayer p) {
+        var w=p.serverLevel();p.setGameMode(GameType.SPECTATOR);w.setDayTime(4000);w.setWeatherParameters(20000,0,false,false);
+        base=new BlockPos(p.getBlockX(),-55,p.getBlockZ());
+        for(int x=-11;x<=11;x++)for(int z=-5;z<=11;z++) {
+            put(w,x,-2,z,Blocks.STONE);put(w,x,-1,z,block(x%3==0?"polished_bluestone":"bluestone"));
+        }
+        for(int x=-9;x<=9;x++) {
+            for(int y=0;y<=4;y++) {
+                put(w,x,y,-3,block(x%4==0?"vermilion_pillar":y==0?"blue_bricks":y==4?"dark_oak_carved_beam":"lime_wall"));
+                if(x==-7 || x==7)put(w,x,y,0,block("vermilion_pillar"));
+            }
+            put(w,x,5,-3,block("roof_tiles"));put(w,x,4,-2,block("eave_tile").defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.SOUTH));
+            if(x>=-7 && x<=7)put(w,x,3,0,Blocks.DARK_OAK_PLANKS);
+        }
+        var lamps=LightsTests.lamps();
+        for(int i=0;i<6;i++)put(w,-5+i*2,2,0,lamps.get(i));
+        for(int x:new int[]{-8,8}) { put(w,x,0,1,Blocks.POLISHED_ANDESITE);put(w,x,1,1,Blocks.POTTED_BAMBOO); }
+        for(int i=0;i<4;i++) {
+            int x=-3+i*2;
+            put(w,x,1,-3,Blocks.GLASS);put(w,x,1,-2,block(HouseholdLights.CUTS.get(i)).defaultBlockState().setValue(PaperCut.FACE,Direction.SOUTH));
+        }
+        for(int x=-4;x<=4;x++)for(int z=4;z<=8;z++)put(w,x,-1,z,Blocks.WATER);
+        for(int[] at:new int[][]{{-2,5},{1,5},{3,7}})put(w,at[0],0,at[1],HouseholdLights.RIVER.get());
+        view(p,0,1.1,8.3,180,-1);
+    }
+    static void tick(Minecraft mc) throws Exception {
+        if(failure!=null)throw new IllegalStateException("Lighting preview failed",failure);
+        if(pending)return;
+        int n=++ticks;
+        switch(n) {
+            case 12 -> { mc.options.fov().set(50);run(mc,LightsPreview::court); }
+            case 100 -> photo(mc,"lights_six.png");
+            case 105 -> run(mc,p->{
+                var w=p.serverLevel();var at=base.offset(-3,2,0);p.setGameMode(GameType.CREATIVE);p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                HouseholdLights.RED.get().useWithoutItem(w.getBlockState(at),w,at,p,new BlockHitResult(at.getCenter(),Direction.SOUTH,at,false));
+                require(!PeachLantern.isLit(w.getBlockState(at)),"server switch");
+            });
+            case 120 -> {
+                require(!PeachLantern.isLit(mc.level.getBlockState(base.offset(-3,2,0))),"client manual off");
+                run(mc,p->put(p.serverLevel(),-2,2,0,Blocks.REDSTONE_BLOCK));
+            }
+            case 135 -> {
+                require(PeachLantern.isLit(mc.level.getBlockState(base.offset(-3,2,0))),"client power override");
+                run(mc,p->put(p.serverLevel(),-2,2,0,Blocks.AIR));
+            }
+            case 150 -> {
+                require(!PeachLantern.isLit(mc.level.getBlockState(base.offset(-3,2,0))),"client restore");
+                System.out.println("FOLKLORE_LIGHT_SYNC_OK manual=off powered=on restored=off");
+                run(mc,p->{p.setGameMode(GameType.SPECTATOR);put(p.serverLevel(),-3,2,0,HouseholdLights.RED.get());view(p,0,.05,2.6,180,0);});
+                mc.options.fov().set(58);
+            }
+            case 210 -> photo(mc,"lights_cuts.png");
+            case 215 -> {
+                mc.options.fov().set(64);
+                run(mc,p->{p.serverLevel().setDayTime(13200);view(p,6.7,3,10.2,143,25);});
+            }
+            case 300 -> {
+                for(int[] at:new int[][]{{-2,5},{1,5},{3,7}})require(mc.level.getBlockState(base.offset(at[0],0,at[1])).is(HouseholdLights.RIVER.get()),"river block sync");
+                photo(mc,"lights_pond.png");
+                vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("household_lights"),0);
+            }
+            case 322 -> require(mc.screen!=null && mc.screen.getClass().getSimpleName().equals("GuiBookEntry"),"intro page");
+            case 324 -> vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("household_lights"),2);
+            case 344 -> require(mc.screen!=null && mc.screen.getClass().getSimpleName().equals("GuiBookEntry"),"first recipe page");
+            case 346 -> vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("household_lights"),4);
+            case 366 -> {require(mc.screen!=null && mc.screen.getClass().getSimpleName().equals("GuiBookEntry"),"cut-paper recipe page");photo(mc,"lights_book.png");}
+            case 368 -> vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("household_lights"),5);
+            case 389 -> {
+                require(mc.screen!=null && mc.screen.getClass().getSimpleName().equals("GuiBookEntry"),"river instructions");
+                System.out.println("FOLKLORE_LIGHTS_OK lanterns=6 cuts=4 river=3 book=6");mc.stop();
+            }
+        }
+    }
+}

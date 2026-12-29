@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:palace_lantern"
+    },
+    {
+      "tag": "chinese_folklore:papercuts"
+    },
+    {
+      "tag": "chinese_folklore:papercuts"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:shadow_lantern",
+    "count": 1
+  }
+}

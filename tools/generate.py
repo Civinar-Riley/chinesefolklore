@@ -570,3 +570,6 @@ import wildlife
 wildlife.generate()
 import garments
 garments.generate()
+
+import household_lights
+household_lights.generate()

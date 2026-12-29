@@ -31,6 +31,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean LIGHTS = Boolean.getBoolean("folklore.lights");
     private static final boolean WILDLIFE = Boolean.getBoolean("folklore.wildlife");
     private static final boolean RELICS = Boolean.getBoolean("folklore.relics");
     private static final boolean KING = Boolean.getBoolean("folklore.king");
@@ -214,6 +215,7 @@ public final class ClientPreview {
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (LIGHTS && (ticks>=12 || mc.screen==null)) { ticks++; LightsPreview.tick(mc); return; }
         if (WILDLIFE && (ticks>=12 || mc.screen==null)) { ticks++; WildlifePreview.tick(mc); return; }
         if (RELICS && (ticks>=12 || mc.screen==null)) { RelicPreview.tick(mc,++ticks); return; }
         if (KING && (ticks>=12 || mc.screen==null)) { KingPreview.tick(mc,++ticks); return; }

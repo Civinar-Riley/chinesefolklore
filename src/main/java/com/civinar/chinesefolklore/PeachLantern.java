@@ -16,15 +16,19 @@ final class PeachLantern extends Block {
     static final DirectionProperty SUPPORT = DirectionProperty.create("support", d -> d != Direction.DOWN);
     static final BooleanProperty MANUAL = BooleanProperty.create("manual");
     static final BooleanProperty POWERED = BlockStateProperties.POWERED;
-    private static final VoxelShape BODY = box(3,2,3,13,15,13);
+    private final VoxelShape body;
 
     PeachLantern() {
-        super(Properties.ofFullCopy(Blocks.CHERRY_PLANKS).noOcclusion().lightLevel(s -> isLit(s) ? 15 : 0));
+        this(15, box(3,2,3,13,15,13));
+    }
+    PeachLantern(int light, VoxelShape body) {
+        super(Properties.ofFullCopy(Blocks.CHERRY_PLANKS).noOcclusion().lightLevel(s -> isLit(s) ? light : 0));
+        this.body = body;
         registerDefaultState(defaultBlockState().setValue(SUPPORT,Direction.UP).setValue(MANUAL,true).setValue(POWERED,false));
     }
     static boolean isLit(BlockState state) { return state.getValue(MANUAL) || state.getValue(POWERED); }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) { b.add(SUPPORT,MANUAL,POWERED); }
-    @Override protected VoxelShape getShape(BlockState s, BlockGetter w, BlockPos pos, CollisionContext ctx) { return BODY; }
+    @Override protected VoxelShape getShape(BlockState s, BlockGetter w, BlockPos pos, CollisionContext ctx) { return body; }
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         Direction support = ctx.getClickedFace().getOpposite();
         if (support == Direction.DOWN) return null;

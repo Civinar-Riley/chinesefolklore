@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:red_lantern"
+    },
+    {
+      "item": "chinese_folklore:red_lantern"
+    },
+    {
+      "item": "chinese_folklore:red_lantern"
+    },
+    {
+      "item": "chinese_folklore:red_cord"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:red_lantern_string",
+    "count": 1
+  }
+}
