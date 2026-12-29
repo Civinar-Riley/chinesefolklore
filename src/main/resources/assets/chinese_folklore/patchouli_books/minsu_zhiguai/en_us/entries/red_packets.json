@@ -1,0 +1,24 @@
+{
+  "name": "Red Envelopes",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:red_packet",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Two paper and red dye make four empty envelopes. Use one in your hand or inventory, enter 1–64 coins and a greeting of up to 20 characters, then preview the sender, amount and payment.$(br2)Preview, editing and cancellation are free. Sealing uses the worn pouch first, then loose coins. Insufficient funds or space leave everything intact."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:red_packet"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A sealed envelope cannot be edited or claimed by its sender. Give it to a friend; they must open its preview and click Claim to receive the full amount and consume the envelope.$(br2)Coins fill the worn pouch first, then the inventory. If they do not all fit, nothing is paid. A consumed envelope can free a main inventory slot; an offhand envelope cannot."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "With 20 coins in the worn pouch and 10 loose, sealing 29 leaves one coin. A recipient with room for five in the pouch must also fit 24 in the inventory.$(br2)Each envelope can be claimed once; the world saves its redemption. Future Nian rewards use the same flow and contain 2–8 coins. The Spring Festival event is not yet available."
+    }
+  ]
+}

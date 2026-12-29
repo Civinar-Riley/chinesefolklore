@@ -158,6 +158,7 @@ public final class ChineseFolklore {
         HouseholdLights.register();
         SpringCouplet.register(bus);
         FuPaper.register();
+        RedPacket.register(bus);
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);
@@ -168,7 +169,9 @@ public final class ChineseFolklore {
         NaturalFeatures.register();
         TABS.register(ID, () -> CreativeModeTab.builder().title(Component.translatable("itemGroup." + ID))
                 .icon(() -> ROUND.get().asItem().getDefaultInstance())
-                .displayItems((params, output) -> ITEMS.getEntries().forEach(i -> output.accept(i.get()))).build());
+                .displayItems((params, output) -> ITEMS.getEntries().forEach(i -> {
+                    if (i != RedPacket.FILLED) output.accept(i.get());
+                })).build());
         BLOCKS.register(bus);
         ITEMS.register(bus);
         FEATURES.register(bus);

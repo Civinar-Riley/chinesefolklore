@@ -38,7 +38,7 @@ final class SpringPreview {
         var at=writingPos().above();var s=p.serverLevel().getBlockState(at);
         UPPER.get().useWithoutItem(s,p.serverLevel(),at,p,new BlockHitResult(at.getCenter(),Direction.SOUTH,at,false));
     }
-    private static void court(ServerPlayer p) {
+    static void court(ServerPlayer p) {
         var w=p.serverLevel();p.setGameMode(GameType.CREATIVE);w.setDayTime(5000);w.setWeatherParameters(20000,0,false,false);
         base=new BlockPos(p.getBlockX(),-55,p.getBlockZ());
         for(int x=-9;x<=10;x++)for(int z=-5;z<=12;z++) {put(w,x,-2,z,Blocks.STONE);put(w,x,-1,z,block(x%3==0?"polished_bluestone":"bluestone"));}

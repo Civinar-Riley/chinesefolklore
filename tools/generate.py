@@ -576,3 +576,6 @@ household_lights.generate()
 
 import spring_paper
 spring_paper.generate()
+
+import red_packets
+red_packets.generate()
