@@ -1,0 +1,19 @@
+{
+  "name": "Folding Screens",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peach_folding_screen",
+  "sortnum": 32,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Ink Landscape Screens",
+      "text": "Each screen occupies 1×1×2 blocks and faces the player when placed. Both spaces and the floor support are checked before consuming an item.$(br2)Matching wood and facing join automatically when placed side by side. Each panel remains independent: breaking either half or its floor returns that screen once and preserves its neighbours. Hinges update as neighbouring panels are placed or removed."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_folding_screen",
+      "recipe2": "chinese_folklore:dark_oak_folding_screen",
+      "text": "Both recipes use six sticks and three paper and produce two screens. Peachwood: stick/paper/stick in every row. Dark oak: sticks across the top and bottom, paper across the middle.$(br2)Static block models only, with no inventory, persistent entities or idle scanning."
+    }
+  ]
+}

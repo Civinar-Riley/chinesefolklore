@@ -1,0 +1,19 @@
+{
+  "name": "中式屏风",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peach_folding_screen",
+  "sortnum": 32,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "一扇山水",
+      "text": "屏风占1×1×2格，桃木和深色橡木各一款。放置时朝向自己，先检查上下两格与脚下承托；空间不足不消耗。$(br2)同材质、同朝向的屏风并排放置，自动显出连接扣。每扇仍独立：拆上半或下半、撤去脚下承托，都只回收该扇一次，其他屏风保留。相邻拆装后连接扣随之更新。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_folding_screen",
+      "recipe2": "chinese_folklore:dark_oak_folding_screen",
+      "text": "两款均用木棍六根、纸三张，每次得两扇。桃木：三行均为「棍纸棍」。深色橡木：上、下行铺木棍，中行铺纸。$(br2)仅使用静态方块模型；无库存、常驻实体或空闲扫描。"
+    }
+  ]
+}

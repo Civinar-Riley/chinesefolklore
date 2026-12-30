@@ -1,0 +1,254 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_lower"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower",
+        "left": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "lower",
+        "right": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_lower",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower",
+        "left": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "lower",
+        "right": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_lower",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower",
+        "left": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "lower",
+        "right": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_lower",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower",
+        "left": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "lower",
+        "right": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_upper"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper",
+        "left": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "half": "upper",
+        "right": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_upper",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper",
+        "left": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "half": "upper",
+        "right": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_upper",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper",
+        "left": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "half": "upper",
+        "right": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_upper",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper",
+        "left": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "half": "upper",
+        "right": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_folding_screen_hinge_right",
+        "y": 270
+      }
+    }
+  ]
+}

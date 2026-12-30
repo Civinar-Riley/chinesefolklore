@@ -157,6 +157,7 @@ public final class ChineseFolklore {
         Seating.register();
         StorageFurniture.register(bus);
         CanopyBed.register();
+        FoldingScreen.register();
         WanderingGhost.register(bus);
         PaperDoll.register(bus);
         CorpseKing.register(bus);

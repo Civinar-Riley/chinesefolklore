@@ -736,5 +736,7 @@
   "block.chinese_folklore.peach_plain_canopy_bed": "桃木素幔架子床",
   "block.chinese_folklore.dark_oak_red_canopy_bed": "深色橡木红幔架子床",
   "block.chinese_folklore.dark_oak_blue_canopy_bed": "深色橡木蓝幔架子床",
-  "block.chinese_folklore.dark_oak_plain_canopy_bed": "深色橡木素幔架子床"
+  "block.chinese_folklore.dark_oak_plain_canopy_bed": "深色橡木素幔架子床",
+  "block.chinese_folklore.peach_folding_screen": "桃木屏风",
+  "block.chinese_folklore.dark_oak_folding_screen": "深色橡木屏风"
 }

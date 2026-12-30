@@ -1,0 +1,81 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "wood": "chinese_folklore:block/peach_timber",
+    "carving": "chinese_folklore:block/peach_carving",
+    "paper_lower": "chinese_folklore:block/screen_paper_lower",
+    "paper_upper": "chinese_folklore:block/screen_paper_upper",
+    "hinge": "chinese_folklore:block/peach_cabinet_brass",
+    "particle": "chinese_folklore:block/peach_timber"
+  },
+  "elements": [
+    {
+      "from": [
+        15,
+        8,
+        6.5
+      ],
+      "to": [
+        16,
+        11,
+        9.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#hinge",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#hinge",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#hinge",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#hinge",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#hinge",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#hinge",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

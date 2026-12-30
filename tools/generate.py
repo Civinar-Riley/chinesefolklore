@@ -606,3 +606,6 @@ storage_furniture.generate()
 
 import canopy_beds
 canopy_beds.generate()
+
+import folding_screens
+folding_screens.generate()
