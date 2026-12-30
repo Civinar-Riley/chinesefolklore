@@ -3,8 +3,10 @@ package com.civinar.chinesefolklore;
 import static com.civinar.chinesefolklore.ChineseFolklore.*;
 import java.util.function.Supplier;
 import net.minecraft.core.*;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.*;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
@@ -25,6 +27,8 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 abstract class GardenDecor extends Block {
     static final DirectionProperty FACE = BlockStateProperties.HORIZONTAL_FACING;
     static final BooleanProperty TABLE = BooleanProperty.create("on_table");
+    static final BooleanProperty BEAM = BooleanProperty.create("on_beam");
+    private static final TagKey<Block> BEAMS = TagKey.create(Registries.BLOCK, id("hanging_beams"));
     static final BooleanProperty RINGING = BooleanProperty.create("ringing");
     static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     private static Supplier<SoundEvent> sound(String key) {
@@ -50,7 +54,8 @@ abstract class GardenDecor extends Block {
     GardenDecor(Properties properties, Direction support) {
         super(properties.noOcclusion().pushReaction(PushReaction.BLOCK));
         this.support = support;
-        registerDefaultState(defaultBlockState().setValue(FACE, Direction.NORTH));
+        var state = defaultBlockState().setValue(FACE, Direction.NORTH);
+        registerDefaultState(support == Direction.UP ? state.setValue(BEAM, false) : state);
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACE); }
     @Override protected BlockState rotate(BlockState state, Rotation turn) { return state.setValue(FACE, turn.rotate(state.getValue(FACE))); }
@@ -77,6 +82,7 @@ abstract class GardenDecor extends Block {
         var world = ctx.getLevel();
         var pos = ctx.getClickedPos();
         var state = defaultBlockState().setValue(FACE, ctx.getHorizontalDirection().getOpposite());
+        if (support == Direction.UP) state = state.setValue(BEAM, world.getBlockState(pos.above()).is(BEAMS));
         if (state.hasProperty(TABLE)) {
             var base = world.getBlockState(pos.below());
             if (isTable(base)) {
@@ -89,13 +95,15 @@ abstract class GardenDecor extends Block {
     @Override protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         var at = pos.relative(support);
         if (!world.hasChunkAt(at)) return false;
-        if (support == Direction.UP) return Block.canSupportCenter(world, at, Direction.DOWN);
         var base = world.getBlockState(at);
+        if (support == Direction.UP) return base.is(BEAMS) || Block.canSupportCenter(world, at, Direction.DOWN);
         return state.getValue(TABLE) ? isTable(base) : base.isFaceSturdy(world, at, Direction.UP);
     }
     @Override protected BlockState updateShape(BlockState state, Direction side, BlockState other,
                                                 LevelAccessor world, BlockPos pos, BlockPos neighbour) {
-        return side == support && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState() : state;
+        if (side != support) return state;
+        if (!state.canSurvive(world, pos)) return Blocks.AIR.defaultBlockState();
+        return support == Direction.UP ? state.setValue(BEAM, other.is(BEAMS)) : state;
     }
     static boolean permitted(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit, ItemStack held) {
         return !player.isSpectator() && player.isAlive() && player.mayBuild() && player.level() == world
@@ -110,7 +118,7 @@ abstract class GardenDecor extends Block {
             super(Properties.ofFullCopy(Blocks.BAMBOO_PLANKS).strength(.6f).noCollission(), Direction.UP);
             registerDefaultState(defaultBlockState().setValue(OPEN, false));
         }
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACE, OPEN); }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACE, OPEN, BEAM); }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) {
             boolean spanX = state.getValue(FACE).getAxis() == Direction.Axis.Z;
             return state.getValue(OPEN) ? (spanX ? ROLL_X : ROLL_Z) : (spanX ? FULL_X : FULL_Z);
@@ -140,7 +148,7 @@ abstract class GardenDecor extends Block {
             this.sound = sound;
             registerDefaultState(defaultBlockState().setValue(RINGING, false));
         }
-        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACE, RINGING); }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACE, RINGING, BEAM); }
         @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext ctx) { return shape; }
         @Override protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos,
                                                              Player player, InteractionHand hand, BlockHitResult hit) {

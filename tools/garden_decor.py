@@ -100,7 +100,15 @@ def textures():
         d.rectangle((x+3,11,x+7,16),GOLD);d.rectangle((x+4,12,x+6,15),INK)
         d.point((x+4,12),CREAM)
     d.line([(11,14),(15,10),(19,14),(19,20),(15,24),(11,20),(11,14)],BRASS,width=2)
-    d.rectangle((14,15,16,19),RUST); save('carving',im)
+    d.rectangle((14,15,16,19),RUST)
+    # The resonating slit widens to two round holes behind the carved rim.
+    d.line((6,26,25,26),BRASS,width=3); d.line((6,26,25,26),INK,width=2)
+    for x in (6,25): d.ellipse((x-2,24,x+2,28),fill=INK)
+    save('carving',im)
+    im,d=grain('foot','#905a32',16,9)
+    d.rectangle((0,0,15,2),fill=AGED); d.line((0,3,15,3),BRASS)
+    d.rectangle((0,12,15,15),fill=BRASS); d.line((0,12,15,12),GOLD)
+    d.line((3,5,3,10),'#be8545'); d.line((12,5,12,10),AGED); save('foot',im)
     im,d = grain('pad','#912626')
     for x in (0,4,8,12): d.line([(x,1),(x+2,8),(x+4,1)],'#f59a49')
     d.line((0,14,15,14),GOLD);save('pad',im)
@@ -161,7 +169,7 @@ def geometry(name, active=False, stage=0, table=False):
         add((3,y+.5,6),(12,y+1.25,6.75),'straw')
         add((9,y,5.5),(11,y+1.75,7.25),'aged')
     elif name == CENSER:
-        for x,z in ((4,4),(10,4),(7,10)):add((x,0,z),(x+2,2,z+2),'aged')
+        for x,z in ((4,4),(10,4),(7,10)):add((x,0,z),(x+2,2,z+2),'aged',side='foot')
         add((4,2,4),(12,3,12),'brass')
         add((3.5,3,3.5),(12.5,5.75,12.5),'jade',side='cloud')
         add((3,5.75,3),(13,6.5,13),'edge')
@@ -175,6 +183,10 @@ def geometry(name, active=False, stage=0, table=False):
 
 
 def models():
+    # The underside of a timber beam is 4 px above the block boundary (3 px on carved beams).
+    write(A/'models/block/garden_hook.json', dict(parent=V+'block/block',
+        textures=dict(particle=B+'garden_brass', bronze=B+'garden_brass', edge=B+'garden_edge'),
+        elements=[part([7,16,7],[9,16.75,9],'edge'), part([7.5,16.75,7.5],[8.5,20,8.5],'bronze')]))
     for name in TITLES:
         variants = {}
         for table in ([False,True] if name in (FISH,CENSER) else [False]):
@@ -194,7 +206,13 @@ def models():
                 write(A/f'models/block/{name}{suffix}.json',dict(parent=V+'block/block', textures=tex, elements=parts))
                 for i,facing in enumerate(('north','east','south','west')):
                     variants[','.join(['facing='+facing,*attrs])] = dict(model=B+name+suffix, y=90*i)
-        write(A/f'blockstates/{name}.json',dict(variants=variants))
+        if name in (BLIND, BELL, CHIME):
+            layers = [dict(when=dict(pair.split('=') for pair in key.split(',')), apply=model)
+                      for key,model in variants.items()]
+            layers.append(dict(when=dict(on_beam='true'), apply=dict(model=B+'garden_hook')))
+            write(A/f'blockstates/{name}.json',dict(multipart=layers))
+        else:
+            write(A/f'blockstates/{name}.json',dict(variants=variants))
         tilt,angle,dy,scale = {BLIND:(12,203,0,.83), BELL:(18,208,0,.80), CHIME:(14,204,0,.94),
                                FISH:(27,203,2.4,.86), CENSER:(26,207,3.2,.88)}[name]
         gui=dict(rotation=[tilt,angle,0], translation=[0,dy,0], scale=[scale]*3)
@@ -226,6 +244,8 @@ def sounds():
 
 
 def resources():
+    write(D/'tags/block/hanging_beams.json', dict(replace=False, values=[
+        M+wood+'_'+shape for wood in ('peach','dark_oak','vermilion') for shape in ('beam','carved_beam')]))
     copper, thread = V+'copper_ingot', V+'string'
     recipes = {
         BLIND: (['sss','bbb','bbb'], {'s':thread, 'b':V+'bamboo'}, V+'bamboo', 2),
@@ -251,13 +271,13 @@ def resources():
             return page
         pages=[text(('帘下听风','Under the Eaves'),(
             '把竹帘和风铃挂在梁下。每次可做两幅竹帘。空手右键帘面卷起，再点上方的卷轴放下。相邻的帘子可独立收放，人能从帘下穿过。$(br2)风铃偶尔随风轻响，也可空手或拿木棍轻敲。成排悬挂时会限制响声频率。',
-            'Hang blinds and chimes beneath a beam. Use an empty hand to roll a blind up. Click the roll to lower it. You can walk through it.$(br2)Chimes sound softly in the breeze. Tap one by hand or with a stick. Nearby chimes share a limit.')),
+            'Hang blinds and chimes under a beam. Right-click a blind with an empty hand to roll it up or down. You can walk through it.$(br2)Chimes tinkle in the breeze. Tap one by hand or with a stick. Only a few chimes can sound at once.')),
             craft(BLIND,CHIME),text(('钟声与木鱼','Bell and Fish'),(
             '铜钟悬在梁下，木鱼摆在坚实平面上。空手或手持木棍右键敲击。两者都不触发年兽活动，守岁仍要用铜锣。$(br2)想在桌上敲木鱼或点香，潜行右键空方桌、石桌或长案的空半边。普通右键只作陈设。',
-            'Hang a bell or put a wooden fish on solid ground. Tap by hand or with a stick. The New Year event still needs a gong.$(br2)Sneak-use the fish or censer on an empty square table or a free half of a long table. Normal use only displays it.')),
+            'Hang a bell or set down a wooden fish. Tap by hand or with a stick. Only the gong counts for New Year.$(br2)Sneak and place a fish or censer on an empty table or one free end of a long table. A normal click just puts it on display.')),
             craft(BELL,FISH),text(('案上一炷香','A Stick of Incense'),(
             '香炉可放在坚实平面，也可潜行放到桌上。插入一支香，用打火石或点燃的香引燃。十分钟后空手取灰。未点燃的香可空手取回，燃烧中拆炉会损失这支香。$(br2)桌面香炉只作日常焚香，不提供安神与驱避效果，不能替代仪式用的青铜鼎。',
-            'Insert one stick. Use flint and steel or lit incense. After ten minutes, collect the ash empty-handed. Unlit sticks can be retrieved. Burning sticks are lost if broken.$(br2)No ward or aura. Rituals require a bronze ding.')),
+            'Light one stick with flint and steel or lit incense. With an empty hand, take out an unlit stick or collect ash after ten minutes. Breaking the censer wastes burning incense.$(br2)For rituals and wards, use a bronze ding.')),
             craft(CENSER)]
         write(A/f'patchouli_books/minsu_zhiguai/{locale}/entries/garden_decor.json',dict(name=('檐下与案头','Garden Furnishings')[i],
               category=M+'basics',icon=M+CHIME,sortnum=37,pages=pages))

@@ -1,36 +1,92 @@
 {
-  "variants": {
-    "facing=north,open=false": {
-      "model": "chinese_folklore:block/bamboo_blind",
-      "y": 0
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/bamboo_blind",
+        "y": 0
+      }
     },
-    "facing=east,open=false": {
-      "model": "chinese_folklore:block/bamboo_blind",
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/bamboo_blind",
+        "y": 90
+      }
     },
-    "facing=south,open=false": {
-      "model": "chinese_folklore:block/bamboo_blind",
-      "y": 180
+    {
+      "when": {
+        "facing": "south",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/bamboo_blind",
+        "y": 180
+      }
     },
-    "facing=west,open=false": {
-      "model": "chinese_folklore:block/bamboo_blind",
-      "y": 270
+    {
+      "when": {
+        "facing": "west",
+        "open": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/bamboo_blind",
+        "y": 270
+      }
     },
-    "facing=north,open=true": {
-      "model": "chinese_folklore:block/bamboo_blind_rolled",
-      "y": 0
+    {
+      "when": {
+        "facing": "north",
+        "open": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/bamboo_blind_rolled",
+        "y": 0
+      }
     },
-    "facing=east,open=true": {
-      "model": "chinese_folklore:block/bamboo_blind_rolled",
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "open": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/bamboo_blind_rolled",
+        "y": 90
+      }
     },
-    "facing=south,open=true": {
-      "model": "chinese_folklore:block/bamboo_blind_rolled",
-      "y": 180
+    {
+      "when": {
+        "facing": "south",
+        "open": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/bamboo_blind_rolled",
+        "y": 180
+      }
     },
-    "facing=west,open=true": {
-      "model": "chinese_folklore:block/bamboo_blind_rolled",
-      "y": 270
+    {
+      "when": {
+        "facing": "west",
+        "open": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/bamboo_blind_rolled",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "on_beam": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/garden_hook"
+      }
     }
-  }
+  ]
 }

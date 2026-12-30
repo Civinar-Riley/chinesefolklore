@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "chinese_folklore:peach_beam",
+    "chinese_folklore:peach_carved_beam",
+    "chinese_folklore:dark_oak_beam",
+    "chinese_folklore:dark_oak_carved_beam",
+    "chinese_folklore:vermilion_beam",
+    "chinese_folklore:vermilion_carved_beam"
+  ]
+}

@@ -49,10 +49,19 @@ final class TableCenser extends GardenDecor implements EntityBlock {
         boolean insert = held.is(INCENSE.get().asItem());
         boolean spark = held.is(Items.FLINT_AND_STEEL);
         boolean take = held.isEmpty() && hand == InteractionHand.MAIN_HAND;
+        // Minecraft tries the main hand first. Let a useful offhand action reach the second click.
+        if (take) {
+            var offhand = player.getOffhandItem();
+            int stage = state.getValue(STAGE);
+            if (stage == EMPTY && offhand.is(INCENSE.get().asItem())
+                    || stage == READY && (offhand.is(Items.FLINT_AND_STEEL) || offhand.is(IncenseItem.LIT.get())))
+                return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
         if (!take && !insert && !spark && !held.is(IncenseItem.LIT.get()))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // Do not fall through to placing incense or lighting a neighbouring block on a rejected click.
         if (!permitted(state, world, pos, player, hit, held) || !(world.getBlockEntity(pos) instanceof Contents contents))
-            return ItemInteractionResult.FAIL;
+            return ItemInteractionResult.CONSUME_PARTIAL;
         if (world instanceof ServerLevel server) {
             contents.settle(server);
             SoundEvent sound;

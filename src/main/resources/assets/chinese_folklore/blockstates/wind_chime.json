@@ -1,36 +1,92 @@
 {
-  "variants": {
-    "facing=north,ringing=false": {
-      "model": "chinese_folklore:block/wind_chime",
-      "y": 0
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "ringing": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/wind_chime",
+        "y": 0
+      }
     },
-    "facing=east,ringing=false": {
-      "model": "chinese_folklore:block/wind_chime",
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "ringing": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/wind_chime",
+        "y": 90
+      }
     },
-    "facing=south,ringing=false": {
-      "model": "chinese_folklore:block/wind_chime",
-      "y": 180
+    {
+      "when": {
+        "facing": "south",
+        "ringing": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/wind_chime",
+        "y": 180
+      }
     },
-    "facing=west,ringing=false": {
-      "model": "chinese_folklore:block/wind_chime",
-      "y": 270
+    {
+      "when": {
+        "facing": "west",
+        "ringing": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/wind_chime",
+        "y": 270
+      }
     },
-    "facing=north,ringing=true": {
-      "model": "chinese_folklore:block/wind_chime_struck",
-      "y": 0
+    {
+      "when": {
+        "facing": "north",
+        "ringing": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/wind_chime_struck",
+        "y": 0
+      }
     },
-    "facing=east,ringing=true": {
-      "model": "chinese_folklore:block/wind_chime_struck",
-      "y": 90
+    {
+      "when": {
+        "facing": "east",
+        "ringing": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/wind_chime_struck",
+        "y": 90
+      }
     },
-    "facing=south,ringing=true": {
-      "model": "chinese_folklore:block/wind_chime_struck",
-      "y": 180
+    {
+      "when": {
+        "facing": "south",
+        "ringing": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/wind_chime_struck",
+        "y": 180
+      }
     },
-    "facing=west,ringing=true": {
-      "model": "chinese_folklore:block/wind_chime_struck",
-      "y": 270
+    {
+      "when": {
+        "facing": "west",
+        "ringing": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/wind_chime_struck",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "on_beam": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/garden_hook"
+      }
     }
-  }
+  ]
 }

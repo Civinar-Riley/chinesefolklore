@@ -5,6 +5,7 @@
     "brass": "chinese_folklore:block/garden_brass",
     "cloud": "chinese_folklore:block/garden_cloud",
     "edge": "chinese_folklore:block/garden_edge",
+    "foot": "chinese_folklore:block/garden_foot",
     "jade": "chinese_folklore:block/garden_jade",
     "red": "chinese_folklore:block/garden_red",
     "soot": "chinese_folklore:block/garden_soot",
@@ -43,7 +44,7 @@
           ]
         },
         "north": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -52,7 +53,7 @@
           ]
         },
         "south": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -61,7 +62,7 @@
           ]
         },
         "west": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -70,7 +71,7 @@
           ]
         },
         "east": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -111,7 +112,7 @@
           ]
         },
         "north": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -120,7 +121,7 @@
           ]
         },
         "south": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -129,7 +130,7 @@
           ]
         },
         "west": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -138,7 +139,7 @@
           ]
         },
         "east": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -179,7 +180,7 @@
           ]
         },
         "north": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -188,7 +189,7 @@
           ]
         },
         "south": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -197,7 +198,7 @@
           ]
         },
         "west": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,
@@ -206,7 +207,7 @@
           ]
         },
         "east": {
-          "texture": "#aged",
+          "texture": "#foot",
           "uv": [
             0,
             0,

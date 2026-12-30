@@ -20,11 +20,12 @@ public final class WindChimeClient {
         if (sound == null || !CHIME.equals(sound.getLocation())) return;
         long now = Util.getMillis();
         boolean breeze = sound.getSource() == SoundSource.AMBIENT;
-        if (now < nextStrike || breeze && now < nextBreeze) {
+        if (now < (breeze ? nextBreeze : nextStrike)) {
             event.setSound(null);
             return;
         }
-        nextStrike = now + (breeze ? 250 : 950);
+        // A random ambient sound must never silence the player's first deliberate click.
+        if (!breeze) nextStrike = now + 950;
         nextBreeze = now + 6000;
     }
 }
