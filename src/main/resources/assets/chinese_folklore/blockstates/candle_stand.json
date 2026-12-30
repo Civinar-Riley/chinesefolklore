@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "facing=north,on_table=false,stage=0": {
+      "model": "chinese_folklore:block/candle_stand",
+      "y": 0
+    },
+    "facing=east,on_table=false,stage=0": {
+      "model": "chinese_folklore:block/candle_stand",
+      "y": 90
+    },
+    "facing=south,on_table=false,stage=0": {
+      "model": "chinese_folklore:block/candle_stand",
+      "y": 180
+    },
+    "facing=west,on_table=false,stage=0": {
+      "model": "chinese_folklore:block/candle_stand",
+      "y": 270
+    },
+    "facing=north,on_table=false,stage=1": {
+      "model": "chinese_folklore:block/candle_stand_ready",
+      "y": 0
+    },
+    "facing=east,on_table=false,stage=1": {
+      "model": "chinese_folklore:block/candle_stand_ready",
+      "y": 90
+    },
+    "facing=south,on_table=false,stage=1": {
+      "model": "chinese_folklore:block/candle_stand_ready",
+      "y": 180
+    },
+    "facing=west,on_table=false,stage=1": {
+      "model": "chinese_folklore:block/candle_stand_ready",
+      "y": 270
+    },
+    "facing=north,on_table=false,stage=2": {
+      "model": "chinese_folklore:block/candle_stand_lit",
+      "y": 0
+    },
+    "facing=east,on_table=false,stage=2": {
+      "model": "chinese_folklore:block/candle_stand_lit",
+      "y": 90
+    },
+    "facing=south,on_table=false,stage=2": {
+      "model": "chinese_folklore:block/candle_stand_lit",
+      "y": 180
+    },
+    "facing=west,on_table=false,stage=2": {
+      "model": "chinese_folklore:block/candle_stand_lit",
+      "y": 270
+    },
+    "facing=north,on_table=true,stage=0": {
+      "model": "chinese_folklore:block/candle_stand_table",
+      "y": 0
+    },
+    "facing=east,on_table=true,stage=0": {
+      "model": "chinese_folklore:block/candle_stand_table",
+      "y": 90
+    },
+    "facing=south,on_table=true,stage=0": {
+      "model": "chinese_folklore:block/candle_stand_table",
+      "y": 180
+    },
+    "facing=west,on_table=true,stage=0": {
+      "model": "chinese_folklore:block/candle_stand_table",
+      "y": 270
+    },
+    "facing=north,on_table=true,stage=1": {
+      "model": "chinese_folklore:block/candle_stand_table_ready",
+      "y": 0
+    },
+    "facing=east,on_table=true,stage=1": {
+      "model": "chinese_folklore:block/candle_stand_table_ready",
+      "y": 90
+    },
+    "facing=south,on_table=true,stage=1": {
+      "model": "chinese_folklore:block/candle_stand_table_ready",
+      "y": 180
+    },
+    "facing=west,on_table=true,stage=1": {
+      "model": "chinese_folklore:block/candle_stand_table_ready",
+      "y": 270
+    },
+    "facing=north,on_table=true,stage=2": {
+      "model": "chinese_folklore:block/candle_stand_table_lit",
+      "y": 0
+    },
+    "facing=east,on_table=true,stage=2": {
+      "model": "chinese_folklore:block/candle_stand_table_lit",
+      "y": 90
+    },
+    "facing=south,on_table=true,stage=2": {
+      "model": "chinese_folklore:block/candle_stand_table_lit",
+      "y": 180
+    },
+    "facing=west,on_table=true,stage=2": {
+      "model": "chinese_folklore:block/candle_stand_table_lit",
+      "y": 270
+    }
+  }
+}

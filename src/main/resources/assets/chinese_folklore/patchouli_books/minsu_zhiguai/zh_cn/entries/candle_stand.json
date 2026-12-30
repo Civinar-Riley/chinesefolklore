@@ -1,0 +1,28 @@
+{
+  "name": "烛台与牌位",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:candle_stand",
+  "sortnum": 38,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "一台一烛",
+      "text": "一个铜块上下各放一枚铜锭，可做一对烛台。每台插一支用红绳缠好的红烛，用打火石或火焰弹点亮。空手右键熄灭，再点一次取回。$(br2)两支点燃的红烛可用于驱除、超度或中元祭祀。放在地上的红烛也算。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:candle_stand",
+      "recipe2": "chinese_folklore:ritual_candle"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "案前追思",
+      "text": "普通牌位刻有「先祖」二字，可用黑色染料和木板制作。「魂归故里」牌位只在中元祭祀成功后获得。$(br2)烛台和普通牌位可放在坚实平面上。要安放到方桌、石桌或长案上，先清空那一侧，再潜行右键桌面。供桌请留给仪式。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:memorial_tablet",
+      "recipe2": "chinese_folklore:offering_plate"
+    }
+  ]
+}

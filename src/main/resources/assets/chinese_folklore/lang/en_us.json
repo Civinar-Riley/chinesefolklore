@@ -776,5 +776,7 @@
   "block.chinese_folklore.table_censer": "Table Censer",
   "subtitles.chinese_folklore.bronze_bell": "Bronze bell tolls",
   "subtitles.chinese_folklore.wooden_fish": "Wooden fish knocks",
-  "subtitles.chinese_folklore.wind_chime": "Wind chime tinkles"
+  "subtitles.chinese_folklore.wind_chime": "Wind chime tinkles",
+  "block.chinese_folklore.candle_stand": "Candle Stand",
+  "block.chinese_folklore.memorial_tablet": "Memorial Tablet"
 }

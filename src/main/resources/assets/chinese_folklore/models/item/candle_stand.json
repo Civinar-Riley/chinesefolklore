@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/candle_stand",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        207,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.97,
+        0.97,
+        0.97
+      ]
+    }
+  }
+}

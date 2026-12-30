@@ -624,3 +624,6 @@ pottery.generate()
 
 import garden_decor
 garden_decor.generate()
+
+import candle_stand
+candle_stand.generate()

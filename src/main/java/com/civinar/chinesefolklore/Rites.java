@@ -10,6 +10,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.registries.*;
 
 final class Rites {
@@ -27,6 +28,11 @@ final class Rites {
     static final Supplier<BlockEntityType<Offerings>> OFFERINGS = ENTITIES.register("offerings", () -> BlockEntityType.Builder.of(
             Offerings::new, PEACH_BENCH.get(), DARK_BENCH.get(), PEACH_ALTAR.get(), DARK_ALTAR.get()).build(null));
     static final Supplier<MenuType<RitualMenu>> MENU = Fuzhou.MENUS.register("altar", () -> new MenuType<>(RitualMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    static int litCandles(BlockState state) {
+        if (state.is(CANDLE.get()) && state.getValue(CandleBlock.LIT)) return state.getValue(CandleBlock.CANDLES);
+        return state.is(CandleStand.STAND.get()) && state.getValue(CandleStand.STAGE) == CandleStand.LIT ? 1 : 0;
+    }
 
     static void register() {
         OfferingTable.register();

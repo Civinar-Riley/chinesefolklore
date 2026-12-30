@@ -776,5 +776,7 @@
   "block.chinese_folklore.table_censer": "桌面香炉",
   "subtitles.chinese_folklore.bronze_bell": "铜钟鸣响",
   "subtitles.chinese_folklore.wooden_fish": "木鱼轻叩",
-  "subtitles.chinese_folklore.wind_chime": "风铃轻响"
+  "subtitles.chinese_folklore.wind_chime": "风铃轻响",
+  "block.chinese_folklore.candle_stand": "烛台",
+  "block.chinese_folklore.memorial_tablet": "普通牌位"
 }

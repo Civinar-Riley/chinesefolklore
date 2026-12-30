@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,on_table=false": {
+      "model": "chinese_folklore:block/memorial_tablet",
+      "y": 0
+    },
+    "facing=east,on_table=false": {
+      "model": "chinese_folklore:block/memorial_tablet",
+      "y": 90
+    },
+    "facing=south,on_table=false": {
+      "model": "chinese_folklore:block/memorial_tablet",
+      "y": 180
+    },
+    "facing=west,on_table=false": {
+      "model": "chinese_folklore:block/memorial_tablet",
+      "y": 270
+    },
+    "facing=north,on_table=true": {
+      "model": "chinese_folklore:block/memorial_tablet_table",
+      "y": 0
+    },
+    "facing=east,on_table=true": {
+      "model": "chinese_folklore:block/memorial_tablet_table",
+      "y": 90
+    },
+    "facing=south,on_table=true": {
+      "model": "chinese_folklore:block/memorial_tablet_table",
+      "y": 180
+    },
+    "facing=west,on_table=true": {
+      "model": "chinese_folklore:block/memorial_tablet_table",
+      "y": 270
+    }
+  }
+}

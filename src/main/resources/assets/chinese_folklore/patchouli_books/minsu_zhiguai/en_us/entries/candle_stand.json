@@ -1,0 +1,28 @@
+{
+  "name": "Candles and Tablets",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:candle_stand",
+  "sortnum": 38,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "A Single Candle",
+      "text": "Fit one ritual candle per stand. Light it with flint and steel or a fire charge. Use an empty hand to snuff it, then take it back.$(br2)Two lit candles count for rites and Zhongyuan, on stands or on the ground."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:candle_stand",
+      "recipe2": "chinese_folklore:ritual_candle"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "In Remembrance",
+      "text": "Craft an ancestral tablet with planks and black dye. The Zhongyuan tablet is a festival reward.$(br2)Set these pieces on solid ground or sneak to place them on an empty table or one free end of a long table. Keep altars clear."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:memorial_tablet",
+      "recipe2": "chinese_folklore:offering_plate"
+    }
+  ]
+}

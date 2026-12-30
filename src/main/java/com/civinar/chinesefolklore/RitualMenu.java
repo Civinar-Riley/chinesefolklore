@@ -11,7 +11,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.*;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.phys.AABB;
 
 /** The open menu owns the countdown. Closing it releases the table without paying. */
@@ -143,7 +142,7 @@ final class RitualMenu extends AbstractContainerMenu {
                     if (plate==null) plate=dish;
                 }
             }
-            if (s.is(CANDLE.get()) && s.getValue(CandleBlock.LIT)) candles+=s.getValue(CandleBlock.CANDLES);
+            candles += Rites.litCandles(s);
             if (s.getBlock() instanceof IncenseBlock && world.getBlockEntity(at) instanceof IncenseEntity burner
                     && world.mayInteract(viewer,at)) {
                 int lit=burner.available(world,rite()==Rite.PRAYER);

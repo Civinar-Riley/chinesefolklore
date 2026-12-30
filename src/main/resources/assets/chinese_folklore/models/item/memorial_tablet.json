@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/memorial_tablet",
+  "display": {
+    "gui": {
+      "rotation": [
+        14,
+        198,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    }
+  }
+}

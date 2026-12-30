@@ -72,7 +72,7 @@ public final class GhostFestival extends SavedData {
                 if(at.distSqr(site)<=144 && water(w,at))surfaces.add(at.immutable());
                 if(at.distSqr(site)<=144 && s.is(HouseholdLights.WHITE.get()) && PeachLantern.isLit(s))white++;
                 if(Math.abs(at.getX()-site.getX())<=3 && Math.abs(at.getZ()-site.getZ())<=3 && Math.abs(at.getY()-site.getY())<=2) {
-                    if(s.is(Rites.CANDLE.get()) && s.getValue(CandleBlock.LIT))candles+=s.getValue(CandleBlock.CANDLES);
+                    candles += Rites.litCandles(s);
                     if(w.getBlockEntity(at) instanceof OfferingPlate.Contents dish && w.mayInteract(who,at)) {
                         dishes.add(dish);if(dish.food().is(Economy.RICE_BOWL.get()))rice+=dish.portions();
                     }

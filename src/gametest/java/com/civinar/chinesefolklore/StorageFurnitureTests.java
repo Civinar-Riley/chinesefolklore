@@ -210,9 +210,24 @@ public class StorageFurnitureTests {
         for(int i=0;i<4;i++)h.assertTrue(h.getLevel().isEmptyBlock(section(pos,s,i)),"deferred section remained");drops.forEach(Entity::discard);h.succeed();
     }
     @GameTest(template="empty") public static void pendingSectionBrokenBeforeCleanupDoesNotDuplicate(GameTestHelper h) {
-        var s=place(h,0,Direction.NORTH);var c=contents(h);var pos=h.absolutePos(P);c.setItem(0,new ItemStack(Items.DIAMOND,13));PendingStorageRemoval.keep(h.getLevel(),pos,s);h.getLevel().destroyBlock(pos,true);
-        var data=h.getLevel().getDataStorage().get(PendingStorageRemoval.FACTORY,PendingStorageRemoval.KEY);data.retry(h.getLevel());
-        var drops=h.getLevel().getEntitiesOfClass(ItemEntity.class,new AABB(pos).inflate(4));h.assertTrue(drops.size()==1 && drops.getFirst().getItem().is(Items.DIAMOND) && drops.getFirst().getItem().getCount()==13,"pending break gave second furniture or wrong inventory");drops.forEach(Entity::discard);h.succeed();
+        var w=h.getLevel();var pos=h.absolutePos(P);
+        for (int amount : new int[]{13,64}) {
+            var s=place(h,0,Direction.NORTH);
+            contents(h).setItem(0,new ItemStack(Items.DIAMOND,amount));
+            PendingStorageRemoval.keep(w,pos,s);
+            w.destroyBlock(pos,true);
+            var data=w.getDataStorage().get(PendingStorageRemoval.FACTORY,PendingStorageRemoval.KEY);
+            data.retry(w);
+            var drops=w.getEntitiesOfClass(ItemEntity.class,new AABB(pos).inflate(4));
+            // Containers.dropItemStack splits a stack into random batches of 10–30 items.
+            h.assertTrue(drops.stream().allMatch(e->e.getItem().is(Items.DIAMOND))
+                    && drops.stream().mapToInt(e->e.getItem().getCount()).sum()==amount,
+                    "pending break expected only "+amount+" diamonds, got "+drops.stream().map(ItemEntity::getItem).toList());
+            h.assertFalse(data.contains(pos,s),"pending marker survived cleanup");
+            for(int i=0;i<4;i++)h.assertTrue(w.isEmptyBlock(section(pos,s,i)),"cabinet section remained "+i);
+            drops.forEach(Entity::discard);
+        }
+        h.succeed();
     }
     @GameTest(template="empty") public static void deferredCleanupKeepsUnrelatedReplacement(GameTestHelper h) {
         var s=place(h,2,Direction.NORTH);var pos=h.absolutePos(P);PendingStorageRemoval.keep(h.getLevel(),pos,s);h.getLevel().removeBlock(pos,false);h.setBlock(P,Blocks.DIAMOND_BLOCK);
