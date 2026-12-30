@@ -765,5 +765,8 @@
   "block.chinese_folklore.stone_stool": "石凳",
   "item.chinese_folklore.stone_lion_set": "石狮子套件",
   "courtyard.chinese_folklore.kit_contents": "右键拆出左、右石狮各一尊",
-  "courtyard.chinese_folklore.kit_full": "背包装不下两尊石狮，套件保持完整"
+  "courtyard.chinese_folklore.kit_full": "背包装不下两尊石狮，套件保持完整",
+  "block.chinese_folklore.water_jar": "水缸",
+  "block.chinese_folklore.large_flower_pot": "大型花盆",
+  "pottery.chinese_folklore.water_level": "缸中存水 %s / 3 瓶"
 }

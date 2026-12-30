@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "water": "chinese_folklore:block/pottery_water",
+    "particle": "chinese_folklore:block/pottery_water"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        5.75,
+        2
+      ],
+      "to": [
+        14,
+        6,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#water",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

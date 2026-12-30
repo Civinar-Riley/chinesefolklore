@@ -618,3 +618,6 @@ wall_decor.generate()
 
 import courtyard
 courtyard.generate()
+
+import pottery
+pottery.generate()

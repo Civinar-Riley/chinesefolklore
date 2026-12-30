@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/water_jar",
+  "display": {
+    "gui": {
+      "rotation": [
+        31,
+        211,
+        0
+      ],
+      "translation": [
+        0,
+        0.6,
+        0
+      ],
+      "scale": [
+        0.69,
+        0.69,
+        0.69
+      ]
+    }
+  }
+}

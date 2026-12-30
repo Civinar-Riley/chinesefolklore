@@ -765,5 +765,8 @@
   "block.chinese_folklore.stone_stool": "Stone Stool",
   "item.chinese_folklore.stone_lion_set": "Guardian Lion Pair",
   "courtyard.chinese_folklore.kit_contents": "Use to unpack one lion with a ball and one with a cub.",
-  "courtyard.chinese_folklore.kit_full": "Make room for both lions. The pair is still packed."
+  "courtyard.chinese_folklore.kit_full": "Make room for both lions. The pair is still packed.",
+  "block.chinese_folklore.water_jar": "Water Jar",
+  "block.chinese_folklore.large_flower_pot": "Large Flower Pot",
+  "pottery.chinese_folklore.water_level": "Water in jar: %s / 3 bottles"
 }

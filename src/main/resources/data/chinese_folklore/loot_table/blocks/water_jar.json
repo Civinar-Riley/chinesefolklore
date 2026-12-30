@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "chinese_folklore:water_jar"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "function": "minecraft:copy_state",
+      "block": "chinese_folklore:water_jar",
+      "properties": [
+        "level"
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "chinese_folklore:water_jar",
+          "properties": {
+            "level": {
+              "min": "1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "function": "minecraft:explosion_decay"
+    }
+  ]
+}

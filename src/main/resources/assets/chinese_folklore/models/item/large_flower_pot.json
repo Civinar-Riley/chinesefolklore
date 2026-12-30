@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/large_flower_pot",
+  "display": {
+    "gui": {
+      "rotation": [
+        31,
+        211,
+        0
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.77,
+        0.77,
+        0.77
+      ]
+    }
+  }
+}

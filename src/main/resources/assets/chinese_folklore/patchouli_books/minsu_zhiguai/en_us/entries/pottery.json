@@ -1,0 +1,18 @@
+{
+  "name": "Garden Pottery",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:water_jar",
+  "sortnum": 36,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Garden Pottery",
+      "text": "Set both on solid ground.$(br2)A jar holds one bucket or three bottles. Use a bucket only on a full or empty jar. Use bottles for smaller amounts. Mine the jar to move it with its water.$(br2)Plant bamboo, a peach sapling or a flower. It stays small. Use an empty hand to take it out."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:water_jar",
+      "recipe2": "chinese_folklore:large_flower_pot"
+    }
+  ]
+}

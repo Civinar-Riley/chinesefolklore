@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "b b",
+    "b b",
+    "bbb"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:brick"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:water_jar",
+    "count": 1
+  }
+}

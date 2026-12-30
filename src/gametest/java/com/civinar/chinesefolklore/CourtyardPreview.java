@@ -43,7 +43,7 @@ final class CourtyardPreview {
     private static void view(ServerPlayer p,double x,double y,double z,float yaw,float pitch) {
         p.connection.teleport(base.getX()+.5+x,base.getY()+y,base.getZ()+.5+z,yaw,pitch);
     }
-    private static void setup(ServerPlayer p) {
+    static BlockPos garden(ServerPlayer p) {
         base=new BlockPos(p.getBlockX(),-59,p.getBlockZ());var w=p.serverLevel();w.setDayTime(3000);w.setWeatherParameters(20000,0,false,false);
         p.setGameMode(GameType.SURVIVAL);p.getAbilities().mayfly=true;p.getAbilities().invulnerable=true;p.getAbilities().flying=true;p.onUpdateAbilities();
         for(int x=-14;x<=14;x++)for(int z=-5;z<=16;z++) {
@@ -94,6 +94,10 @@ final class CourtyardPreview {
         for(var dir:Direction.Plane.HORIZONTAL)w.setBlock(table().relative(dir),STOOL.get().defaultBlockState().setValue(HORIZONTAL_FACING,dir.getOpposite()),3);
         var contents=(DisplayTable.Contents)w.getBlockEntity(table());
         contents.items.set(1,new ItemStack(Economy.RICE_BOWL.get()));contents.items.set(2,new ItemStack(Items.APPLE));contents.items.set(3,new ItemStack(Items.CAKE));contents.sync();
+        return base;
+    }
+    private static void setup(ServerPlayer p) {
+        garden(p);
         p.getInventory().clearContent();p.setItemInHand(MAIN_HAND,new ItemStack(SET.get()));view(p,0,.1,3.4,180,7);
     }
     private static void click(Minecraft mc,BlockPos pos,double u,double y,double v) {

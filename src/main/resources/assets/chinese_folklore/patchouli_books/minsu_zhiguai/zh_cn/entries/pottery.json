@@ -1,0 +1,18 @@
+{
+  "name": "水缸与花盆",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:water_jar",
+  "sortnum": 36,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "水缸与花盆",
+      "text": "用红砖砌成凹字形。七块做水缸，五块做大型花盆。放在坚实的地面上。$(br2)一缸盛一桶水，分三瓶。空缸可倒入一桶，满缸可取走一桶。水量不足一桶时，用水瓶添水或拿玻璃瓶取水。用镐采回水缸，余水会留在缸里。$(br2)手持竹子、桃木树苗或花卉右键栽入，空手右键取回。每盆一株，盆中植物不会长大。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:water_jar",
+      "recipe2": "chinese_folklore:large_flower_pot"
+    }
+  ]
+}

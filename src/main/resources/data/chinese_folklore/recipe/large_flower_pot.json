@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "b b",
+    "bbb"
+  ],
+  "key": {
+    "b": {
+      "item": "minecraft:brick"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:large_flower_pot",
+    "count": 1
+  }
+}

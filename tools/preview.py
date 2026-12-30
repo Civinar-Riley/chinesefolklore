@@ -48,8 +48,8 @@ def faces(model):
             yield points,props.get('uv',uv),texture(data['textures'][props['texture'][1:]])
 
 
-def render(model, yaw=31, pitch=23):
-    layers=[model]
+def render(model, yaw=31, pitch=23, *, extra_layers=()):
+    layers=[model, *extra_layers]
     if model.endswith('_ding'):
         layers.append(model+'_ash')
         for i in range(1,4 if model.startswith('round') else 5):
