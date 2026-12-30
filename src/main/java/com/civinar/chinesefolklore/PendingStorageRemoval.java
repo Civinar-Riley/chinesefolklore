@@ -54,7 +54,9 @@ public final class PendingStorageRemoval extends SavedData {
         root.putInt("Version",1);var list=new ListTag();
         for(var parts:waiting.values())for(var entry:parts.entrySet()) {
             var s=entry.getValue();var tag=new CompoundTag();tag.putLong("Pos",entry.getKey().asLong());tag.putString("Block",BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
-            tag.putString("Facing",s.getValue(StorageFurniture.FACE).getName());tag.putInt("Part",s.getBlock() instanceof CanopyBed?s.getValue(CanopyBed.PART):s.getValue(StorageFurniture.PART));list.add(tag);
+            tag.putString("Facing",s.getValue(StorageFurniture.FACE).getName());
+            int part=s.getBlock() instanceof CanopyBed?s.getValue(CanopyBed.PART):s.getBlock() instanceof OfferingTable?s.getValue(OfferingTable.PART):s.getValue(StorageFurniture.PART);
+            tag.putInt("Part",part);list.add(tag);
         }root.put("Pending",list);return root;
     }
     static PendingStorageRemoval load(CompoundTag root,HolderLookup.Provider r) {
@@ -65,6 +67,7 @@ public final class PendingStorageRemoval extends SavedData {
             var b=BuiltInRegistries.BLOCK.get(key);
             if(b instanceof StorageFurniture && part<4)data.keep(BlockPos.of(tag.getLong("Pos")),b.defaultBlockState().setValue(StorageFurniture.FACE,facing).setValue(StorageFurniture.PART,part));
             else if(b instanceof CanopyBed && part<18)data.keep(BlockPos.of(tag.getLong("Pos")),b.defaultBlockState().setValue(CanopyBed.FACE,facing).setValue(CanopyBed.PART,part));
+            else if(b instanceof OfferingTable table && part<3 && (table.altar || part>0))data.keep(BlockPos.of(tag.getLong("Pos")),b.defaultBlockState().setValue(OfferingTable.FACE,facing).setValue(OfferingTable.PART,part));
         }return data;
     }
 }

@@ -1,0 +1,28 @@
+{
+  "name": "Long Display Tables",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peach_long_table",
+  "sortnum": 33,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Long Display Tables",
+      "text": "Peachwood and dark oak long tables span two blocks. Each half has three display positions, six in total. Use to place one item; use an empty hand to retrieve the selected position. Occupied places are never replaced.$(br2)Sneak-use an existing display with a non-talisman item to turn it 45 degrees at no cost. All players share the six positions. Durability, enchantments, names and consecration persist."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_long_table",
+      "recipe2": "chinese_folklore:dark_oak_long_table"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "From Table to Altar",
+      "text": "Placement checks both blocks and their floor supports before consuming an item. Breaking either half or support returns one table and all six displays once. Unloaded sections are cleaned when their chunks return; distant chunks are never forced to load.$(br2)Craft an empty table with two matching planks and one red carpet to make an altar. Tables carrying inventory data cannot be ingredients. Rituals use the altar and its existing controls."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_altar",
+      "recipe2": "chinese_folklore:dark_oak_altar"
+    }
+  ]
+}

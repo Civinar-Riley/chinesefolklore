@@ -29,6 +29,7 @@ final class Rites {
     static final Supplier<MenuType<RitualMenu>> MENU = Fuzhou.MENUS.register("altar", () -> new MenuType<>(RitualMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
     static void register() {
+        OfferingTable.register();
         Escort.register();
         CorpsePoison.register();
         Prayer.register();

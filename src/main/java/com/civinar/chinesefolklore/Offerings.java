@@ -29,7 +29,7 @@ final class Offerings extends BlockEntity {
         items.clear(); ContainerHelper.loadAllItems(tag,items,registries);
         var angles=tag.getByteArray("Angles");
         for(int i=0;i<3;i++)donors[i]=tag.hasUUID("Donor"+i)?tag.getUUID("Donor"+i):null;
-        if (angles.length==3) System.arraycopy(angles,0,rotation,0,3);
+        for(int i=0;i<3;i++)rotation[i]=(byte)(i<angles.length?Math.floorMod(angles[i],8):0);
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return saveWithoutMetadata(registries); }

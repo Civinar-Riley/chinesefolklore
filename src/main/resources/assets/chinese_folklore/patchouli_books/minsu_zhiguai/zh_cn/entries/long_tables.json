@@ -1,0 +1,28 @@
+{
+  "name": "长案陈设",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peach_long_table",
+  "sortnum": 33,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "长案陈设",
+      "text": "桃木与深色橡木长案横跨两格，每半边从左至右各有三个陈设位置，共展示六件物品。普通右键放入一件，空手右键取回所指位置；已有陈设不会被覆盖。$(br2)持非符箓物品潜行右键已有陈设，每次旋转45度，不消耗手中物品。六个位置向所有玩家共享，耐久、附魔、名称与开光状态保留。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_long_table",
+      "recipe2": "chinese_folklore:dark_oak_long_table"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "从长案到供桌",
+      "text": "放置前检查两格空间与各自的地面承托，空间不足不消耗物品。拆任一半或撤去一侧承托时，只回收一件长案，六件陈设各返还一次。跨区块未加载的部分会在重载后清理，不强行加载远处区块。$(br2)空长案加同材质木板两块、红色地毯一块，在工作台任意排列可升级为供桌。带库存数据的长案不能用作材料。长案本身不举行仪式，供桌仍沿用原有法坛操作。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_altar",
+      "recipe2": "chinese_folklore:dark_oak_altar"
+    }
+  ]
+}

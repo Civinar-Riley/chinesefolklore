@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "chinese_folklore:empty_storage_crafting",
   "result": {
     "id": "chinese_folklore:peach_altar",
     "count": 1
