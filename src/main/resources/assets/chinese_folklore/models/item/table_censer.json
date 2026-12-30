@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/table_censer",
+  "display": {
+    "gui": {
+      "rotation": [
+        26,
+        207,
+        0
+      ],
+      "translation": [
+        0,
+        3.2,
+        0
+      ],
+      "scale": [
+        0.88,
+        0.88,
+        0.88
+      ]
+    }
+  }
+}

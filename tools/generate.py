@@ -621,3 +621,6 @@ courtyard.generate()
 
 import pottery
 pottery.generate()
+
+import garden_decor
+garden_decor.generate()

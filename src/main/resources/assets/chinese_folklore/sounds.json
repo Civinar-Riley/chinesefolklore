@@ -94,5 +94,23 @@
     "sounds": [
       "chinese_folklore:bronze_gong"
     ]
+  },
+  "bronze_bell": {
+    "subtitle": "subtitles.chinese_folklore.bronze_bell",
+    "sounds": [
+      "chinese_folklore:bronze_bell"
+    ]
+  },
+  "wooden_fish": {
+    "subtitle": "subtitles.chinese_folklore.wooden_fish",
+    "sounds": [
+      "chinese_folklore:wooden_fish"
+    ]
+  },
+  "wind_chime": {
+    "subtitle": "subtitles.chinese_folklore.wind_chime",
+    "sounds": [
+      "chinese_folklore:wind_chime"
+    ]
   }
 }

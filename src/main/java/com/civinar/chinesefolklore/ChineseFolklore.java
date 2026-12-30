@@ -161,6 +161,7 @@ public final class ChineseFolklore {
         WallDecor.register(bus);
         Courtyard.register();
         Pottery.register();
+        GardenDecor.register();
         WanderingGhost.register(bus);
         PaperDoll.register(bus);
         CorpseKing.register(bus);

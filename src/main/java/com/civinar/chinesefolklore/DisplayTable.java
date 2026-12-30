@@ -69,6 +69,7 @@ final class DisplayTable extends Block implements EntityBlock {
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState s,Level w,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit) {
         if(p.isSpectator() || !w.mayInteract(p,pos) || !(w.getBlockEntity(pos) instanceof Contents table))return ItemInteractionResult.FAIL;
+        if (GardenDecor.coversTable(w, pos)) return ItemInteractionResult.FAIL;
         int i=slot(pos,s,hit.getLocation());var old=table.items.get(i);
         if(!held.isEmpty() && !(p.isShiftKeyDown() && !(held.getItem() instanceof Talisman)) && !old.isEmpty())return ItemInteractionResult.FAIL;
         if(!w.isClientSide) {

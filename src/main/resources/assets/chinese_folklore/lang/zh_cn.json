@@ -768,5 +768,13 @@
   "courtyard.chinese_folklore.kit_full": "背包装不下两尊石狮，套件保持完整",
   "block.chinese_folklore.water_jar": "水缸",
   "block.chinese_folklore.large_flower_pot": "大型花盆",
-  "pottery.chinese_folklore.water_level": "缸中存水 %s / 3 瓶"
+  "pottery.chinese_folklore.water_level": "缸中存水 %s / 3 瓶",
+  "block.chinese_folklore.bamboo_blind": "竹帘",
+  "block.chinese_folklore.bronze_bell": "铜钟",
+  "block.chinese_folklore.wooden_fish": "木鱼",
+  "block.chinese_folklore.wind_chime": "风铃",
+  "block.chinese_folklore.table_censer": "桌面香炉",
+  "subtitles.chinese_folklore.bronze_bell": "铜钟鸣响",
+  "subtitles.chinese_folklore.wooden_fish": "木鱼轻叩",
+  "subtitles.chinese_folklore.wind_chime": "风铃轻响"
 }

@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/wooden_fish",
+  "display": {
+    "gui": {
+      "rotation": [
+        27,
+        203,
+        0
+      ],
+      "translation": [
+        0,
+        2.4,
+        0
+      ],
+      "scale": [
+        0.86,
+        0.86,
+        0.86
+      ]
+    }
+  }
+}

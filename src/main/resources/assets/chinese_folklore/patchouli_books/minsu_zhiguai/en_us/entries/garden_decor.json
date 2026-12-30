@@ -1,0 +1,37 @@
+{
+  "name": "Garden Furnishings",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:wind_chime",
+  "sortnum": 37,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Under the Eaves",
+      "text": "Hang blinds and chimes beneath a beam. Use an empty hand to roll a blind up. Click the roll to lower it. You can walk through it.$(br2)Chimes sound softly in the breeze. Tap one by hand or with a stick. Nearby chimes share a limit."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:bamboo_blind",
+      "recipe2": "chinese_folklore:wind_chime"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bell and Fish",
+      "text": "Hang a bell or put a wooden fish on solid ground. Tap by hand or with a stick. The New Year event still needs a gong.$(br2)Sneak-use the fish or censer on an empty square table or a free half of a long table. Normal use only displays it."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:bronze_bell",
+      "recipe2": "chinese_folklore:wooden_fish"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "A Stick of Incense",
+      "text": "Insert one stick. Use flint and steel or lit incense. After ten minutes, collect the ash empty-handed. Unlit sticks can be retrieved. Burning sticks are lost if broken.$(br2)No ward or aura. Rituals require a bronze ding."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:table_censer"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "檐下与案头",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:wind_chime",
+  "sortnum": 37,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "帘下听风",
+      "text": "把竹帘和风铃挂在梁下。每次可做两幅竹帘。空手右键帘面卷起，再点上方的卷轴放下。相邻的帘子可独立收放，人能从帘下穿过。$(br2)风铃偶尔随风轻响，也可空手或拿木棍轻敲。成排悬挂时会限制响声频率。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:bamboo_blind",
+      "recipe2": "chinese_folklore:wind_chime"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "钟声与木鱼",
+      "text": "铜钟悬在梁下，木鱼摆在坚实平面上。空手或手持木棍右键敲击。两者都不触发年兽活动，守岁仍要用铜锣。$(br2)想在桌上敲木鱼或点香，潜行右键空方桌、石桌或长案的空半边。普通右键只作陈设。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:bronze_bell",
+      "recipe2": "chinese_folklore:wooden_fish"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "案上一炷香",
+      "text": "香炉可放在坚实平面，也可潜行放到桌上。插入一支香，用打火石或点燃的香引燃。十分钟后空手取灰。未点燃的香可空手取回，燃烧中拆炉会损失这支香。$(br2)桌面香炉只作日常焚香，不提供安神与驱避效果，不能替代仪式用的青铜鼎。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:table_censer"
+    }
+  ]
+}

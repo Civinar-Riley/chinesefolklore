@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,ringing=false": {
+      "model": "chinese_folklore:block/bronze_bell",
+      "y": 0
+    },
+    "facing=east,ringing=false": {
+      "model": "chinese_folklore:block/bronze_bell",
+      "y": 90
+    },
+    "facing=south,ringing=false": {
+      "model": "chinese_folklore:block/bronze_bell",
+      "y": 180
+    },
+    "facing=west,ringing=false": {
+      "model": "chinese_folklore:block/bronze_bell",
+      "y": 270
+    },
+    "facing=north,ringing=true": {
+      "model": "chinese_folklore:block/bronze_bell_struck",
+      "y": 0
+    },
+    "facing=east,ringing=true": {
+      "model": "chinese_folklore:block/bronze_bell_struck",
+      "y": 90
+    },
+    "facing=south,ringing=true": {
+      "model": "chinese_folklore:block/bronze_bell_struck",
+      "y": 180
+    },
+    "facing=west,ringing=true": {
+      "model": "chinese_folklore:block/bronze_bell_struck",
+      "y": 270
+    }
+  }
+}

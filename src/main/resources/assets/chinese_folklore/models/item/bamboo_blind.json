@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/bamboo_blind",
+  "display": {
+    "gui": {
+      "rotation": [
+        12,
+        203,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.83,
+        0.83,
+        0.83
+      ]
+    }
+  }
+}

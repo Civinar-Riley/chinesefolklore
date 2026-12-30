@@ -768,5 +768,13 @@
   "courtyard.chinese_folklore.kit_full": "Make room for both lions. The pair is still packed.",
   "block.chinese_folklore.water_jar": "Water Jar",
   "block.chinese_folklore.large_flower_pot": "Large Flower Pot",
-  "pottery.chinese_folklore.water_level": "Water in jar: %s / 3 bottles"
+  "pottery.chinese_folklore.water_level": "Water in jar: %s / 3 bottles",
+  "block.chinese_folklore.bamboo_blind": "Bamboo Blind",
+  "block.chinese_folklore.bronze_bell": "Bronze Bell",
+  "block.chinese_folklore.wooden_fish": "Wooden Fish",
+  "block.chinese_folklore.wind_chime": "Wind Chime",
+  "block.chinese_folklore.table_censer": "Table Censer",
+  "subtitles.chinese_folklore.bronze_bell": "Bronze bell tolls",
+  "subtitles.chinese_folklore.wooden_fish": "Wooden fish knocks",
+  "subtitles.chinese_folklore.wind_chime": "Wind chime tinkles"
 }

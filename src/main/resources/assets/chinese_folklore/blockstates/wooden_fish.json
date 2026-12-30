@@ -1,0 +1,68 @@
+{
+  "variants": {
+    "facing=north,on_table=false,ringing=false": {
+      "model": "chinese_folklore:block/wooden_fish",
+      "y": 0
+    },
+    "facing=east,on_table=false,ringing=false": {
+      "model": "chinese_folklore:block/wooden_fish",
+      "y": 90
+    },
+    "facing=south,on_table=false,ringing=false": {
+      "model": "chinese_folklore:block/wooden_fish",
+      "y": 180
+    },
+    "facing=west,on_table=false,ringing=false": {
+      "model": "chinese_folklore:block/wooden_fish",
+      "y": 270
+    },
+    "facing=north,on_table=false,ringing=true": {
+      "model": "chinese_folklore:block/wooden_fish_struck",
+      "y": 0
+    },
+    "facing=east,on_table=false,ringing=true": {
+      "model": "chinese_folklore:block/wooden_fish_struck",
+      "y": 90
+    },
+    "facing=south,on_table=false,ringing=true": {
+      "model": "chinese_folklore:block/wooden_fish_struck",
+      "y": 180
+    },
+    "facing=west,on_table=false,ringing=true": {
+      "model": "chinese_folklore:block/wooden_fish_struck",
+      "y": 270
+    },
+    "facing=north,on_table=true,ringing=false": {
+      "model": "chinese_folklore:block/wooden_fish_table",
+      "y": 0
+    },
+    "facing=east,on_table=true,ringing=false": {
+      "model": "chinese_folklore:block/wooden_fish_table",
+      "y": 90
+    },
+    "facing=south,on_table=true,ringing=false": {
+      "model": "chinese_folklore:block/wooden_fish_table",
+      "y": 180
+    },
+    "facing=west,on_table=true,ringing=false": {
+      "model": "chinese_folklore:block/wooden_fish_table",
+      "y": 270
+    },
+    "facing=north,on_table=true,ringing=true": {
+      "model": "chinese_folklore:block/wooden_fish_table_struck",
+      "y": 0
+    },
+    "facing=east,on_table=true,ringing=true": {
+      "model": "chinese_folklore:block/wooden_fish_table_struck",
+      "y": 90
+    },
+    "facing=south,on_table=true,ringing=true": {
+      "model": "chinese_folklore:block/wooden_fish_table_struck",
+      "y": 180
+    },
+    "facing=west,on_table=true,ringing=true": {
+      "model": "chinese_folklore:block/wooden_fish_table_struck",
+      "y": 270
+    }
+  }
+}

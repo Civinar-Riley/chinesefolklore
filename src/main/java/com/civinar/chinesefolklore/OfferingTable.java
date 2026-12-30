@@ -115,7 +115,7 @@ final class OfferingTable extends Block implements EntityBlock {
         }
     }
     @Override protected ItemInteractionResult useItemOn(ItemStack held,BlockState state,Level world,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit) {
-        if (!permitted(world,pos,state,p)) return ItemInteractionResult.FAIL;
+        if (!permitted(world,pos,state,p) || !altar && GardenDecor.coversTable(world, pos)) return ItemInteractionResult.FAIL;
         int slot=slot(pos,state,hit.getLocation());
         var current=(Offerings)world.getBlockEntity(pos);
         boolean rotate=p.isShiftKeyDown() && !held.isEmpty() && !(held.getItem() instanceof Talisman);
