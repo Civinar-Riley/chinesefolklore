@@ -8,7 +8,7 @@ from math import cos, pi, sin
 from pathlib import Path
 from random import Random
 
-from PIL import Image, ImageDraw, ImageChops
+from PIL import Image, ImageDraw, ImageChops, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/main/resources/assets/chinese_folklore'
@@ -194,32 +194,137 @@ def masks():
             yield m
 
 
-def carving(kind, mask):
+def stone_edge(mask, x, y, size):
+    """Nearest exposed border, including the notch around a missing diagonal."""
+    dist = (y, size-1-x, size-1-y, x)
+    edges = [(v,k) for k,v in enumerate(dist) if not mask & (1<<k)]
+    for i in range(4):
+        j = (i+1)%4
+        if mask & (1<<i) and mask & (1<<j) and not mask & (16<<i):
+            edges.append((max(dist[i],dist[j]), i if dist[i]>dist[j] else j))
+    return min(edges, default=(size,0))
+
+
+CLOUD_SIZE = 64
+CLOUD_PAD = 3  # the cast shadow extends two texels past a one-texel cut
+
+
+def cloud_relief(mask):
+    """Ruyi scrolls on an oversize stencil so shadows can cross the four joins."""
+    pad, scale = CLOUD_PAD, 6
+    size = CLOUD_SIZE + 2*pad
+    path = Image.new('L', (size*scale, size*scale))
+    pen = ImageDraw.Draw(path)
+
+    def ribbon(start, *curves, offset=(0, 0)):
+        # Cubic control points, endpoint and taper radius, in final texels.
+        x0, y0, r0 = start
+        for a, b, c, d, x1, y1, r1 in curves:
+            for i in range(61):
+                t = i/60
+                u = 1-t
+                x = pad + offset[0] + u**3*x0 + 3*u*u*t*a + 3*u*t*t*c + t**3*x1
+                y = pad + offset[1] + u**3*y0 + 3*u*u*t*b + 3*u*t*t*d + t**3*y1
+                r = r0*u + r1*t
+                pen.ellipse(tuple(round(v*scale) for v in (x-r, y-r, x+r, y+r)), 255)
+            x0, y0, r0 = x1, y1, r1
+
+    # Crown, paired curls, and two fine trails under the main sweep.
+    ribbon((18.7,24.4,2.25), (17.7,16.5,24,11.2,31,11.8,2.85), (44,12.7,45,30,33,30.4,2.8),
+           (25,30.5,23,23.7,27.5,20.6,2.15), (31.5,18.2,35.6,21.5,32,24.6,1.3))
+    ribbon((18.9,24.4,2.25), (10,22.3,8.6,38.6,17.5,38.6,2.65), (26.2,38.6,24.7,28,18.5,29.6,1.6),
+           (16.1,30.5,16.5,33.4,18.8,33.6,.82))
+    ribbon((40.8,23.4,2.2), (48.5,18.2,56.2,25.5,51.2,33,2.6), (47,39,38.6,35.3,42.6,29.1,1.85),
+           (44.6,27,48.7,28.1,46.5,31.3,1.15))
+    ribbon((48,35.5,2.4), (33,34,31,41.5,23,44,2.5), (17,46,13,45.2,10,43,.45))
+    ribbon((14.8,50,.38), (27,54.7,32,41.7,44,43,2.25))
+    ribbon((31,53,.45), (39,49,43,48.6,47.8,50.2,1.55), (50.2,51,52,50.6,53,49.8,.45))
+    if not mask & 2:
+        ribbon((44,43,2.25), (49,43.3,51.5,46,54,43,.4))
+    for bit, x in ((2, 0), (8, -64)):
+        if mask & bit:
+            ribbon((44,43,2.25), (53,43.5,55,49.4,64,45.6,1.7),
+                   (70,43,73,42,80,45,1.6), offset=(x,0))
+
+    # Split the small cloud over four stones, or centre it on a narrow vertical run.
+    for bit, y, left, right in ((1,0,128,16), (4,64,64,32)):
+        if not mask & bit:
+            continue
+        centres = [x for x, corner in ((0,left), (64,right)) if mask & corner]
+        for x in centres or [30]:
+            centre = (x, y if centres else y-1)
+            ribbon((21,-3,.4), (10,-2,8,6.5,-5,5.3,1.95), (-14,4,-14,-6,-6,-6,2.05),
+                   (1.8,-6,0,2.7,-5,.5,1.35), (-6,.5,-6,-1,-5,-1.3,.6), offset=centre)
+            ribbon((1,-2,.4), (7,-3,8,-6,16,-5.5,1.2), (17,-5,19,-5,20,-5.7,.5), offset=centre)
+            ribbon((-10,3,1.6), (-15,.5,-18,4,-21,5,.45), offset=centre)
+    # A hard threshold keeps the carved edges pixel sharp at inventory scale.
+    return path.resize((size,size), Image.Resampling.BOX).point(lambda p: 255 if p >= 128 else 0)
+
+
+def cloud_stone(mask):
+    relief = cloud_relief(mask)
+    ink = relief.load()
+    cut = relief.filter(ImageFilter.MaxFilter(3)).load()
+    im = field('62767a', 580, 10, 2).resize((CLOUD_SIZE, CLOUD_SIZE), Image.Resampling.NEAREST)
+    rng = Random(920)
+    draw = ImageDraw.Draw(im)
+    for _ in range(128):
+        x, y = rng.randrange(1,60), rng.randrange(1,63)
+        draw.line((x,y,x+rng.randrange(4),y), tone(im.getpixel((x,y)),rng.choice((-10,-6,7,10))))
+    light = ('40535c','afc1ba','7d9394','4d636a','9caea6','3a4c54','475c64')
+    dark = ('364952','5f747a','758989','4d636a','9fb0a6','3a5056','76898b')
+    for y in range(CLOUD_SIZE):
+        for x in range(CLOUD_SIZE):
+            u, v = x+CLOUD_PAD, y+CLOUD_PAD
+            grain = im.getpixel((x,y))[0] - 98 + rng.randrange(-4,5,2)
+            if ink[u,v]:
+                if not ink[u,v-1]: color = 'c8d4c4'
+                elif not ink[u-1,v]: color = 'aec2bf'
+                elif not ink[u,v+1]: color = '566a71'
+                elif not ink[u+1,v]: color = '6c8487'
+                elif not ink[u-1,v-1]: color = 'a8bbb4'
+                elif not ink[u+1,v+1]: color = '788e8e'
+                elif not ink[u,v-2]: color = 'adbbb1'
+                elif not ink[u,v+2]: color = '839794'
+                else: color = '95a5a3'
+            elif cut[u,v]:
+                color = '33474f' if ink[u-1,v] or ink[u,v-1] else '42565c'
+            elif cut[u-1,v-2]:
+                color = '495d63'
+            else:
+                color = '60747a'
+            edge, side = stone_edge(mask, x, y, CLOUD_SIZE)
+            if edge < len(light):
+                color = (light if side in (0,3) else dark)[edge]
+            # Mitred corners with an inset diamond on the outside of a panel.
+            a,b = min(x,63-x), min(y,63-y)
+            sides = (8 if x<32 else 2) | (1 if y<32 else 4)
+            if a>=4 and b>=4 and a+b<=18 and not mask & sides:
+                color = '7f9393' if a+b<16 else '405459' if a+b<18 else '94a7a1'
+                if a==4 or b==4: color='abbbb2' if a+b<16 else '495f68'
+                dot = abs(a-7)+abs(b-7)
+                if dot <= 3: color='455960'
+                if dot <= 1: color='c0cdbb' if a+b<=14 else '91a4a0'
+            im.putpixel((x,y), tone(color,grain))
+    return im
+
+
+def meander_relief(mask):
     relief = Image.new('L',(N,N)); d=ImageDraw.Draw(relief)
     def line(points, width=2):
         d.line(points,255,width)
-    if kind=='meander_stone_bricks':
-        # Paired angular hooks, joined with an uninterrupted central fret.
-        hook = [(6,24),(6,6),(25,6),(25,25),(11,25),(11,11),(20,11),(20,20),(15,20),(15,16),(17,16)]
-        line(hook)
-        for i,points in enumerate([[(16,0),(16,6)],[(25,15),(31,15)],[(16,25),(16,31)],[(0,15),(6,15)]]):
-            if mask & (1<<i):line(points)
-        if mask&4:line([(6,24),(6,27),(11,27),(11,25)],1)
-    else:
-        # A curling ruyi head, a returning tail and a lower wisp.
-        line([(4,19),(4,16),(6,14),(9,14),(10,15),(10,17),(8,17)])
-        line([(8,14),(8,10),(10,8),(13,8),(15,10),(15,12),(13,13),(12,12)],1)
-        line([(13,8),(15,6),(20,6),(23,9),(23,13),(20,16),(17,16),(16,15),(16,12),(18,10),(20,10),(20,12)],2)
-        line([(23,12),(25,12),(27,14),(27,17),(25,19),(16,19),(13,22),(8,22),(4,19)],2)
-        line([(11,25),(15,25),(18,22),(23,22),(25,23)],1)
-        if mask&8:line([(0,17),(4,17)])
-        if mask&2:line([(27,17),(31,17)])
-        if mask&1:line([(16,0),(16,2),(19,2),(19,5)],1)
-        if mask&4:line([(16,31),(16,28),(14,28),(14,25)],1)
+    # Paired angular hooks, joined with an uninterrupted central fret.
+    hook = [(6,24),(6,6),(25,6),(25,25),(11,25),(11,11),(20,11),(20,20),(15,20),(15,16),(17,16)]
+    line(hook)
+    for i,points in enumerate([[(16,0),(16,6)],[(25,15),(31,15)],[(16,25),(16,31)],[(0,15),(6,15)]]):
+        if mask & (1<<i):line(points)
+    if mask&4:line([(6,24),(6,27),(11,27),(11,25)],1)
     return relief
 
 
 def stone(kind, mask):
+    if kind=='cloud_stone_bricks':
+        return cloud_stone(mask)
     polished=kind=='polished_bluestone'
     im=field('829393' if polished else '75878a', 178 if polished else 857, 7 if polished else 11, 2)
     streaks(im,Random(317),36,6,5 if polished else 8)
@@ -229,7 +334,7 @@ def stone(kind, mask):
         d.line([(15,20),(13,20),(11,21)],'#778b8c')
     match_edges(im)
     if not polished:
-        relief=carving(kind,mask)
+        relief=meander_relief(mask)
         # Chisel a dark recess, then catch light on the raised upper left lip.
         expanded=relief.copy()
         for a,b in [(-1,0),(1,0),(0,1),(0,-1)]:
@@ -242,14 +347,7 @@ def stone(kind, mask):
         im.paste('#b2bfba',mask=hi)
     for y in range(N):
         for x in range(N):
-            dist=(y,N-1-x,N-1-y,x)
-            edges=[(v,k) for k,v in enumerate(dist) if not mask & (1<<k)]
-            for i in range(4):
-                j=(i+1)%4
-                if mask&(1<<i) and mask&(1<<j) and not mask&(16<<i):
-                    edges.append((max(dist[i],dist[j]),i if dist[i]>dist[j] else j))
-            if not edges: continue
-            v,k=min(edges)
+            v,k=stone_edge(mask,x,y,N)
             light = k in (0,3)
             if v==0: im.putpixel((x,y),tone('576e74' if polished else '42535b',6 if light else -4))
             if v==1: im.putpixel((x,y),tone('8b9c9d',23 if light else -25))
@@ -261,9 +359,10 @@ def stone(kind, mask):
 def stone_sheet(name):
     sprites=list(masks())
     assert len(sprites)==47
-    sheet=Image.new('RGB',(8*N,6*N))
+    size = CLOUD_SIZE if name=='cloud_stone_bricks' else N
+    sheet=Image.new('RGB',(8*size,6*size))
     for i,mask in enumerate(sprites+[255]):
-        sheet.paste(stone(name,mask),(i%8*N,i//8*N))
+        sheet.paste(stone(name,mask),(i%8*size,i//8*size))
     return sheet
 
 
@@ -444,7 +543,8 @@ def generate(root=ASSETS):
         write(root/f'blockstates/{name}.json',dict(variants={'':variants}))
     for name in ['polished_bluestone','meander_stone_bricks','cloud_stone_bricks']:
         sheet=stone_sheet(name)
-        save(name,sheet.crop((0,0,N,N)));save('connected/'+name,sheet)
+        save(name,sheet.crop((0,0,sheet.width//8,sheet.height//6)))
+        save('connected/'+name,sheet)
     for bare in [True,False]:
         for end in [True,False]:save(('stripped_' if bare else '')+'peach_log'+('_top' if end else ''),peach_tree(bare,end))
     for wood,base in TIMBER.items():

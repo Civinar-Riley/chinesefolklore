@@ -108,13 +108,10 @@ def draw_textures(t):
             for i in range(55):d.point((rng.randrange(16),rng.choice([2,3,4,7,10,11,12,15])),rng.choice(['#647442','#445634','#84934e']))
         else:d.line([(3,0),(6,5),(4,7),(6,9),(3,15)],'#33373f');d.line([(6,9),(10,10),(13,7)],'#393c42')
         save(n+'_blue_bricks',im)
-    for n in ['meander','cloud']:
-        im=field('8c9393');d=ImageDraw.Draw(im);d.rectangle((0,0,15,15),outline='#515962');d.rectangle((1,1,14,14),outline='#bbc3be')
-        if n=='meander':d.line([(3,12),(3,3),(12,3),(12,12),(6,12),(6,6),(9,6),(9,9)],'#4c5961',2)
-        else:
-            for x,y in [(2,6),(6,3),(9,7)]:d.ellipse((x,y,x+4,y+4),outline='#52626c')
-            d.line((3,11,12,11),'#4b5960');d.line((4,12,11,12),'#b9c4c5')
-        save(n+'_stone_bricks',im)
+    from surfaces import stone
+    for n in ['meander_stone_bricks','cloud_stone_bricks']:
+        field('8c9393')  # Preserve the seeded sequence for the unrelated textures below.
+        save(n,stone(n,0))
     im=field('435367');d=ImageDraw.Draw(im)
     for x in range(16):
         for y in range(16):im.putpixel((x,y),color('435367',[-18,18,4,-6][x%4]+(10 if y%8==0 else -23 if y%8==7 else 0)+rng.randint(-4,4)))
