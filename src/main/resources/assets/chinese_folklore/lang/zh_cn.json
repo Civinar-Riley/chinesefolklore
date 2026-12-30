@@ -719,5 +719,16 @@
   "block.chinese_folklore.peach_armchair": "桃木太师椅",
   "block.chinese_folklore.dark_oak_square_table": "深色橡木方桌",
   "block.chinese_folklore.dark_oak_bench": "深色橡木长凳",
-  "block.chinese_folklore.dark_oak_armchair": "深色橡木太师椅"
+  "block.chinese_folklore.dark_oak_armchair": "深色橡木太师椅",
+  "block.chinese_folklore.peach_cabinet": "桃木中式木柜",
+  "block.chinese_folklore.peach_medicine_cabinet": "桃木药柜",
+  "block.chinese_folklore.dark_oak_cabinet": "深色橡木中式木柜",
+  "block.chinese_folklore.dark_oak_medicine_cabinet": "深色橡木药柜",
+  "storage.chinese_folklore.assign": "指定材料",
+  "storage.chinese_folklore.finish": "完成指定",
+  "storage.chinese_folklore.assign_hint": "拿起样品后点抽屉指定；空手点击清除。样品不消耗。",
+  "storage.chinese_folklore.normal_hint": "36格共享收纳 · 金色拉手表示已指定材料",
+  "storage.chinese_folklore.sample_hint": "用光标上的样品指定；空手清除，已有材料须相同。",
+  "storage.chinese_folklore.reserved": "指定：%s（空屉）",
+  "storage.chinese_folklore.unassigned": "空屉"
 }

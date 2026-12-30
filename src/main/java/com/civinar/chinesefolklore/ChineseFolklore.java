@@ -155,6 +155,7 @@ public final class ChineseFolklore {
         WeaponRack.register();
         DisplayTable.register();
         Seating.register();
+        StorageFurniture.register(bus);
         WanderingGhost.register(bus);
         PaperDoll.register(bus);
         CorpseKing.register(bus);

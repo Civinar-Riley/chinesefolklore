@@ -1,0 +1,37 @@
+{
+  "type": "chinese_folklore:empty_storage_crafting",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:peach_cabinet"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:peach_medicine_cabinet",
+    "count": 1
+  }
+}

@@ -719,5 +719,16 @@
   "block.chinese_folklore.peach_armchair": "Peachwood Armchair",
   "block.chinese_folklore.dark_oak_square_table": "Dark Oak Square Table",
   "block.chinese_folklore.dark_oak_bench": "Dark Oak Bench",
-  "block.chinese_folklore.dark_oak_armchair": "Dark Oak Armchair"
+  "block.chinese_folklore.dark_oak_armchair": "Dark Oak Armchair",
+  "block.chinese_folklore.peach_cabinet": "Peachwood Cabinet",
+  "block.chinese_folklore.peach_medicine_cabinet": "Peachwood Medicine Cabinet",
+  "block.chinese_folklore.dark_oak_cabinet": "Dark Oak Cabinet",
+  "block.chinese_folklore.dark_oak_medicine_cabinet": "Dark Oak Medicine Cabinet",
+  "storage.chinese_folklore.assign": "Assign filters",
+  "storage.chinese_folklore.finish": "Done assigning",
+  "storage.chinese_folklore.assign_hint": "Carried sample assigns; empty cursor clears. No cost.",
+  "storage.chinese_folklore.normal_hint": "36 shared drawers · Gold pulls mark assigned materials",
+  "storage.chinese_folklore.sample_hint": "Use a carried sample to assign, or empty cursor to clear. Stored items must match.",
+  "storage.chinese_folklore.reserved": "Reserved: %s (empty)",
+  "storage.chinese_folklore.unassigned": "Empty"
 }

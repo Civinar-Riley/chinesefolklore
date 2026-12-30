@@ -1,0 +1,29 @@
+{
+  "name": "Cabinets and Drawers",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:dark_oak_medicine_cabinet",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Cabinets and Drawers",
+      "text": "Both cabinet types occupy 2×1×2 blocks and come in peachwood and dark oak. Use any section to open the shared inventory: 54 general slots or 36 medicine drawers, with normal stack limits.$(br2)Placement checks every section and both floor supports. Breaking any section or support returns one cabinet and its contents once. Durability, enchantments, names and consecration persist. Filter samples are references and never drop as items."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Medicine drawers show the material name and quantity. Choose Assign filters, pick up a sample from your inventory, then left-click a drawer. Samples are not consumed. Full item components are matched, including potion type. An empty cursor clears the filter. A sample that conflicts with existing contents is rejected. Choose Done assigning to return.$(br2)Normal pickup, quick transfer and dragging remain available. Quick deposits prefer matching assigned drawers, then unassigned ones. Filters remain when emptied and persist with the inventory. Players may share a cabinet; moving eight blocks away or dismantling it ends access."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_cabinet",
+      "recipe2": "chinese_folklore:dark_oak_cabinet",
+      "text": "Crafting requires empty chests and cabinets; carried contents are rejected."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_medicine_cabinet",
+      "recipe2": "chinese_folklore:dark_oak_medicine_cabinet",
+      "text": "Crafting requires empty chests and cabinets; carried contents are rejected."
+    }
+  ]
+}

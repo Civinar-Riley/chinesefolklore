@@ -1,0 +1,37 @@
+{
+  "type": "chinese_folklore:empty_storage_crafting",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:dark_oak_cabinet"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:dark_oak_planks"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:dark_oak_medicine_cabinet",
+    "count": 1
+  }
+}

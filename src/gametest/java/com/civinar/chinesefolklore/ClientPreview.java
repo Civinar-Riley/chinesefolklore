@@ -39,6 +39,7 @@ public final class ClientPreview {
     private static final boolean FIELD_TOOLS = Boolean.getBoolean("folklore.fieldTools");
     private static final boolean WEAPON_RACKS = Boolean.getBoolean("folklore.weaponRacks");
     private static final boolean FURNITURE = Boolean.getBoolean("folklore.furniture");
+    private static final boolean STORAGE = Boolean.getBoolean("folklore.storage");
     private static final boolean PACKETS = Boolean.getBoolean("folklore.packets");
     private static final boolean LIGHTS = Boolean.getBoolean("folklore.lights");
     private static final boolean WILDLIFE = Boolean.getBoolean("folklore.wildlife");
@@ -226,6 +227,7 @@ public final class ClientPreview {
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
         if (WEAPON_RACKS && (ticks>=12 || mc.screen==null)) {ticks++;WeaponRackPreview.tick(mc);return;}
         if (FURNITURE && (ticks>=12 || mc.screen==null)) {ticks++;FurniturePreview.tick(mc);return;}
+        if (STORAGE && (ticks>=12 || mc.screen==null)) {ticks++;StorageFurniturePreview.tick(mc);return;}
         if (FIELD_TOOLS && (ticks>=12 || mc.screen==null)) {ticks++;FieldToolPreview.tick(mc);return;}
         if (CRACKERS && (ticks>=12 || mc.screen==null)) { ticks++; FirecrackerPreview.tick(mc); return; }
         if (DOORS && (ticks>=12 || mc.screen==null)) { ticks++; DoorWardPreview.tick(mc); return; }

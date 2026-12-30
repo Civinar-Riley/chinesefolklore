@@ -87,6 +87,10 @@
     "chinese_folklore:peach_armchair",
     "chinese_folklore:dark_oak_square_table",
     "chinese_folklore:dark_oak_bench",
-    "chinese_folklore:dark_oak_armchair"
+    "chinese_folklore:dark_oak_armchair",
+    "chinese_folklore:peach_cabinet",
+    "chinese_folklore:peach_medicine_cabinet",
+    "chinese_folklore:dark_oak_cabinet",
+    "chinese_folklore:dark_oak_medicine_cabinet"
   ]
 }

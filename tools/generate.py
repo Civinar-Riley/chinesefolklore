@@ -600,3 +600,6 @@ weapon_racks.generate()
 
 import furniture
 furniture.generate()
+
+import storage_furniture
+storage_furniture.generate()

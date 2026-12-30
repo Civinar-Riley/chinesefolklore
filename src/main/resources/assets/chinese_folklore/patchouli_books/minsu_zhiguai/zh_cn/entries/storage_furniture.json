@@ -1,0 +1,29 @@
+{
+  "name": "木柜与药柜",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:dark_oak_medicine_cabinet",
+  "sortnum": 30,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "百屉藏珍",
+      "text": "中式木柜与药柜均占2×1×2格。桃木、深色橡木各一款，点击任一部分打开同一份共享库存。木柜有54格，药柜有36格抽屉，遵循普通物品最大堆叠数。$(br2)放置前检查全部空间与两侧承托；拆任一部分或撤去承托，家具与库存各返还一次。耐久、附魔、自定义名称及开光状态保留，抽屉样品不是实物，不产生掉落。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "药柜先显示材料名称与数量。点「指定材料」，从背包拿起样品，再左键目标抽屉；样品不消耗，按完整物品数据匹配，可区分不同药水。空光标左键清除指定，已有库存与样品不同则拒绝改指定。完成后点「完成指定」。$(br2)普通模式沿用取放、快捷转移与拖放。快捷存入优先匹配的指定屉，再放未指定屉。取空后仍保留指定，关闭、离开或重载会保存库存和指定。两名玩家可同时使用；离开八格或拆柜后不能继续操作。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_cabinet",
+      "recipe2": "chinese_folklore:dark_oak_cabinet",
+      "text": "合成用的箱子与木柜必须为空，带库存的物品不能参与。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_medicine_cabinet",
+      "recipe2": "chinese_folklore:dark_oak_medicine_cabinet",
+      "text": "合成用的箱子与木柜必须为空，带库存的物品不能参与。"
+    }
+  ]
+}
