@@ -1,0 +1,32 @@
+{
+  "name": "Tables and Seats",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peach_armchair",
+  "sortnum": 29,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Tables and Seats",
+      "text": "Square tables occupy one block and display four items, one at each corner. Use to place one item, or use an empty hand to retrieve that corner. Occupied positions are never replaced. Sneak-use a displayed item while holding any non-talisman item to turn it 45 degrees without consuming the held item.$(br2)Durability, enchantments, names and consecration persist. Breaking the table or its support returns the table and all displays once."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Benches span two blocks and seat two players independently: use the half where you want to sit with an empty hand. Armchairs stand two blocks tall and seat one player from either half. Inventory, food and chat remain available; sneak to leave.$(br2)Both woods have survival recipes. Placement checks the entire space and floor support before consuming an item. Breaking either part returns one furniture item and releases its seats. Empty furniture creates no entities; occupancy is not saved across departure, death or reload."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_square_table",
+      "recipe2": "chinese_folklore:dark_oak_square_table"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_bench",
+      "recipe2": "chinese_folklore:dark_oak_bench"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_armchair",
+      "recipe2": "chinese_folklore:dark_oak_armchair"
+    }
+  ]
+}

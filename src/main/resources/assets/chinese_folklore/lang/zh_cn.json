@@ -713,5 +713,11 @@
   "block.chinese_folklore.dark_oak_upright_weapon_rack": "深色橡木立式兵器架",
   "block.chinese_folklore.dark_oak_wall_weapon_rack": "深色橡木壁挂刀剑架",
   "fuzhou.chinese_folklore.rack_weapons_only": "这里只能展示刀剑、斧、弓弩、三叉戟和重锤",
-  "fuzhou.chinese_folklore.rack_occupied": "这个位置已有武器，请先空手取回"
+  "fuzhou.chinese_folklore.rack_occupied": "这个位置已有武器，请先空手取回",
+  "block.chinese_folklore.peach_square_table": "桃木方桌",
+  "block.chinese_folklore.peach_bench": "桃木长凳",
+  "block.chinese_folklore.peach_armchair": "桃木太师椅",
+  "block.chinese_folklore.dark_oak_square_table": "深色橡木方桌",
+  "block.chinese_folklore.dark_oak_bench": "深色橡木长凳",
+  "block.chinese_folklore.dark_oak_armchair": "深色橡木太师椅"
 }

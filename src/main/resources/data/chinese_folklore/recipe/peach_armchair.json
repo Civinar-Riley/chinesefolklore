@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:peach_armchair",
+    "count": 1
+  }
+}

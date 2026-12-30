@@ -81,6 +81,12 @@
     "chinese_folklore:peach_wall_weapon_rack",
     "chinese_folklore:dark_oak_horizontal_weapon_rack",
     "chinese_folklore:dark_oak_upright_weapon_rack",
-    "chinese_folklore:dark_oak_wall_weapon_rack"
+    "chinese_folklore:dark_oak_wall_weapon_rack",
+    "chinese_folklore:peach_square_table",
+    "chinese_folklore:peach_bench",
+    "chinese_folklore:peach_armchair",
+    "chinese_folklore:dark_oak_square_table",
+    "chinese_folklore:dark_oak_bench",
+    "chinese_folklore:dark_oak_armchair"
   ]
 }

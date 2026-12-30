@@ -1,0 +1,32 @@
+{
+  "name": "方桌与座具",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peach_armchair",
+  "sortnum": 29,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "一桌两席",
+      "text": "方桌占一格，按桌面四角各展示一件。普通右键摆放，空手右键取回所指位置；已有物品不会被覆盖。手持非符箓物品潜行右键已有陈设，每次旋转45度，不消耗手中物品。$(br2)耐久、附魔、名称和开光状态保留。拆桌或撤去承托时，桌子与四件陈设各返还一次。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "长凳占横向两格，左右各坐一人。空手点击想坐的半边，座位各自占用。太师椅占两格高，点击任一半供一人落座。坐下仍可打开背包、进食和聊天，潜行离座。$(br2)两种木材都可制作。放置前检查整体空间与地面承托；空间不足不消耗家具。拆任一部分只收回一件，同时解除座位。空座不生成实体；退出、死亡或重载不保存占位。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_square_table",
+      "recipe2": "chinese_folklore:dark_oak_square_table"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_bench",
+      "recipe2": "chinese_folklore:dark_oak_bench"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_armchair",
+      "recipe2": "chinese_folklore:dark_oak_armchair"
+    }
+  ]
+}

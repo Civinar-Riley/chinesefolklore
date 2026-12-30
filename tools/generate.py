@@ -597,3 +597,6 @@ field_tools.generate()
 
 import weapon_racks
 weapon_racks.generate()
+
+import furniture
+furniture.generate()

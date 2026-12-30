@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/peach_square_table"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/peach_square_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/peach_square_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/peach_square_table",
+      "y": 270
+    }
+  }
+}

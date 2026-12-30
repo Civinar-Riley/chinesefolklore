@@ -713,5 +713,11 @@
   "block.chinese_folklore.dark_oak_upright_weapon_rack": "Dark Oak Upright Weapon Rack",
   "block.chinese_folklore.dark_oak_wall_weapon_rack": "Dark Oak Wall Sword Rack",
   "fuzhou.chinese_folklore.rack_weapons_only": "Display swords, axes, bows, crossbows, tridents or maces here",
-  "fuzhou.chinese_folklore.rack_occupied": "This position is occupied; retrieve its weapon with an empty hand"
+  "fuzhou.chinese_folklore.rack_occupied": "This position is occupied; retrieve its weapon with an empty hand",
+  "block.chinese_folklore.peach_square_table": "Peachwood Square Table",
+  "block.chinese_folklore.peach_bench": "Peachwood Bench",
+  "block.chinese_folklore.peach_armchair": "Peachwood Armchair",
+  "block.chinese_folklore.dark_oak_square_table": "Dark Oak Square Table",
+  "block.chinese_folklore.dark_oak_bench": "Dark Oak Bench",
+  "block.chinese_folklore.dark_oak_armchair": "Dark Oak Armchair"
 }
