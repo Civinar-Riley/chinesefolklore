@@ -162,6 +162,7 @@ public final class ChineseFolklore {
         RedPacket.register(bus);
         Firecrackers.register();
         Gong.register();
+        DoorWards.register(bus);
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);

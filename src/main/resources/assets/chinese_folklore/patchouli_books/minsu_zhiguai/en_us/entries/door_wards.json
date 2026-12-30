@@ -1,0 +1,30 @@
+{
+  "name": "Guarding the Gate",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:door_god_set",
+  "sortnum": 24,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Qin Qiong and Yuchi Gong are traditional martial door gods. These paintings adapt that tradition into a game protection rule.$(br2)Four paper, red dye and a gold nugget make one set. Use it to unpack both paintings together. If both do not fit, the set stays intact."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:door_god_set"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Sneak-use a painting on a broad face of a door. Each door has one slot for a door god or Fu paper, plus an independent ward slot and reinforcement. Vanilla and peach doors keep their material.$(br2)Paintings follow manual and redstone opening. One god blocks regular zombies and hostile paper dolls through that door. Adjacent, equally facing double doors with opposite hinges and distinct gods on the same side also block ghosts. Two copies of one god do not form a pair."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:house_ward",
+      "text": "Sneak-use a House Ward on the panel to permanently repel regular zombies and hostile paper dolls within six blocks. Opening the door does not disable it. Sneak-use empty-handed on the lower half to retrieve a ward, or on the upper half to retrieve a painting or Fu. Breaking the door or its support returns each paper once.$(br2)Sealed targets, any player’s procession and curing zombie villagers may pass. The Corpse King ignores these barriers and repellents. Skeletons, creepers and other creatures are unaffected."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:peach_nail",
+      "text": "Sneak-use a Peach Nail on a wooden door to reinforce both halves. One nail is consumed. Zombies cannot break it, while players and redstone can still operate it. Repeat attempts cost nothing. Iron and copper doors cannot be reinforced. Used nails are not recovered.$(br2)Fu papers can also be attached. Retrieve a door-mounted Fu and convert it one for one in a crafting grid to reverse it. Wall Fu can still be reversed empty-handed."
+    }
+  ]
+}

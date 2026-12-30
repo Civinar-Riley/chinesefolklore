@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "com.civinar.chinesefolklore.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["AirSupplyMixin", "VillagerPriceMixin"],
+  "mixins": ["AirSupplyMixin", "VillagerPriceMixin", "DoorLifecycleMixin", "DoorCollisionMixin"],
   "injectors": { "defaultRequire": 1 }
 }

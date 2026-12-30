@@ -582,3 +582,6 @@ red_packets.generate()
 
 import firecrackers
 firecrackers.generate()
+
+import door_wards
+door_wards.generate()

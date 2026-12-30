@@ -598,5 +598,13 @@
   "death.attack.chinese_folklore.firecracker": "%1$s 被鞭炮炸伤了",
   "death.attack.chinese_folklore.firecracker.player": "%1$s 被 %2$s 的鞭炮炸伤了",
   "chinese_folklore.configuration.firecrackerFriendlyFire": "鞭炮友方伤害",
-  "chinese_folklore.configuration.firecrackerFriendlyFire.tooltip": "默认关闭。开启后鞭炮可伤害玩家、驯服动物、村民、道士与受保护目标；仍遵守玩家对战规则。"
+  "chinese_folklore.configuration.firecrackerFriendlyFire.tooltip": "默认关闭。开启后鞭炮可伤害玩家、驯服动物、村民、道士与受保护目标；仍遵守玩家对战规则。",
+  "item.chinese_folklore.door_god_set": "门神画套件",
+  "item.chinese_folklore.door_god_qin": "门神画·秦琼",
+  "item.chinese_folklore.door_god_yuchi": "门神画·尉迟恭",
+  "doors.chinese_folklore.kit_full": "背包放不下两幅门神画，套件保持完整",
+  "doors.chinese_folklore.kit_contents": "右键一次拆出秦琼、尉迟恭各一幅",
+  "doors.chinese_folklore.attach": "潜行右键门扇正面张贴；潜行空手右键揭回",
+  "doors.chinese_folklore.pair_hint": "一幅挡僵尸与纸人；相邻双门各贴一位可挡游魂",
+  "doors.chinese_folklore.occupied": "此处已有贴饰或加固，请先揭回原贴饰"
 }

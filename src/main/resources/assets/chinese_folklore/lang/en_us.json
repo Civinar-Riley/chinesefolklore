@@ -598,5 +598,13 @@
   "death.attack.chinese_folklore.firecracker": "%1$s was caught in firecrackers",
   "death.attack.chinese_folklore.firecracker.player": "%1$s was caught in %2$s's firecrackers",
   "chinese_folklore.configuration.firecrackerFriendlyFire": "Firecracker Friendly Fire",
-  "chinese_folklore.configuration.firecrackerFriendlyFire.tooltip": "Off by default. Enables firecracker damage to players, tamed animals, villagers, Taoists and protected targets; PvP rules still apply."
+  "chinese_folklore.configuration.firecrackerFriendlyFire.tooltip": "Off by default. Enables firecracker damage to players, tamed animals, villagers, Taoists and protected targets; PvP rules still apply.",
+  "item.chinese_folklore.door_god_set": "Door God Painting Set",
+  "item.chinese_folklore.door_god_qin": "Door God: Qin Qiong",
+  "item.chinese_folklore.door_god_yuchi": "Door God: Yuchi Gong",
+  "doors.chinese_folklore.kit_full": "Both paintings must fit; the set stays intact",
+  "doors.chinese_folklore.kit_contents": "Use to unpack one Qin Qiong and one Yuchi Gong painting together",
+  "doors.chinese_folklore.attach": "Sneak-use on a door panel to attach; sneak-use empty-handed to retrieve",
+  "doors.chinese_folklore.pair_hint": "One blocks zombies and hostile paper dolls; a distinct pair on double doors also blocks ghosts",
+  "doors.chinese_folklore.occupied": "This attachment slot is already occupied or the door is already reinforced"
 }

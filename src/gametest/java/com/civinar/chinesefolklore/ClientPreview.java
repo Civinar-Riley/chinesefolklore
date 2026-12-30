@@ -33,6 +33,7 @@ public final class ClientPreview {
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
     private static final boolean SPRING = Boolean.getBoolean("folklore.spring");
     private static final boolean CRACKERS = Boolean.getBoolean("folklore.crackers");
+    private static final boolean DOORS = Boolean.getBoolean("folklore.doors");
     private static final boolean PACKETS = Boolean.getBoolean("folklore.packets");
     private static final boolean LIGHTS = Boolean.getBoolean("folklore.lights");
     private static final boolean WILDLIFE = Boolean.getBoolean("folklore.wildlife");
@@ -219,6 +220,7 @@ public final class ClientPreview {
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
         if (CRACKERS && (ticks>=12 || mc.screen==null)) { ticks++; FirecrackerPreview.tick(mc); return; }
+        if (DOORS && (ticks>=12 || mc.screen==null)) { ticks++; DoorWardPreview.tick(mc); return; }
         if (PACKETS && (ticks>=12 || mc.screen==null)) { ticks++; RedPacketPreview.tick(mc); return; }
         if (SPRING && (ticks>=12 || mc.screen==null)) { ticks++; SpringPreview.tick(mc); return; }
         if (LIGHTS && (ticks>=12 || mc.screen==null)) { ticks++; LightsPreview.tick(mc); return; }

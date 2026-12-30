@@ -65,7 +65,7 @@ public final class IncenseAura {
             }
         }
     }
-    private static final TagKey<EntityType<?>> WARD_TARGETS = TagKey.create(Registries.ENTITY_TYPE, ChineseFolklore.id("ward_targets"));
+    static final TagKey<EntityType<?>> WARD_TARGETS = TagKey.create(Registries.ENTITY_TYPE, ChineseFolklore.id("ward_targets"));
     @SubscribeEvent public static void join(EntityJoinLevelEvent event) {
         if (event.getLevel() instanceof ServerLevel world && event.getEntity() instanceof PathfinderMob mob
                 && !(mob instanceof CorpseKing) && (Sealing.zombie(mob) || mob instanceof WanderingGhost || mob.getType().is(WARD_TARGETS))
@@ -93,12 +93,15 @@ public final class IncenseAura {
         private final PathfinderMob mob;
         private final ServerLevel world;
         private BlockEntity source;
+        private net.minecraft.core.BlockPos mounted;
         Avoid(PathfinderMob mob, ServerLevel world) {
             this.mob = mob;
             this.world = world;
             setFlags(EnumSet.of(Flag.MOVE));
         }
         @Override public boolean canUse() {
+            mounted=DoorWards.wardSource(world,mob);
+            if(mounted!=null) {source=null;return true;}
             var chunks = ACTIVE.get(world);
             if (chunks == null) return false;
             int x = mob.getBlockX(), z = mob.getBlockZ();
@@ -118,18 +121,19 @@ public final class IncenseAura {
             return false;
         }
         @Override public boolean canContinueToUse() {
+            if(mounted!=null)return DoorWards.hasWard(world,mounted,mob) && mounted.closerToCenterThan(mob.position(),7.5);
             int r = radius(source, mob, world.getGameTime());
             return r > 0 && source.getBlockPos().closerToCenterThan(mob.position(), r + 1.5);
         }
         @Override public void start() { mob.getNavigation().stop(); flee(); }
         @Override public void tick() { if (mob.getNavigation().isDone() && mob.tickCount % 10 == 0) flee(); }
         private void flee() {
-            Vec3 origin = source.getBlockPos().getCenter();
+            Vec3 origin = (mounted!=null?mounted:source.getBlockPos()).getCenter();
             Vec3 away = DefaultRandomPos.getPosAway(mob, 10, 4, origin);
             if (away != null && away.distanceToSqr(origin) > mob.distanceToSqr(origin)) {
                 mob.getNavigation().moveTo(away.x, away.y, away.z, 1.1);
             }
         }
-        @Override public void stop() { source = null; mob.getNavigation().stop(); }
+        @Override public void stop() { source = null; mounted=null; mob.getNavigation().stop(); }
     }
 }
