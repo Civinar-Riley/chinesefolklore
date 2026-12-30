@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/stone_stool",
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        213,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.77,
+        0.77,
+        0.77
+      ]
+    }
+  }
+}

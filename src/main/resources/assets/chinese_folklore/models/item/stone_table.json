@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/stone_table",
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        213,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.67,
+        0.67,
+        0.67
+      ]
+    }
+  }
+}

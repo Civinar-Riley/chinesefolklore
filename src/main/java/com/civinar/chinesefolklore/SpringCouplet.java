@@ -193,22 +193,7 @@ class SpringCouplet extends Block implements EntityBlock {
     }
     /** Simulate consumption and insertion before changing any real slot. Results go to the main 36 slots. */
     static boolean unpack(Player p,InteractionHand hand) {
-        var kit=p.getItemInHand(hand);if(!kit.is(SET.get()) || p.isSpectator())return false;
-        var inv=p.getInventory();var next=new ArrayList<ItemStack>();int source=-1;
-        for(int i=0;i<36;i++) { next.add(inv.getItem(i).copy());if(inv.getItem(i)==kit)source=i; }
-        if(source>=0 && !p.isCreative())next.get(source).shrink(1);
-        for(var b:List.of(UPPER.get(),LOWER.get(),HEADER.get())) {
-            var item=new ItemStack(b);boolean added=false;
-            for(int i=0;i<36;i++) {
-                var slot=next.get(i);
-                if(!slot.isEmpty() && ItemStack.isSameItemSameComponents(slot,item) && slot.getCount()<slot.getMaxStackSize()) {slot.grow(1);added=true;break;}
-            }
-            if(!added)for(int i=0;i<36;i++)if(next.get(i).isEmpty()) {next.set(i,item);added=true;break;}
-            if(!added)return false;
-        }
-        if(source<0)kit.consume(1,p);
-        for(int i=0;i<36;i++)inv.setItem(i,next.get(i));
-        inv.setChanged();return true;
+        return DecorationKit.unpack(p,hand,SET.get(),UPPER.get(),LOWER.get(),HEADER.get());
     }
     static final class Writing extends BlockEntity {
         String text;boolean gold=true,waxed,drop=true;int revision;

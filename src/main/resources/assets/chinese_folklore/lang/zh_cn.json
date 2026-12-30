@@ -757,5 +757,13 @@
   "decor.chinese_folklore.wax_tip": "蜜脾封存后不能改字。拆下保留文字、字色与封存状态。",
   "decor.chinese_folklore.style_0": "字画：山居",
   "decor.chinese_folklore.style_1": "字画：清竹",
-  "decor.chinese_folklore.style_2": "字画：静心"
+  "decor.chinese_folklore.style_2": "字画：静心",
+  "block.chinese_folklore.stone_lion_left": "左石狮·戏球",
+  "block.chinese_folklore.stone_lion_right": "右石狮·护幼",
+  "block.chinese_folklore.stone_lantern": "石灯笼",
+  "block.chinese_folklore.stone_table": "石桌",
+  "block.chinese_folklore.stone_stool": "石凳",
+  "item.chinese_folklore.stone_lion_set": "石狮子套件",
+  "courtyard.chinese_folklore.kit_contents": "右键拆出左、右石狮各一尊",
+  "courtyard.chinese_folklore.kit_full": "背包装不下两尊石狮，套件保持完整"
 }

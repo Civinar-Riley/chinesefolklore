@@ -615,3 +615,6 @@ long_tables.generate()
 
 import wall_decor
 wall_decor.generate()
+
+import courtyard
+courtyard.generate()

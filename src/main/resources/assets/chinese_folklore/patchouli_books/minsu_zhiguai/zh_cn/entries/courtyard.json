@@ -1,0 +1,28 @@
+{
+  "name": "庭院石作",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:stone_lion_left",
+  "sortnum": 35,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "石狮守门",
+      "text": "用八块石砖围成一圈，合成一套石狮子。手持套件对空右键，一次拆出戏球的左石狮和护幼的右石狮各一尊。背包装不下整对时，套件会完整保留。$(br2)面向院门，在两旁的坚实地面各放一尊。两尊石狮可分别移动，拆下时各自回收。$(br2)用四块青石板围住一支火把，做成常亮的石灯笼。春节布置还需点亮红灯笼。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:stone_lion_set",
+      "recipe2": "chinese_folklore:stone_lantern"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "庭中小坐",
+      "text": "三块青石板排成桌面，下方正中再放一块做桌脚。摆成两行两列会得到磨制青石板。两块青石板上下叠放，做成一对石凳。$(br2)石桌四角各放一件物品。空手右键取回，手持非符箓物品潜行右键旋转。拆桌时，桌面陈设一并返还。$(br2)空手右键石凳坐下，潜行起身。一凳只坐一人。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:stone_table",
+      "recipe2": "chinese_folklore:stone_stool"
+    }
+  ]
+}

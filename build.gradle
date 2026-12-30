@@ -8,7 +8,7 @@ plugins {
 }
 
 group = 'com.civinar.chinesefolklore'
-version = '0.6.0-alpha.15'
+version = '0.6.0-alpha.16'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 def testing = providers.gradleProperty('gameTests').isPresent()
@@ -30,6 +30,7 @@ neoForge {
                 if (project.hasProperty('screens')) systemProperty 'folklore.screens', 'true'
                 if (project.hasProperty('longTables')) systemProperty 'folklore.longTables', 'true'
                 if (project.hasProperty('wallDecor')) systemProperty 'folklore.wallDecor', 'true'
+                if (project.hasProperty('courtyard')) systemProperty 'folklore.courtyard', 'true'
                 if (project.hasProperty('fieldTools')) systemProperty 'folklore.fieldTools', 'true'
                 if (project.hasProperty('spring')) systemProperty 'folklore.spring', 'true'
                 if (project.hasProperty('crackers')) systemProperty 'folklore.crackers', 'true'
@@ -122,6 +123,7 @@ enableVsync:false
 pauseOnLostFocus:false
 guiScale:2
 '''.replace('renderDistance:5', project.hasProperty('temple') ? 'renderDistance:9' : 'renderDistance:5')
+   .replace('lang:zh_cn', project.hasProperty('previewEnglish') ? 'lang:en_us' : 'lang:zh_cn')
         }
     }
 }

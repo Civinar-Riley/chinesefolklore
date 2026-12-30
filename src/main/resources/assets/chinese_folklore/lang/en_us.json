@@ -757,5 +757,13 @@
   "decor.chinese_folklore.wax_tip": "Honeycomb prevents further edits. Breaking keeps the writing, ink and seal.",
   "decor.chinese_folklore.style_0": "Scroll: Mountain Retreat",
   "decor.chinese_folklore.style_1": "Scroll: Bamboo",
-  "decor.chinese_folklore.style_2": "Scroll: Quiet Reflection"
+  "decor.chinese_folklore.style_2": "Scroll: Quiet Reflection",
+  "block.chinese_folklore.stone_lion_left": "Left Guardian Lion (Ball)",
+  "block.chinese_folklore.stone_lion_right": "Right Guardian Lion (Cub)",
+  "block.chinese_folklore.stone_lantern": "Stone Lantern",
+  "block.chinese_folklore.stone_table": "Stone Table",
+  "block.chinese_folklore.stone_stool": "Stone Stool",
+  "item.chinese_folklore.stone_lion_set": "Guardian Lion Pair",
+  "courtyard.chinese_folklore.kit_contents": "Use to unpack one lion with a ball and one with a cub.",
+  "courtyard.chinese_folklore.kit_full": "Make room for both lions. The pair is still packed."
 }

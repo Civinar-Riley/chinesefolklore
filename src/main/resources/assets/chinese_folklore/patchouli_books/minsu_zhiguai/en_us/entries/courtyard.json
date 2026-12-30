@@ -1,0 +1,28 @@
+{
+  "name": "Courtyard Stonework",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:stone_lion_left",
+  "sortnum": 35,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Guardian Lions",
+      "text": "Use the kit in air to unpack two lions, one with a ball and one with a cub. Make room for both first.$(br2)Place each on solid ground. Move them separately.$(br2)Stone lanterns glow all night. Use red lanterns for the Spring Festival."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:stone_lion_set",
+      "recipe2": "chinese_folklore:stone_lantern"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "In the Courtyard",
+      "text": "A T makes a table. A square makes polished bluestone.$(br2)Use each corner to show an item. Take it back empty-handed. Sneak-use a non-talisman to turn it.$(br2)Use a stool empty-handed to sit. Sneak to get up."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:stone_table",
+      "recipe2": "chinese_folklore:stone_stool"
+    }
+  ]
+}

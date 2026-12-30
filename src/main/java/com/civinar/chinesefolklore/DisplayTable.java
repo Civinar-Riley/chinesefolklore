@@ -25,10 +25,11 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /** Four independent tabletop positions. No ticker or display entities. */
 final class DisplayTable extends Block implements EntityBlock {
     static final DirectionProperty FACE=BlockStateProperties.HORIZONTAL_FACING;
-    static final DeferredBlock<DisplayTable> PEACH=block("peach_square_table",DisplayTable::new);
-    static final DeferredBlock<DisplayTable> DARK=block("dark_oak_square_table",DisplayTable::new);
+    static final DeferredBlock<DisplayTable> PEACH=block("peach_square_table",()->new DisplayTable(Blocks.DARK_OAK_PLANKS));
+    static final DeferredBlock<DisplayTable> DARK=block("dark_oak_square_table",()->new DisplayTable(Blocks.DARK_OAK_PLANKS));
+    static final DeferredBlock<DisplayTable> STONE=block("stone_table",()->new DisplayTable(Blocks.STONE_BRICKS));
     static final Supplier<BlockEntityType<Contents>> CONTENTS=ENTITIES.register("square_table",()->
-            BlockEntityType.Builder.of(Contents::new,PEACH.get(),DARK.get()).build(null));
+            BlockEntityType.Builder.of(Contents::new,PEACH.get(),DARK.get(),STONE.get()).build(null));
     static void register() {NeoForge.EVENT_BUS.addListener(DisplayTable::rotationClick);}
     private static void rotationClick(PlayerInteractEvent.RightClickBlock e) {
         var p=e.getEntity();var held=p.getItemInHand(e.getHand());var w=p.level();var pos=e.getPos();
@@ -42,8 +43,8 @@ final class DisplayTable extends Block implements EntityBlock {
             if(e.getUseItem().isDefault())e.setUseItem(TriState.FALSE);
         }
     }
-    DisplayTable() {
-        super(Properties.ofFullCopy(Blocks.DARK_OAK_PLANKS).noOcclusion().pushReaction(PushReaction.BLOCK));
+    DisplayTable(Block material) {
+        super(Properties.ofFullCopy(material).noOcclusion().pushReaction(PushReaction.BLOCK));
         registerDefaultState(defaultBlockState().setValue(FACE,Direction.NORTH));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) {b.add(FACE);}

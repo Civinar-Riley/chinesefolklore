@@ -21,7 +21,7 @@ import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.*;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-/** Two-block furniture has no saved occupancy; an occupied place owns one temporary seat. */
+/** Wood and stone furniture share temporary seat entities. Empty seats have no ticker. */
 final class Seating extends Block {
     static final DirectionProperty FACE=BlockStateProperties.HORIZONTAL_FACING;
     static final IntegerProperty PART=IntegerProperty.create("part",0,1);
@@ -88,8 +88,11 @@ final class Seating extends Block {
     }
     @Override protected InteractionResult useWithoutItem(BlockState s,Level w,BlockPos pos,Player p,BlockHitResult hit) {
         var root=section(pos,s,0);var at=chair?root:pos;
-        if(p.isSpectator() || p.isPassenger() || p.isSleeping() || p.isShiftKeyDown() || !p.getMainHandItem().isEmpty()
-                || !w.mayInteract(p,pos) || !w.mayInteract(p,root) || !complete(w,pos,s))return InteractionResult.FAIL;
+        if(!w.mayInteract(p,pos) || !w.mayInteract(p,root) || !complete(w,pos,s))return InteractionResult.FAIL;
+        return sit(s,w,at,p,chair);
+    }
+    static InteractionResult sit(BlockState s,Level w,BlockPos at,Player p,boolean chair) {
+        if(p.isSpectator() || p.isPassenger() || p.isSleeping() || p.isShiftKeyDown() || !p.getMainHandItem().isEmpty())return InteractionResult.FAIL;
         var front=s.getValue(FACE);
         var sit=Vec3.atBottomCenterOf(at).add(chair?front.getStepX()*.1:0,.5,chair?front.getStepZ()*.1:0);
         var bounds=new AABB(sit.x-.3,sit.y+.3,sit.z-.3,sit.x+.3,sit.y+1.3,sit.z+.3);
@@ -106,16 +109,19 @@ final class Seating extends Block {
     @Override protected void onRemove(BlockState s,Level w,BlockPos p,BlockState next,boolean moving) {
         if(next.is(this))return;super.onRemove(s,w,p,next,moving);if(w.isClientSide)return;
         var other=section(p,s,1-s.getValue(PART));
+        clearSeats(w,p,other);
+        if(w.hasChunkAt(other) && w.getBlockState(other)==s.setValue(PART,1-s.getValue(PART)))w.removeBlock(other,false);
+    }
+    static void clearSeats(Level w,BlockPos p,BlockPos other) {
         for(var seat:w.getEntitiesOfClass(Seat.class,new AABB(p).minmax(new AABB(other))))
             if(seat.blockPosition().equals(p) || seat.blockPosition().equals(other)) {seat.ejectPassengers();seat.discard();}
-        if(w.hasChunkAt(other) && w.getBlockState(other)==s.setValue(PART,1-s.getValue(PART)))w.removeBlock(other,false);
     }
     static final class Seat extends Entity {
         Seat(EntityType<? extends Seat> type,Level w) {super(type,w);noPhysics=true;}
         @Override public void tick() {
             super.tick();if(level().isClientSide)return;
             var state=level().getBlockState(blockPosition());
-            boolean valid=state.getBlock() instanceof Seating b && (!b.chair || state.getValue(PART)==0) && b.complete(level(),blockPosition(),state);
+            boolean valid=state.is(Courtyard.STOOL.get()) || state.getBlock() instanceof Seating b && (!b.chair || state.getValue(PART)==0) && b.complete(level(),blockPosition(),state);
             if(!isVehicle() || getPassengers().stream().anyMatch(p->!p.isAlive() || p.isRemoved()) || !valid) {ejectPassengers();discard();}
         }
         @Override public Vec3 getPassengerRidingPosition(Entity p) {return position();}

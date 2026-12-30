@@ -182,17 +182,7 @@ public final class DoorWards {
         var at=base(event.getPos(),event.getState());var e=get(w,at);if(valid(w,at,e) && e.nailed)event.setCanceled(true);
     }
     static boolean unpack(Player p,InteractionHand hand) {
-        var kit=p.getItemInHand(hand);if(!kit.is(SET.get()) || p.isSpectator())return false;
-        var inv=p.getInventory();var next=new ArrayList<ItemStack>();int source=-1;
-        for(int i=0;i<36;i++) {next.add(inv.getItem(i).copy());if(inv.getItem(i)==kit)source=i;}
-        if(source>=0 && !p.isCreative())next.get(source).shrink(1);
-        for(var god:List.of(QIN_ITEM.get(),YUCHI_ITEM.get())) {
-            var item=new ItemStack(god);boolean added=false;
-            for(var slot:next)if(!slot.isEmpty() && ItemStack.isSameItemSameComponents(slot,item) && slot.getCount()<slot.getMaxStackSize()) {slot.grow(1);added=true;break;}
-            if(!added)for(int i=0;i<36;i++)if(next.get(i).isEmpty()) {next.set(i,item);added=true;break;}
-            if(!added)return false;
-        }
-        if(source<0)kit.consume(1,p);for(int i=0;i<36;i++)inv.setItem(i,next.get(i));inv.setChanged();return true;
+        return DecorationKit.unpack(p,hand,SET.get(),QIN_ITEM.get(),YUCHI_ITEM.get());
     }
     record Sync(ResourceLocation dimension,long chunk,CompoundTag data) implements CustomPacketPayload {
         static final Type<Sync> TYPE=new Type<>(id("door_wards"));

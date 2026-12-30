@@ -30,8 +30,9 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder(ID)
 @PrefixGameTestTemplate(false)
 public class FurnitureTests {
-    private static BlockState table(GameTestHelper h,boolean dark,Direction face) {
-        h.setBlock(P.below(),Blocks.STONE);var s=(dark?DisplayTable.DARK:DisplayTable.PEACH).get().defaultBlockState().setValue(DisplayTable.FACE,face);h.setBlock(P,s);return s;
+    private static List<DisplayTable> tables() {return List.of(DisplayTable.PEACH.get(),DisplayTable.DARK.get(),DisplayTable.STONE.get());}
+    private static BlockState table(GameTestHelper h,DisplayTable material,Direction face) {
+        h.setBlock(P.below(),Blocks.STONE);var s=material.defaultBlockState().setValue(DisplayTable.FACE,face);h.setBlock(P,s);return s;
     }
     private static DisplayTable.Contents contents(GameTestHelper h) {return (DisplayTable.Contents)h.getLevel().getBlockEntity(h.absolutePos(P));}
     private static Vec3 corner(BlockPos pos,BlockState s,int slot) {
@@ -62,14 +63,14 @@ public class FurnitureTests {
     }
     @GameTest(template="empty") public static void fourCornersAllDirections(GameTestHelper h) {
         var pos=h.absolutePos(P);var p=player(h);var original=WeaponRackTests.heirloom(h);
-        for(boolean dark:new boolean[]{false,true})for(var face:Direction.Plane.HORIZONTAL) {
-            var s=table(h,dark,face);var c=contents(h);
+        for(var material:tables())for(var face:Direction.Plane.HORIZONTAL) {
+            var s=table(h,material,face);var c=contents(h);
             for(int i=0;i<4;i++) {p.setItemInHand(MAIN_HAND,original.copy());use(h,p,s,i,MAIN_HAND);h.assertTrue(ItemStack.matches(c.items.get(i),original) && p.getMainHandItem().isEmpty(),"corner orientation or components");}
             for(int i=3;i>=0;i--) {use(h,p,s,i,MAIN_HAND);h.assertTrue(c.items.get(i).isEmpty() && p.getInventory().items.stream().anyMatch(it->ItemStack.matches(it,original)),"retrieve wrong corner");p.getInventory().clearContent();}
         }h.succeed();
     }
     @GameTest(template="empty") public static void occupiedSharedAndOffhand(GameTestHelper h) {
-        var s=table(h,false,Direction.NORTH);var a=player(h);var b=player(h);
+        var s=table(h,DisplayTable.PEACH.get(),Direction.NORTH);var a=player(h);var b=player(h);
         a.setItemInHand(OFF_HAND,new ItemStack(Items.APPLE,5));a.setItemInHand(MAIN_HAND,new ItemStack(Items.DIRT,9));use(h,a,s,2,OFF_HAND);
         b.setItemInHand(MAIN_HAND,new ItemStack(Items.DIAMOND));var result=use(h,b,s,2,MAIN_HAND);
         h.assertTrue(result==ItemInteractionResult.FAIL && a.getOffhandItem().getCount()==4 && a.getMainHandItem().getCount()==9 && b.getMainHandItem().is(Items.DIAMOND) && contents(h).items.get(2).getCount()==1,"overwrite or wrong hand consumed");
@@ -77,19 +78,19 @@ public class FurnitureTests {
         h.assertTrue(b.getInventory().countItem(Items.APPLE)==1 && third.getInventory().countItem(Items.APPLE)==0,"shared retrieval duplicated");h.succeed();
     }
     @GameTest(template="empty") public static void rotateOnlyChosenDisplay(GameTestHelper h) {
-        var s=table(h,true,Direction.WEST);var p=player(h);var c=contents(h);var old=WeaponRackTests.heirloom(h);c.items.set(3,old.copy());p.setShiftKeyDown(true);p.setItemInHand(MAIN_HAND,new ItemStack(Items.STICK,3));
+        var s=table(h,DisplayTable.DARK.get(),Direction.WEST);var p=player(h);var c=contents(h);var old=WeaponRackTests.heirloom(h);c.items.set(3,old.copy());p.setShiftKeyDown(true);p.setItemInHand(MAIN_HAND,new ItemStack(Items.STICK,3));
         for(int i=0;i<9;i++)use(h,p,s,3,MAIN_HAND);
         h.assertTrue(c.angles[3]==1 && c.angles[0]==0 && p.getMainHandItem().getCount()==3 && ItemStack.matches(old,c.items.get(3)),"rotation changed quantity or another corner");
         use(h,p,s,0,MAIN_HAND);h.assertTrue(c.items.get(0).isEmpty() && c.angles[0]==0,"rotating empty corner placed item");
         p.setItemInHand(MAIN_HAND,new ItemStack(Fuzhou.SEAL.get()));use(h,p,s,3,MAIN_HAND);h.assertTrue(c.angles[3]==1 && p.getMainHandItem().getCount()==1,"talisman rotated display");h.succeed();
     }
     @GameTest(template="empty") public static void tableCreativeAndSpectator(GameTestHelper h) {
-        var s=table(h,false,Direction.NORTH);var creative=h.makeMockPlayer(GameType.CREATIVE);creative.getAbilities().instabuild=true;creative.setItemInHand(MAIN_HAND,new ItemStack(Items.APPLE,3));use(h,creative,s,0,MAIN_HAND);
+        var s=table(h,DisplayTable.PEACH.get(),Direction.NORTH);var creative=h.makeMockPlayer(GameType.CREATIVE);creative.getAbilities().instabuild=true;creative.setItemInHand(MAIN_HAND,new ItemStack(Items.APPLE,3));use(h,creative,s,0,MAIN_HAND);
         var spec=h.makeMockPlayer(GameType.SPECTATOR);spec.setItemInHand(MAIN_HAND,new ItemStack(Items.DIAMOND));
         h.assertTrue(creative.getMainHandItem().getCount()==3 && use(h,spec,s,1,MAIN_HAND)==ItemInteractionResult.FAIL && contents(h).items.get(1).isEmpty(),"creative or spectator");h.succeed();
     }
     @GameTest(template="empty") public static void sneakRotationRoutesThroughAllowedBlock(GameTestHelper h) {
-        var s=table(h,false,Direction.NORTH);var pos=h.absolutePos(P);var p=player(h);p.setShiftKeyDown(true);p.setItemInHand(MAIN_HAND,new ItemStack(Items.STICK));contents(h).items.set(0,new ItemStack(Items.APPLE));
+        var s=table(h,DisplayTable.PEACH.get(),Direction.NORTH);var pos=h.absolutePos(P);var p=player(h);p.setShiftKeyDown(true);p.setItemInHand(MAIN_HAND,new ItemStack(Items.STICK));contents(h).items.set(0,new ItemStack(Items.APPLE));
         var hit=new BlockHitResult(corner(pos,s,0),Direction.UP,pos,false);
         var allowed=new PlayerInteractEvent.RightClickBlock(p,MAIN_HAND,pos,hit);NeoForge.EVENT_BUS.post(allowed);
         h.assertTrue(allowed.getUseBlock().isTrue() && allowed.getUseItem().isFalse() && contents(h).angles[0]==0,"sneak routing skipped block or directly mutated");
@@ -99,8 +100,8 @@ public class FurnitureTests {
         p.setItemInHand(MAIN_HAND,new ItemStack(Fuzhou.SEAL.get()));var talisman=new PlayerInteractEvent.RightClickBlock(p,MAIN_HAND,pos,hit);NeoForge.EVENT_BUS.post(talisman);h.assertTrue(talisman.getUseBlock().isDefault() && talisman.getUseItem().isDefault(),"intercepted talisman");h.succeed();
     }
     @GameTest(template="empty") public static void tablePersistenceAndEmptyLoad(GameTestHelper h) {
-        for(boolean dark:new boolean[]{false,true}) {
-            var s=table(h,dark,Direction.EAST);var c=contents(h);var old=WeaponRackTests.heirloom(h);for(int i=0;i<4;i++){c.items.set(i,old.copy());c.angles[i]=(byte)(i+2);}
+        for(var material:tables()) {
+            var s=table(h,material,Direction.EAST);var c=contents(h);var old=WeaponRackTests.heirloom(h);for(int i=0;i<4;i++){c.items.set(i,old.copy());c.angles[i]=(byte)(i+2);}
             var r=h.getLevel().registryAccess();var copy=(DisplayTable.Contents)BlockEntity.loadStatic(c.getBlockPos(),s,c.saveWithFullMetadata(r),r);
             h.assertTrue(copy!=null && copy.items.stream().allMatch(it->ItemStack.matches(it,old)) && Arrays.equals(copy.angles,c.angles),"save lost components or angles");
             copy.loadWithComponents(c.getUpdateTag(r),r);h.assertTrue(copy.items.size()==4 && c.getUpdatePacket()!=null,"update packet");
@@ -109,13 +110,13 @@ public class FurnitureTests {
         }h.succeed();
     }
     @GameTest(template="empty") public static void canceledTableUseKeepsItem(GameTestHelper h) {
-        var s=table(h,false,Direction.NORTH);var pos=h.absolutePos(P);var p=player(h);var old=WeaponRackTests.heirloom(h);p.setItemInHand(MAIN_HAND,old.copy());
+        var s=table(h,DisplayTable.PEACH.get(),Direction.NORTH);var pos=h.absolutePos(P);var p=player(h);var old=WeaponRackTests.heirloom(h);p.setItemInHand(MAIN_HAND,old.copy());
         Consumer<UseItemOnBlockEvent> deny=e->{if(e.getUseOnContext().getClickedPos().equals(pos)){e.setCanceled(true);e.setCancellationResult(ItemInteractionResult.FAIL);}};NeoForge.EVENT_BUS.addListener(deny);
         try {h.assertTrue(use(h,p,s,0,MAIN_HAND)==ItemInteractionResult.FAIL && ItemStack.matches(p.getMainHandItem(),old) && contents(h).items.get(0).isEmpty(),"canceled mutation");}finally{NeoForge.EVENT_BUS.unregister(deny);}h.succeed();
     }
     @GameTest(template="empty") public static void fullTableDropsExactlyOnce(GameTestHelper h) {
-        var pos=h.absolutePos(P);for(boolean dark:new boolean[]{false,true})for(boolean support:new boolean[]{false,true}) {
-            var s=table(h,dark,Direction.NORTH);var c=contents(h);var old=WeaponRackTests.heirloom(h);for(int i=0;i<4;i++)c.items.set(i,old.copy());h.getLevel().destroyBlock(support?pos.below():pos,true);
+        var pos=h.absolutePos(P);for(var material:tables())for(boolean support:new boolean[]{false,true}) {
+            var s=table(h,material,Direction.NORTH);var c=contents(h);var old=WeaponRackTests.heirloom(h);for(int i=0;i<4;i++)c.items.set(i,old.copy());h.getLevel().destroyBlock(support?pos.below():pos,true);
             var drops=h.getLevel().getEntitiesOfClass(ItemEntity.class,new AABB(pos).inflate(3));
             h.assertTrue(drops.stream().filter(e->e.getItem().is(s.getBlock().asItem())).mapToInt(e->e.getItem().getCount()).sum()==1 && drops.stream().filter(e->ItemStack.matches(e.getItem(),old)).count()==4,"table or display lost/duplicated");drops.forEach(Entity::discard);
         }h.succeed();

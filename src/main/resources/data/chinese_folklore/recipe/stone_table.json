@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "sss",
+    " s "
+  ],
+  "key": {
+    "s": {
+      "item": "chinese_folklore:bluestone"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:stone_table",
+    "count": 1
+  }
+}
