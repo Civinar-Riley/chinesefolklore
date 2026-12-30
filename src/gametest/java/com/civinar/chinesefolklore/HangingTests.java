@@ -142,13 +142,17 @@ public class HangingTests {
         h.setBlock(P.north(),Blocks.BRICKS);
         for (var mode : List.of(GameType.SURVIVAL,GameType.CREATIVE)) {
             var p = h.makeMockPlayer(mode);
+            // makeMockPlayer overrides isCreative(), but does not set the ability used by ItemStack.consume.
+            mode.updatePlayerAbilities(p.getAbilities());
             p.setItemInHand(MAIN_HAND,new ItemStack(Items.STICK));
             for (var piece : pieces()) {
                 p.setItemInHand(OFF_HAND,new ItemStack(piece,2));
                 var click = hit(h.absolutePos(P.north()),Direction.SOUTH);
-                h.assertTrue(p.getOffhandItem().useOn(new UseOnContext(p,OFF_HAND,click)).consumesAction()
-                        && h.getBlockState(P).is(piece) && p.getMainHandItem().is(Items.STICK)
-                        && p.getOffhandItem().getCount()==(mode==GameType.CREATIVE?2:1), "offhand " + mode);
+                var result = p.getOffhandItem().useOn(new UseOnContext(p,OFF_HAND,click));
+                h.assertTrue(result.consumesAction() && h.getBlockState(P).is(piece), "offhand placement " + mode + piece);
+                h.assertTrue(ItemStack.matches(p.getMainHandItem(),new ItemStack(Items.STICK)), "main hand changed " + mode);
+                h.assertTrue(ItemStack.matches(p.getOffhandItem(),new ItemStack(piece,mode.isCreative()?2:1)),
+                        "offhand cost " + mode + " got " + p.getOffhandItem());
                 h.getLevel().destroyBlock(h.absolutePos(P),false);
             }
         }

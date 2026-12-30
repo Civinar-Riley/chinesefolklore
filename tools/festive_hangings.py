@@ -11,6 +11,8 @@ B = M+'block/'
 INK, SHADOW, RED, BRIGHT, LIGHT = '#570f20', '#8e1426', '#cb1f27', '#fc4930', '#ff9057'
 GOLD, HIGH, LOW = '#eda536', '#ffec99', '#99421c'
 TEAL, JADE = '#145451', '#62cfaa'
+RIBBONS = [(1.5,6,'scarlet'), (4.75,4.5,'jade_green'), (8,3,'ochre'),
+           (11.25,4.5,'jade_green'), (14.5,6,'scarlet')]
 
 
 def textures():
@@ -93,6 +95,15 @@ def textures():
     for x,y in [(15,5),(25,15),(15,25),(5,15)]:d.line((x,y,15,15),SHADOW,width=2)
     save('rosette')
 
+    # Five brass ties share one cutout layer over the continuous cord.
+    im,d=canvas(128,16)
+    for x,_,_ in RIBBONS:
+        left=int(x*8)-5
+        for y,color in enumerate((LOW,HIGH,GOLD,LOW,GOLD,HIGH,GOLD,LOW,GOLD,HIGH,GOLD,LOW)):
+            d.line((left,y+2,left+9,y+2),color)
+        d.line((left,2,left,13),LOW);d.line((left+8,3,left+8,12),HIGH)
+    save('ties')
+
     # Two woven borders and a small gold lozenge on each swallowtail ribbon.
     for name,dark,main,glint in [('scarlet',SHADOW,RED,BRIGHT),('jade_green',TEAL,'#138678',JADE),
                                  ('ochre','#b0551a','#ef9a21','#ffdf69')]:
@@ -117,7 +128,7 @@ def geometry(name, wall):
         panel=part([x,y,z-depth/2],[x+width,y+height,z+depth/2],pattern,pattern,back)
         panel['faces']={face:panel['faces'][face] for face in ('north','south')}
         pieces.append(panel)
-    body(7.625,13.75,.75,2.25,.75,'cord')
+    body(7.625,13.75,.75,2.25,.625,'cord')
     body(7.25,14.875,1.5,.75,3 if wall else 1.5,'gold')
     if name==KNOT:
         cloth(3,5,10,10,.75,'pan_chang')
@@ -135,9 +146,8 @@ def geometry(name, wall):
         body(7.125,10.75,1.75,1.75,2,'gold','jade')
     else:
         body(0,13.375,16,.625,.75,'cord')
-        for x,y,color in [(1.5,6,'scarlet'),(4.75,4.5,'jade_green'),(8,3,'ochre'),
-                          (11.25,4.5,'jade_green'),(14.5,6,'scarlet')]:
-            body(x-.625,12.75,1.25,1.5,1,'gold')
+        cloth(0,12.5,16,2,1,'ties')
+        for x,y,color in RIBBONS:
             cloth(x-1.375,y,2.75,13-y,.5,color)
     return pieces
 
@@ -148,6 +158,8 @@ def models():
         for wall in (False,True):
             key=name+('_wall' if wall else '')
             pieces=geometry(name,wall)
+            # Beam mounting adds a two-part garden_hook above the hanging.
+            assert 4 <= len(pieces) <= (12 if wall else 10), key
             refs=sorted({face['texture'][1:] for e in pieces for face in e['faces'].values()})
             textures={t:B+'festive_'+t for t in refs}
             textures['particle']=B+'festive_cord'

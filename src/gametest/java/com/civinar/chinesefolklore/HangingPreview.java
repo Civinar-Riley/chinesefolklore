@@ -86,21 +86,33 @@ final class HangingPreview {
         var state=mc.level.getBlockState(pos);
         check(state.is(piece) && state.getValue(MOUNT)==mount && state.getValue(FACE)==Direction.SOUTH,"sync "+state);
     }
-    private static void decorate(ServerPlayer p) {
+    private static void prepareCreative(ServerPlayer p) {
         var w=p.serverLevel();
         check(w.getBlockState(wall(0)).is(KNOT.get()) && w.getBlockState(hanging(-1)).is(SILK.get())
                 && w.getBlockState(hanging(1)).is(SILK.get()) && w.getBlockState(hanging(0)).is(STREAMERS.get())
                 && p.getMainHandItem().isEmpty() && p.getOffhandItem().isEmpty(),"server placements");
         System.out.println("FOLKLORE_HANGINGS_PACKETS_OK wall=1 beam=3 main=2 offhand=2");
-        for (int x : new int[]{-2,2}) w.setBlock(hanging(x),KNOT.get().defaultBlockState()
-                .setValue(FACE,Direction.SOUTH).setValue(MOUNT,Mount.BEAM),3);
+        p.setGameMode(GameType.CREATIVE);
+        p.setItemInHand(OFF_HAND,new ItemStack(KNOT.get(),2));
+    }
+    private static void decorate(ServerPlayer p) {
+        for (int x : new int[]{-2,2}) {
+            var s=p.serverLevel().getBlockState(hanging(x));
+            check(s.is(KNOT.get()) && s.getValue(MOUNT)==Mount.BEAM && s.getValue(FACE)==Direction.SOUTH,"creative placement "+s);
+        }
+        check(p.isCreative() && p.getMainHandItem().isEmpty() && ItemStack.matches(p.getOffhandItem(),new ItemStack(KNOT.get(),2)),
+                "creative server inventory");
+        System.out.println("FOLKLORE_HANGINGS_CREATIVE_OK offhand=2 consumed=0");
+        p.setItemInHand(OFF_HAND,ItemStack.EMPTY);
         p.setGameMode(GameType.SPECTATOR); view(p,0,1.13,9.8,180,2.5f);
     }
     private static void row(ServerPlayer p) {
         var w=p.serverLevel();
         for (int x=-1;x<=1;x++) w.setBlock(hanging(x),STREAMERS.get().defaultBlockState()
                 .setValue(FACE,Direction.SOUTH).setValue(MOUNT,Mount.BEAM),3);
-        view(p,-.82,1.50,5.82,193,-7);
+        for (int x : new int[]{-2,2}) w.removeBlock(hanging(x),false);
+        w.removeBlock(wall(0),false);
+        view(p,-.82,1.50,5.96,192,-7);
     }
     private static void gallery(ServerPlayer p) {
         var w=p.serverLevel();
@@ -156,16 +168,30 @@ final class HangingPreview {
             case 170 -> place(mc,0,false,MAIN_HAND);
             case 193 -> {
                 expect(mc,hanging(0),STREAMERS.get(),Mount.BEAM); check(mc.player.getMainHandItem().isEmpty(),"streamer cost");
+                run(mc,HangingPreview::prepareCreative);
+            }
+            case 215 -> {
+                check(mc.player.getAbilities().instabuild && mc.player.getOffhandItem().is(KNOT.get().asItem()),"creative mode sync");
+                place(mc,-2,false,OFF_HAND);
+            }
+            case 237 -> {
+                expect(mc,hanging(-2),KNOT.get(),Mount.BEAM);
+                check(mc.player.getOffhandItem().getCount()==2,"first creative cost");
+                place(mc,2,false,OFF_HAND);
+            }
+            case 259 -> {
+                expect(mc,hanging(2),KNOT.get(),Mount.BEAM);
+                check(ItemStack.matches(mc.player.getOffhandItem(),new ItemStack(KNOT.get(),2)),"second creative cost");
                 mc.getToasts().clear(); mc.options.fov().set(40); run(mc,HangingPreview::decorate);
             }
-            case 243 -> photo(mc,"hangings_court.png");
-            case 254 -> { mc.options.fov().set(30); run(mc,HangingPreview::row); }
-            case 294 -> photo(mc,"hangings_row.png");
-            case 305 -> { mc.options.fov().set(29); run(mc,HangingPreview::gallery); }
-            case 346 -> photo(mc,"hangings_wall.png");
-            case 358 -> { mc.options.hideGui=false; mc.getToasts().clear(); mc.options.guiScale().set(3); mc.resizeDisplay(); guide(mc,0); }
-            case 401 -> { spread(mc,"knot"); guide(mc,2); }
-            case 443 -> { spread(mc,"streamers"); System.out.println("FOLKLORE_HANGINGS_CLIENT_OK decorations=3 pages=4"); mc.stop(); }
+            case 309 -> photo(mc,"hangings_court.png");
+            case 320 -> { mc.options.fov().set(30); run(mc,HangingPreview::row); }
+            case 360 -> photo(mc,"hangings_row.png");
+            case 371 -> run(mc,HangingPreview::gallery);
+            case 412 -> photo(mc,"hangings_wall.png");
+            case 424 -> { mc.options.hideGui=false; mc.getToasts().clear(); mc.options.guiScale().set(3); mc.resizeDisplay(); guide(mc,0); }
+            case 467 -> { spread(mc,"knot"); guide(mc,2); }
+            case 509 -> { spread(mc,"streamers"); System.out.println("FOLKLORE_HANGINGS_CLIENT_OK decorations=3 pages=4"); mc.stop(); }
         }
     }
 }
