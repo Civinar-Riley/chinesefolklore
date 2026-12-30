@@ -594,3 +594,6 @@ zhongyuan.generate()
 
 import field_tools
 field_tools.generate()
+
+import weapon_racks
+weapon_racks.generate()

@@ -705,5 +705,13 @@
   "field_tools.chinese_folklore.mortuary": "Mortuary",
   "field_tools.chinese_folklore.no_evil": "No spirits within 32 loaded blocks",
   "field_tools.chinese_folklore.no_trail": "No temple or mortuary records in this dimension; seek a shrine clue",
-  "field_tools.chinese_folklore.here": "At this location"
+  "field_tools.chinese_folklore.here": "At this location",
+  "block.chinese_folklore.peach_horizontal_weapon_rack": "Peachwood Horizontal Sword Rack",
+  "block.chinese_folklore.peach_upright_weapon_rack": "Peachwood Upright Weapon Rack",
+  "block.chinese_folklore.peach_wall_weapon_rack": "Peachwood Wall Sword Rack",
+  "block.chinese_folklore.dark_oak_horizontal_weapon_rack": "Dark Oak Horizontal Sword Rack",
+  "block.chinese_folklore.dark_oak_upright_weapon_rack": "Dark Oak Upright Weapon Rack",
+  "block.chinese_folklore.dark_oak_wall_weapon_rack": "Dark Oak Wall Sword Rack",
+  "fuzhou.chinese_folklore.rack_weapons_only": "Display swords, axes, bows, crossbows, tridents or maces here",
+  "fuzhou.chinese_folklore.rack_occupied": "This position is occupied; retrieve its weapon with an empty hand"
 }

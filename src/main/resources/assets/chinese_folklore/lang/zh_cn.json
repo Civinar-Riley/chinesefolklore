@@ -705,5 +705,13 @@
   "field_tools.chinese_folklore.mortuary": "义庄线索",
   "field_tools.chinese_folklore.no_evil": "已加载的32格范围内未发现志怪",
   "field_tools.chinese_folklore.no_trail": "尚无本维度的道观或义庄记录；可向土地庙求线索",
-  "field_tools.chinese_folklore.here": "就在附近"
+  "field_tools.chinese_folklore.here": "就在附近",
+  "block.chinese_folklore.peach_horizontal_weapon_rack": "桃木横式刀剑架",
+  "block.chinese_folklore.peach_upright_weapon_rack": "桃木立式兵器架",
+  "block.chinese_folklore.peach_wall_weapon_rack": "桃木壁挂刀剑架",
+  "block.chinese_folklore.dark_oak_horizontal_weapon_rack": "深色橡木横式刀剑架",
+  "block.chinese_folklore.dark_oak_upright_weapon_rack": "深色橡木立式兵器架",
+  "block.chinese_folklore.dark_oak_wall_weapon_rack": "深色橡木壁挂刀剑架",
+  "fuzhou.chinese_folklore.rack_weapons_only": "这里只能展示刀剑、斧、弓弩、三叉戟和重锤",
+  "fuzhou.chinese_folklore.rack_occupied": "这个位置已有武器，请先空手取回"
 }

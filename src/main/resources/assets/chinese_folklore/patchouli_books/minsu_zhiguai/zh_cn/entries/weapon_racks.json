@@ -1,0 +1,32 @@
+{
+  "name": "刀剑陈设",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peach_upright_weapon_rack",
+  "sortnum": 28,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "刀剑陈设",
+      "text": "横式刀剑架可放两把，按上、下层分别取放。立式兵器架占两格高，有四个横向位置，点击上半部也能存取同一底座。壁挂架横放一把，只能挂在坚固墙面。$(br2)普通右键放一把，空手右键取回所指位置。已有武器不会被替换。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "两种木材均可制作三类架子，配方可在工作台任意排列。接受桃木剑、铜钱剑、绣春刀及原版剑、斧、弓弩、三叉戟和重锤；数据包可扩展 display_weapons 物品标签。$(br2)保留耐久、附魔、名称与开光状态。拆任一半或移除承托均只回收一件架子，武器完整返还一次。家具向所有玩家共享，操作沿用领地交互检查。空闲时不扫描、不计时，不生成展示实体。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_horizontal_weapon_rack",
+      "recipe2": "chinese_folklore:dark_oak_horizontal_weapon_rack"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_upright_weapon_rack",
+      "recipe2": "chinese_folklore:dark_oak_upright_weapon_rack"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_wall_weapon_rack",
+      "recipe2": "chinese_folklore:dark_oak_wall_weapon_rack"
+    }
+  ]
+}

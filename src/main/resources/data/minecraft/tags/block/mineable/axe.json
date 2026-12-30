@@ -75,6 +75,12 @@
     "chinese_folklore:nian_lantern",
     "chinese_folklore:nian_lion_mask",
     "chinese_folklore:lotus_river_lantern",
-    "chinese_folklore:zhongyuan_tablet"
+    "chinese_folklore:zhongyuan_tablet",
+    "chinese_folklore:peach_horizontal_weapon_rack",
+    "chinese_folklore:peach_upright_weapon_rack",
+    "chinese_folklore:peach_wall_weapon_rack",
+    "chinese_folklore:dark_oak_horizontal_weapon_rack",
+    "chinese_folklore:dark_oak_upright_weapon_rack",
+    "chinese_folklore:dark_oak_wall_weapon_rack"
   ]
 }

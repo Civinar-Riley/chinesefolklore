@@ -1,0 +1,32 @@
+{
+  "name": "Weapon Racks",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:peach_upright_weapon_rack",
+  "sortnum": 28,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Weapons on Display",
+      "text": "Horizontal racks hold two weapons, one on each tier. Upright racks stand two blocks tall and have four positions across their width; either half accesses the same foot. Wall racks hold one weapon horizontally on a solid wall.$(br2)Use to insert one weapon; use with an empty hand to retrieve the indicated position. Occupied slots are never replaced."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "All three forms are available in peachwood and dark oak, using shapeless workbench recipes. They accept ritual swords, Xiuchun sabers and vanilla swords, axes, bows, crossbows, tridents and maces. Data packs can extend the display_weapons item tag.$(br2)Durability, enchantments, names and consecration persist. Breaking either half or removing support returns one rack and its weapons once. Racks are shared and respect interaction checks. Idle racks have no ticking, scans or display entities."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_horizontal_weapon_rack",
+      "recipe2": "chinese_folklore:dark_oak_horizontal_weapon_rack"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_upright_weapon_rack",
+      "recipe2": "chinese_folklore:dark_oak_upright_weapon_rack"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_wall_weapon_rack",
+      "recipe2": "chinese_folklore:dark_oak_wall_weapon_rack"
+    }
+  ]
+}
