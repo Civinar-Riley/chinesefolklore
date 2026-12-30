@@ -1,6 +1,7 @@
 """Render the project's cuboid block models and pixel textures onto a Chinese reference sheet."""
 import json
 import os
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -13,6 +14,7 @@ NAMES = json.loads((ASSETS/'lang/zh_cn.json').read_text(encoding='utf8'))
 FONT_DIR = Path(os.environ.get('WINDIR', 'C:/Windows'))/'Fonts'
 FONT = os.environ.get('PREVIEW_FONT', str(FONT_DIR/'msyh.ttc'))
 TITLE = os.environ.get('PREVIEW_TITLE_FONT', str(FONT_DIR/'STZHONGS.TTF'))
+VERSION = re.search(r"^version = '([^']+)'", (ROOT/'build.gradle').read_text(encoding='utf8'), re.M)[1]
 
 
 @lru_cache(None)
@@ -38,6 +40,10 @@ def faces(model):
         for side,props in element['faces'].items():
             a,b,c,uv=corners[side]
             points=np.array([a,b,c],dtype=float)
+            # Turn the UV frame around the face, including non-square beam and wall ends.
+            for _ in range(props.get('rotation', 0) // 90):
+                a, b, c = points
+                points = np.array([b, b+c-a, a])
             if 'rotation' in element:
                 rotation=element['rotation']
                 assert rotation['axis']=='y'
@@ -127,7 +133,7 @@ def sheet():
         sheet.paste(icon,(x-icon.width//2,cy-icon.height//2),icon)
         label(x,top+281,NAMES['block.chinese_folklore.'+name],31,anchor='mm')
     d.line((76,1191,1684,1191),fill=ink,width=2)
-    label(76,1228,'CHINESE FOLKLORE    /    0.1.0-alpha.1',19,muted)
+    label(76,1228,'CHINESE FOLKLORE    /    '+VERSION,19,muted)
     label(1684,1228,'按游戏模型与贴图绘制，各件独立缩放',20,muted,anchor='rm')
     folder=ROOT/'预览图'
     folder.mkdir(exist_ok=True)
