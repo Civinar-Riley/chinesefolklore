@@ -43,6 +43,7 @@ public final class ClientPreview {
     private static final boolean BEDS = Boolean.getBoolean("folklore.beds");
     private static final boolean SCREENS = Boolean.getBoolean("folklore.screens");
     private static final boolean LONG_TABLES = Boolean.getBoolean("folklore.longTables");
+    private static final boolean WALL_DECOR = Boolean.getBoolean("folklore.wallDecor");
     private static final boolean PACKETS = Boolean.getBoolean("folklore.packets");
     private static final boolean LIGHTS = Boolean.getBoolean("folklore.lights");
     private static final boolean WILDLIFE = Boolean.getBoolean("folklore.wildlife");
@@ -233,6 +234,7 @@ public final class ClientPreview {
         if (BEDS && (ticks>=12 || mc.screen==null)) {ticks++;CanopyBedPreview.tick(mc);return;}
         if (SCREENS && (ticks>=12 || mc.screen==null)) {ticks++;FoldingScreenPreview.tick(mc);return;}
         if (LONG_TABLES && (ticks>=12 || mc.screen==null)) {ticks++;LongTablePreview.tick(mc);return;}
+        if (WALL_DECOR && (ticks>=12 || mc.screen==null)) {ticks++;WallDecorPreview.tick(mc);return;}
         if (STORAGE && (ticks>=12 || mc.screen==null)) {ticks++;StorageFurniturePreview.tick(mc);return;}
         if (FIELD_TOOLS && (ticks>=12 || mc.screen==null)) {ticks++;FieldToolPreview.tick(mc);return;}
         if (CRACKERS && (ticks>=12 || mc.screen==null)) { ticks++; FirecrackerPreview.tick(mc); return; }

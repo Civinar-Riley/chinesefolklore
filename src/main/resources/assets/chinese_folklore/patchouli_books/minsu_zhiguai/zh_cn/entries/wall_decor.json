@@ -1,0 +1,28 @@
+{
+  "name": "字画与题字牌匾",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:wooden_plaque",
+  "sortnum": 34,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "墙上书画",
+      "text": "字画、太极八卦图和题字牌匾各占一格，贴在坚固墙面，四个朝向均可放置。不能贴地板、天花板或没有承托的墙面。拆下或撤去墙面时各返还一件。$(br2)空手右键字画，在山居、清竹、静心三种样式之间循环。换款免费，拆下与重放保留款式。太极八卦图是静态装饰，不提供额外驱邪效果。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:calligraphy_scroll",
+      "recipe2": "chinese_folklore:taiji_bagua_chart"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "为小院题名",
+      "text": "空手右键牌匾题字，最多八字、横排，可选金字或墨字，也可从三款内置题字开始修改。保存前显示预览；取消不改原字。普通牌匾允许所有玩家编辑。$(br2)持蜜脾右键消耗一份封存，重复操作不再扣料。封存后不能改字，已打开的旧窗口也不能覆盖新题字。拆下、重新放置和世界保存均保留文字、字色及封存状态。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:wooden_plaque",
+      "text": "任意木板三块加一只墨囊，任意排列合成一件。三类挂饰均无空闲扫描、常驻生物实体或额外驱邪判定。"
+    }
+  ]
+}

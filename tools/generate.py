@@ -612,3 +612,6 @@ folding_screens.generate()
 
 import long_tables
 long_tables.generate()
+
+import wall_decor
+wall_decor.generate()

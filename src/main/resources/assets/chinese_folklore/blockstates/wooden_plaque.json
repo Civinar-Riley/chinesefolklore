@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/wooden_plaque"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/wooden_plaque",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/wooden_plaque",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/wooden_plaque",
+      "y": 270
+    }
+  }
+}

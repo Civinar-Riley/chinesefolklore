@@ -1,0 +1,28 @@
+{
+  "name": "Scrolls and Plaques",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:wooden_plaque",
+  "sortnum": 34,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Art on the Wall",
+      "text": "Scrolls, charts and plaques each occupy one block and attach to a solid wall in any horizontal direction. Floors, ceilings and unsupported faces are rejected. Breaking the decoration or its backing returns one item.$(br2)Use a scroll empty-handed to cycle Mountain Retreat, Bamboo and Quiet Reflection. Changing art is free; the chosen style survives removal and replacement. The Taiji chart is decorative."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:calligraphy_scroll",
+      "recipe2": "chinese_folklore:taiji_bagua_chart"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Name Your Courtyard",
+      "text": "Use a plaque empty-handed to write up to eight characters horizontally, in gold or black. Start with a preset or your own text. Preview before saving; cancel keeps the original. Unsealed plaques are shared.$(br2)Use one honeycomb to seal the plaque. Repeated sealing costs nothing. Sealing blocks open editors too, and outdated editors cannot overwrite newer writing. Removal, replacement and world saves preserve the text, ink and seal."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:wooden_plaque",
+      "text": "Three planks of any kind and one ink sac make one plaque, in any arrangement. None of these decorations scan while idle, create living entities or add warding checks."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/taiji_bagua_chart"
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/taiji_bagua_chart",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/taiji_bagua_chart",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/taiji_bagua_chart",
+      "y": 270
+    }
+  }
+}
