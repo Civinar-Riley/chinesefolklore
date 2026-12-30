@@ -65,6 +65,7 @@ public final class KingTrials extends SavedData {
     }
     static void support(Player healer,Player target) {
         if (healer==target || !(target.level() instanceof ServerLevel w) || healer.level()!=w) return;
+        SpringFestival.support(healer,target);
         var book=get(w);
         for (var f:book.active.values()) if (f.participants.contains(target.getUUID())
                 && inRange(f,target) && inRange(f,healer)) book.join(f,healer);
@@ -81,7 +82,7 @@ public final class KingTrials extends SavedData {
         var source=e.getEntity();
         if ((source instanceof ThrownPotion || source instanceof AreaEffectCloud) && source.level() instanceof ServerLevel w) {
             var book=get(w);
-            if (!book.active.isEmpty()) book.dispenser=source;
+            if (!book.active.isEmpty() || !SpringFestival.get(w).active.isEmpty()) book.dispenser=source;
         }
     }
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void afterPotion(EntityTickEvent.Post e) {
@@ -95,7 +96,7 @@ public final class KingTrials extends SavedData {
         if (!(e.getEntity() instanceof Player target) || !e.getEffectInstance().is(MobEffects.REGENERATION)
                 || !(target.level() instanceof ServerLevel w)) return;
         var book=get(w);var old=e.getOldEffectInstance();var next=e.getEffectInstance();
-        if (book.active.isEmpty() || old!=null && (old.getAmplifier()>next.getAmplifier() || old.getAmplifier()==next.getAmplifier()
+        if (book.active.isEmpty() && SpringFestival.get(w).active.isEmpty() || old!=null && (old.getAmplifier()>next.getAmplifier() || old.getAmplifier()==next.getAmplifier()
                 && (old.isInfiniteDuration() || !next.isInfiniteDuration() && old.getDuration()>=next.getDuration()))) return;
         book.healing.remove(target);
         if (owner(e.getEffectSource()) instanceof Player healer && healer!=target)
@@ -104,7 +105,7 @@ public final class KingTrials extends SavedData {
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void healed(LivingHealEvent e) {
         if (!(e.getEntity() instanceof Player target) || !(target.level() instanceof ServerLevel w) || e.getAmount()<=0
                 || target.getHealth()>=target.getMaxHealth() || !target.isAlive()) return;
-        var book=get(w);if (book.active.isEmpty()) return;
+        var book=get(w);if (book.active.isEmpty() && SpringFestival.get(w).active.isEmpty()) return;
         if (book.dispenser!=null && owner(book.dispenser) instanceof Player healer) { support(healer,target); return; }
         var record=book.healing.get(target);if (record==null) return;
         var effect=target.getEffect(MobEffects.REGENERATION);
@@ -157,7 +158,7 @@ public final class KingTrials extends SavedData {
             if (call.tick(w,book,now)) book.calls.remove(call.site(),call);
         }
         book.dispenser=null;
-        if (book.active.isEmpty()) { if (!book.healing.isEmpty()) book.healing.clear();return; }
+        if (book.active.isEmpty()) { if (SpringFestival.get(w).active.isEmpty() && !book.healing.isEmpty()) book.healing.clear();return; }
         for (var f:List.copyOf(book.active.values())) {
             if (!f.fallen.isEmpty() && f.fallen.containsAll(f.participants)) { book.fail(w,f); continue; }
             if (now%10!=0) continue;

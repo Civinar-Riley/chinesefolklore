@@ -585,3 +585,6 @@ firecrackers.generate()
 
 import door_wards
 door_wards.generate()
+
+import nian
+nian.generate()

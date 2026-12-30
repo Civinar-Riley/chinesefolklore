@@ -1,0 +1,142 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "chinese_folklore:block/nian_face",
+    "frame": "chinese_folklore:block/nian_gold",
+    "paper": "chinese_folklore:block/nian_face",
+    "mane": "chinese_folklore:block/nian_mane",
+    "scale": "chinese_folklore:block/nian_scale",
+    "cream": "chinese_folklore:block/nian_cream"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        3,
+        3
+      ],
+      "to": [
+        14,
+        13,
+        13
+      ],
+      "faces": {
+        "up": {
+          "texture": "#mane"
+        },
+        "down": {
+          "texture": "#mane"
+        },
+        "north": {
+          "texture": "#mane"
+        },
+        "east": {
+          "texture": "#mane"
+        },
+        "south": {
+          "texture": "#mane"
+        },
+        "west": {
+          "texture": "#mane"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        5,
+        2
+      ],
+      "to": [
+        13.5,
+        12,
+        3
+      ],
+      "faces": {
+        "up": {
+          "texture": "#paper"
+        },
+        "down": {
+          "texture": "#paper"
+        },
+        "north": {
+          "texture": "#paper"
+        },
+        "east": {
+          "texture": "#paper"
+        },
+        "south": {
+          "texture": "#paper"
+        },
+        "west": {
+          "texture": "#paper"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        2,
+        1
+      ],
+      "to": [
+        12,
+        5,
+        8
+      ],
+      "faces": {
+        "up": {
+          "texture": "#frame"
+        },
+        "down": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        13,
+        7
+      ],
+      "to": [
+        9.5,
+        16,
+        10
+      ],
+      "faces": {
+        "up": {
+          "texture": "#frame"
+        },
+        "down": {
+          "texture": "#frame"
+        },
+        "north": {
+          "texture": "#frame"
+        },
+        "east": {
+          "texture": "#frame"
+        },
+        "south": {
+          "texture": "#frame"
+        },
+        "west": {
+          "texture": "#frame"
+        }
+      }
+    }
+  ]
+}

@@ -127,8 +127,9 @@ final class Firecrackers extends Block implements EntityBlock {
         Vec3 at=p.getBottomCenter().add(0,.15,0);
         if(kind!=Kind.SINGLE)at=at.add(((fuse.fired*2)%3-1)*.65,0,((fuse.fired/3)%3-1)*.65);
         // Commit the shot before effects; a saved fuse can never repeat a completed burst.
+        if(fuse.fired==0 && kind==Kind.STRING)fuse.opening=SpringFestival.opening(w,p,fuse.owner);
         fuse.fired++;fuse.due=w.getGameTime()+5;fuse.setChanged();
-        blast(w,at,fuse.owner==null?null:w.getEntity(fuse.owner),null);
+        blast(w,at,fuse.owner==null?null:w.getEntity(fuse.owner),null,kind,fuse.opening);
         if(fuse.fired==kind.bursts)w.removeBlock(p,false);else w.scheduleTick(p,this,5);
     }
     @Override public void animateTick(BlockState s,Level w,BlockPos p,RandomSource r) {
@@ -144,6 +145,10 @@ final class Firecrackers extends Block implements EntityBlock {
         return target instanceof Player other && caster instanceof Player player && other!=player && !player.canHarmPlayer(other);
     }
     static void blast(ServerLevel w,Vec3 at,Entity caster,Entity direct) {
+        blast(w,at,caster,direct,Kind.SINGLE,false);
+    }
+    static void blast(ServerLevel w,Vec3 at,Entity caster,Entity direct,Kind kind,boolean opening) {
+        if(!opening)SpringFestival.scare(w,at,caster,kind.fright);
         var damage=new DamageSource(w.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DAMAGE),direct,caster,at);
         w.playSound(null,at.x,at.y,at.z,SoundEvents.FIREWORK_ROCKET_BLAST,SoundSource.BLOCKS,.7f,1.15f);
         w.playSound(null,at.x,at.y,at.z,SoundEvents.GENERIC_EXPLODE.value(),SoundSource.BLOCKS,.25f,.72f);
@@ -162,7 +167,7 @@ final class Firecrackers extends Block implements EntityBlock {
         }
     }
     static final class Fuse extends BlockEntity {
-        UUID owner;long due;int fired;
+        UUID owner;long due;int fired;boolean opening;
         Fuse(BlockPos p,BlockState s) {super(TYPE.get(),p,s);}
         @Override public void onLoad() {
             super.onLoad();
@@ -171,10 +176,12 @@ final class Firecrackers extends Block implements EntityBlock {
         }
         @Override protected void saveAdditional(CompoundTag n,HolderLookup.Provider p) {
             super.saveAdditional(n,p);n.putInt("Version",1);n.putLong("NextBurst",due);n.putInt("Fired",fired);if(owner!=null)n.putUUID("Igniter",owner);
+            n.putBoolean("Opening",opening);
         }
         @Override protected void loadAdditional(CompoundTag n,HolderLookup.Provider p) {
             super.loadAdditional(n,p);due=n.getLong("NextBurst");fired=Math.clamp(n.getInt("Fired"),0,((Firecrackers)getBlockState().getBlock()).kind.bursts);
             owner=n.hasUUID("Igniter")?n.getUUID("Igniter"):null;
+            opening=n.getBoolean("Opening");
         }
     }
     static final class CrackerItem extends BlockItem {

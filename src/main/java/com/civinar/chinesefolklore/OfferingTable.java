@@ -71,6 +71,8 @@ final class OfferingTable extends Block implements EntityBlock {
             int slot=Math.clamp((int)((delta.x*face.getStepX()+delta.z*face.getStepZ()+.5)*3),0,2);
             if (p.isShiftKeyDown() && held.isEmpty() && altar && p instanceof ServerPlayer server) {
                 var center=section(pos,state,1);
+                var festivals=SpringFestival.get(server.serverLevel());
+                if(festivals.active.containsKey(center) || festivals.ticket(p,center,world.getGameTime())) {SpringMenu.open(server,center);return ItemInteractionResult.SUCCESS;}
                 server.openMenu(new SimpleMenuProvider((id,inv,owner)->new RitualMenu(id,inv,center),getName()));
             } else if (held.isEmpty()) {
                 var taken=tray.items.set(slot,ItemStack.EMPTY);

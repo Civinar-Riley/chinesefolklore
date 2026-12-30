@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,wall=false": {
+      "model": "chinese_folklore:block/nian_lion_mask",
+      "y": 0
+    },
+    "facing=north,wall=true": {
+      "model": "chinese_folklore:block/nian_lion_mask",
+      "y": 0
+    },
+    "facing=east,wall=false": {
+      "model": "chinese_folklore:block/nian_lion_mask",
+      "y": 90
+    },
+    "facing=east,wall=true": {
+      "model": "chinese_folklore:block/nian_lion_mask",
+      "y": 90
+    },
+    "facing=south,wall=false": {
+      "model": "chinese_folklore:block/nian_lion_mask",
+      "y": 180
+    },
+    "facing=south,wall=true": {
+      "model": "chinese_folklore:block/nian_lion_mask",
+      "y": 180
+    },
+    "facing=west,wall=false": {
+      "model": "chinese_folklore:block/nian_lion_mask",
+      "y": 270
+    },
+    "facing=west,wall=true": {
+      "model": "chinese_folklore:block/nian_lion_mask",
+      "y": 270
+    }
+  }
+}

@@ -24,12 +24,13 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 @EventBusSubscriber(modid=ID, value=Dist.CLIENT)
 public final class FuzhouClient {
-    @SubscribeEvent public static void screens(RegisterMenuScreensEvent e) { e.register(MENU.get(), FuzhouScreen::new); e.register(KingRitual.MENU.get(),KingScreen::new); }
+    @SubscribeEvent public static void screens(RegisterMenuScreensEvent e) { e.register(MENU.get(), FuzhouScreen::new); e.register(KingRitual.MENU.get(),KingScreen::new); e.register(SpringMenu.MENU.get(),SpringFestivalScreen::new); }
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(DOG.get(), DogRenderer::new);
         e.registerEntityRenderer(Wildlife.DEER.get(), ctx -> new WildlifeRenderer<>(ctx, new WildlifeRenderer.Sika(), "deer", .5f));
         e.registerEntityRenderer(Wildlife.CROC.get(), ctx -> new WildlifeRenderer<>(ctx, new WildlifeRenderer.Reptile(), "crocodile", .65f));
         e.registerEntityRenderer(CorpseKing.TYPE.get(), KingRenderer::new);
+        e.registerEntityRenderer(Nian.TYPE.get(), NianRenderer::new);
         e.registerEntityRenderer(PaperDoll.TYPE.get(), PaperDollRenderer::new);
         e.registerEntityRenderer(WanderingGhost.TYPE.get(), GhostRenderer::new);
         e.registerEntityRenderer(QING.get(), ctx -> new GeoEntityRenderer<>(ctx, new QingModel()));

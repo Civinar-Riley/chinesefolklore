@@ -1,0 +1,35 @@
+{
+  "name": "Spring Festival: Nian",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:nian_lion_mask",
+  "sortnum": 26,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "A Voluntary Challenge",
+      "text": "At night, display 4 dumplings and 2 dinner foods on an altar. Within 8 blocks horizontally and 4 vertically, place all 3 couplet pieces and light 4 red lanterns. A lantern string counts as 3. Burn a full firecracker string, confirm, then allow 15 seconds for voluntary registration within 32 blocks."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Required: the prepared site, 6 food portions and 1 full string. Two mantou are valid dinner food. The arena and food are checked again before combat. Only a successful start consumes food; rice bowls and tangyuan return bowls. Cancellation keeps food. The opening string is already spent and adds no combat fright."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Defeat or Drive Away",
+      "text": "Solo: 200 health and 100 fright. Each extra participant adds 50 health and 20 fright. You have 10 minutes. Nian attacks participants only and never breaks blocks. Watch its lowered-head charge warning and leap. All dead, everyone away for 60 seconds, or timeout ends the challenge. Either bar wins; fright takes priority if both win together."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Suggested extras: more firecrackers or a gong. Within 8 blocks, each burst adds 1 / 2 / 4 fright for single / small / full strings. Equal material costs give 64 fright. Blast damage reaches only 3 blocks. A gong within 10 blocks gives 8 fright with one shared 8-second cooldown per Nian. Nearby red lanterns and couplets or Fu paper add up to 30 fright in total."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Effective damage, fireworks, gong strikes or healing a participant count as contribution. Contributors earn 60 XP each. One shared prize: 24–48 coins, 3–6 packets of 2–8 coins, 4–12 gold nuggets and a horn. Driving Nian away also gives a wearable lion mask. Defeating it has a 25% head trophy chance. Each altar can start once per elapsed game day. Registration and combat persist with the world."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:nian_lantern",
+      "recipe2": "chinese_folklore:nian_horn_stand"
+    }
+  ]
+}

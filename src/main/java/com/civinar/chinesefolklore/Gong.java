@@ -49,6 +49,7 @@ final class Gong extends Block {
             w.setBlock(p,s.setValue(RINGING,true),UPDATE_CLIENTS);w.scheduleTick(p,BLOCK.get(),10);
             w.playSound(null,p,SOUND.get(),SoundSource.BLOCKS,1.2f,1);
             w.gameEvent(who,GameEvent.BLOCK_ACTIVATE,p);
+            SpringFestival.gong((ServerLevel)w,p,who);
         }
         return true;
     }
