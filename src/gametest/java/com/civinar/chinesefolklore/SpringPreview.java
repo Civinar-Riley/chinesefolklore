@@ -55,7 +55,7 @@ final class SpringPreview {
             put(w,x,1,-2,(x<0?FuPaper.UPRIGHT:FuPaper.INVERTED).get().defaultBlockState().setValue(PaperCut.FACE,Direction.SOUTH));
             put(w,x,0,0,Blocks.POLISHED_ANDESITE);put(w,x,1,0,Blocks.POTTED_BAMBOO);
         }
-        for(int x:new int[]{-3,4})put(w,x,3,-2,HouseholdLights.RED.get().defaultBlockState().setValue(PeachLantern.SUPPORT,Direction.NORTH));
+        for(int x:new int[]{-3,4})put(w,x,3,-2,HouseholdLights.RED.get().defaultBlockState().setValue(PeachLantern.SUPPORT,PeachLantern.Mount.NORTH));
         view(p,.5,.2,10.5,180,0);
     }
     static void tick(Minecraft mc) throws Exception {

@@ -248,9 +248,7 @@ for on in [False,True]:
     for x,z in product([3.5,11.5],repeat=2):pieces.append(box((x,4,z,x+1,13,z+1)))
     solid(n if on else n+'_off',B+'peach_timber',pieces,False,paper=B+('paper_lit' if on else 'paper_off'),tassel=B+'lacquer')
 solid(n+'_mount',B+'peach_timber',[box((7,14,0,9,16,7)),box((6,11,0,10,14,1))])
-state(n,parts=[{'when':{'OR':[{'powered':'true'},{'manual':'true'}]},'apply':ref(n)},
-               {'when':{'powered':'false','manual':'false'},'apply':ref(n+'_off')}]+
-              [{'when':{'support':d},'apply':ref(n+'_mount',90*i)} for i,d in enumerate(DIR)])
+# household_lights.models() writes the shared lantern blockstates.
 
 for wood,zh in woods.items():
     names=[wood+'_'+style+'_lattice' for style in ('meander','dragon')]

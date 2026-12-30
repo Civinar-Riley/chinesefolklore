@@ -145,7 +145,7 @@ public final class ClientPreview {
             place(w,side*4,1,z,"vermilion_pillar");
             put(w,side*4,2,z,Blocks.DARK_OAK_PLANKS.defaultBlockState());
             place(w,side*4,3,z,"wall_cap");
-            put(w,side*4,2,z+1,block("peach_lantern").setValue(PeachLantern.SUPPORT,Direction.NORTH));
+            put(w,side*4,2,z+1,block("peach_lantern").setValue(PeachLantern.SUPPORT,PeachLantern.Mount.NORTH));
         }
         var ordinary=new net.minecraft.world.entity.vehicle.Boat(w,base.getX()+8.6,base.getY(),base.getZ()+11.8);
         var cargo=new net.minecraft.world.entity.vehicle.ChestBoat(w,base.getX()+12.1,base.getY(),base.getZ()+11.1);
@@ -185,7 +185,7 @@ public final class ClientPreview {
             put(w,x,6,-25,facing("eave_tile",Direction.SOUTH));
             if (x < -4 || x > 5) {
                 for (int y=1; y<6; y++) place(w,x,y,-26,x==-5 || x==6 ? "vermilion_pillar" : "lime_wall");
-                if (x==-6 || x==7) put(w,x,4,-25,block("peach_lantern").setValue(PeachLantern.SUPPORT,Direction.NORTH));
+                if (x==-6 || x==7) put(w,x,4,-25,block("peach_lantern").setValue(PeachLantern.SUPPORT,PeachLantern.Mount.NORTH));
                 continue;
             }
             for (int r=0; r<2; r++) {

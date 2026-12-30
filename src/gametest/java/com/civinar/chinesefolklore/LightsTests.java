@@ -82,12 +82,12 @@ public class LightsTests {
     }
     @GameTest(template="empty") public static void allAttachments(GameTestHelper h) {
         var p=h.makeMockPlayer(GameType.SURVIVAL);
-        for(var lamp:lamps()) for(var support:Direction.values()) {
+        for(var lamp:BeamLanternTests.lanterns()) for(var support:Direction.values()) {
             if(support==Direction.DOWN)continue;
             var wall=P.relative(support);h.setBlock(wall,Blocks.STONE);
             var hit=new BlockHitResult(h.absolutePos(wall).getCenter(),support.getOpposite(),h.absolutePos(wall),false);
             var state=lamp.getStateForPlacement(new BlockPlaceContext(p,InteractionHand.MAIN_HAND,new ItemStack(lamp),hit));
-            h.assertTrue(state!=null && state.getValue(PeachLantern.SUPPORT)==support,"placement side "+support);
+            h.assertTrue(state!=null && state.getValue(PeachLantern.SUPPORT)==PeachLantern.Mount.forSide(support),"placement side "+support);
             h.setBlock(P,state);h.assertTrue(state.canSurvive(h.getLevel(),h.absolutePos(P)),"cannot hang");
             h.setBlock(wall,Blocks.AIR);h.assertTrue(h.getBlockState(P).isAir(),"did not detach");
         }
@@ -95,20 +95,20 @@ public class LightsTests {
     }
     @GameTest(template="empty") public static void noFloorPlacement(GameTestHelper h) {
         var p=h.makeMockPlayer(GameType.SURVIVAL);h.setBlock(P.below(),Blocks.STONE);
-        for(var lamp:lamps()) {
+        for(var lamp:BeamLanternTests.lanterns()) {
             var hit=new BlockHitResult(h.absolutePos(P.below()).getCenter(),Direction.UP,h.absolutePos(P.below()),false);
             h.assertTrue(lamp.getStateForPlacement(new BlockPlaceContext(p,InteractionHand.MAIN_HAND,new ItemStack(lamp),hit))==null,"floor placement");
         }
         h.succeed();
     }
     @GameTest(template="empty") public static void savedStatesAndRotation(GameTestHelper h) {
-        for(var lamp:lamps()) for(var support:List.of(Direction.UP,Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST)) {
-            var s=lamp.defaultBlockState().setValue(PeachLantern.SUPPORT,support).setValue(PeachLantern.MANUAL,false).setValue(PeachLantern.POWERED,true);
+        for(var lamp:BeamLanternTests.lanterns()) for(var support:List.of(Direction.UP,Direction.NORTH,Direction.SOUTH,Direction.EAST,Direction.WEST)) {
+            var s=lamp.defaultBlockState().setValue(PeachLantern.SUPPORT,PeachLantern.Mount.forSide(support)).setValue(PeachLantern.MANUAL,false).setValue(PeachLantern.POWERED,true);
             var loaded=NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(),NbtUtils.writeBlockState(s));
             h.assertTrue(loaded.equals(s),"saved manual and power state");
-            h.assertTrue(s.rotate(Rotation.CLOCKWISE_90).getValue(PeachLantern.SUPPORT)==Rotation.CLOCKWISE_90.rotate(support),"rotate");
-            h.assertTrue(s.mirror(Mirror.FRONT_BACK).getValue(PeachLantern.SUPPORT)==Mirror.FRONT_BACK.mirror(support),"mirror");
-            h.assertTrue(!s.hasBlockEntity() && !s.isRandomlyTicking() && lamp.getStateDefinition().getPossibleStates().size()==20,"unexpected idle work");
+            h.assertTrue(s.rotate(Rotation.CLOCKWISE_90).getValue(PeachLantern.SUPPORT).side==Rotation.CLOCKWISE_90.rotate(support),"rotate");
+            h.assertTrue(s.mirror(Mirror.FRONT_BACK).getValue(PeachLantern.SUPPORT).side==Mirror.FRONT_BACK.mirror(support),"mirror");
+            h.assertTrue(!s.hasBlockEntity() && !s.isRandomlyTicking() && lamp.getStateDefinition().getPossibleStates().size()==24,"unexpected idle work");
         }
         h.succeed();
     }

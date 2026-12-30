@@ -58,6 +58,14 @@
         "model": "chinese_folklore:block/peach_lantern_mount",
         "y": 270
       }
+    },
+    {
+      "when": {
+        "support": "beam"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/garden_hook"
+      }
     }
   ]
 }

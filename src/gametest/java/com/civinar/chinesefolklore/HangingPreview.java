@@ -65,7 +65,7 @@ final class HangingPreview {
         }
         for (int sign : new int[]{-1,1}) {
             for (int y=0;y<5;y++) w.setBlock(origin.offset(4*sign,y,2),block(y==0?"square_base":"vermilion_pillar"),3);
-            w.setBlock(hanging(3*sign),HouseholdLights.RED.get().defaultBlockState(),3);
+            w.setBlock(hanging(3*sign),HouseholdLights.RED.get().defaultBlockState().setValue(PeachLantern.SUPPORT,PeachLantern.Mount.BEAM),3);
             var plant=origin.offset(3*sign,1,2);
             w.setBlock(plant.below(),block("cloud_stone_bricks"),3);
             w.setBlock(plant,Pottery.PLANTER.get().defaultBlockState(),3);

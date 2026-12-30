@@ -3,7 +3,7 @@ import math,random
 from PIL import Image,ImageDraw,ImageEnhance
 from mortuary import A,D,M,V,read,write
 from wildlife import localize,recipe,shapeless,tag
-from household_lights import box,model
+from household_lights import box,model,lantern_state
 
 INK='#172d32';SCALE='#294b50';RED='#a52d35';GOLD='#d5a64c';LIGHT='#f3d891';CREAM='#f2e4b8'
 
@@ -81,11 +81,16 @@ def objects():
         write(A/f'models/item/{name}.json',dict(parent=M+'block/'+name,display=dict(head=dict(rotation=[0,180,0],translation=[0,13,0],scale=[1,1,1]),gui=dict(rotation=[20,140,0],scale=[.8,.8,.8]))))
     for lit in (False,True):
         t=dict(textures,paper=M+'block/nian_lantern_'+('on' if lit else 'off'))
-        parts=[box([3,3,3,13,13,13],'mane'),box([3,5,2.8,13,12,3],'paper'),box([3,5,13,13,12,13.2],'paper'),box([2.8,5,3,3,12,13],'paper'),box([13,5,3,13.2,12,13],'paper'),
-               box([2,12,2,14,14,14],'frame'),box([4,2,2,12,4,14],'frame'),box([7,14,7,9,19,9],'frame'),box([7,0,7,9,3,9],'mane')]
+        parts=[box([3,3,3,13,13,13],'mane'),box([2,12,2,14,14,14],'frame'),box([4,2,2,12,4,14],'frame'),
+               box([7,14,7,9,16,9],'frame'),box([7,0,7,9,3,9],'mane')]
+        # Keep all four brows, eyes and fangs visible at any mounting angle.
+        for side,bounds in [('north',[3,4,2.8,13,12,3]),('south',[3,4,13,13,12,13.2]),
+                            ('west',[2.8,4,3,3,12,13]),('east',[13,4,3,13.2,12,13])]:
+            panel=box(bounds,'mane')
+            panel['faces'][side]=dict(texture='#paper',uv=[0,0,16,16])
+            parts.append(panel)
         model('nian_lantern_'+('on' if lit else 'off'),parts,t)
-    write(A/'blockstates/nian_lantern.json',dict(variants={f'support={f},manual={str(manual).lower()},powered={str(powered).lower()}':dict(model=M+'block/nian_lantern_'+('on' if manual or powered else 'off'),y=rot)
-          for f,rot in [('up',0),('north',0),('east',90),('south',180),('west',270)] for manual in (False,True) for powered in (False,True)}))
+    lantern_state('nian_lantern','nian_lantern_on')
     write(A/'models/item/nian_lantern.json',dict(parent=M+'block/nian_lantern_on'))
     write(A/'models/item/nian_horn.json',dict(parent=V+'item/generated',textures=dict(layer0=M+'item/nian_horn')))
     for name in ['nian_head','nian_lion_mask','nian_horn_stand','nian_lantern']:

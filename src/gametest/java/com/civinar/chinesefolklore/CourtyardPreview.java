@@ -74,7 +74,7 @@ final class CourtyardPreview {
             w.setBlock(base.offset(sign,0,0),block("cloud_stone_bricks"),3);
             w.setBlock(base.offset(sign*3,0,0),block("blue_bricks"),3);
             w.setBlock(base.offset(sign*3,1,0),south(LAMP.get()),3);
-            w.setBlock(base.offset(sign*3,3,0),LANTERN.get().defaultBlockState().setValue(PeachLantern.SUPPORT,Direction.NORTH),3);
+            w.setBlock(base.offset(sign*3,3,0),LANTERN.get().defaultBlockState().setValue(PeachLantern.SUPPORT,PeachLantern.Mount.NORTH),3);
             for(int z=0;z<15;z++) {
                 w.setBlock(base.offset(sign*9,0,z),block("blue_bricks"),3);
                 for(int y=1;y<=3;y++)w.setBlock(base.offset(sign*9,y,z),block("lime_wall"),3);

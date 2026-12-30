@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Hang the six basic lanterns on walls or ceilings. They start lit; interact empty-handed to toggle. Redstone forces them on, then restores your manual setting when power ends. No fuel needed."
+      "text": "Hang any of the seven lanterns on a wall, ceiling or beam. Plain and carved beams add a hook.$(br2)They start lit. Use an empty hand to toggle. Redstone forces them on until power ends, then restores your setting."
     },
     {
       "type": "patchouli:crafting",

@@ -35,7 +35,7 @@ final class WallDecorPreview {
         p.getInventory().clearContent();p.getAbilities().invulnerable=true;p.getAbilities().mayfly=true;p.getAbilities().flying=true;p.onUpdateAbilities();
         for(int x=-11;x<=11;x++)for(int z=-6;z<=13;z++)w.setBlock(base.offset(x,-1,z),block(x%3==0?"polished_bluestone":"bluestone"),3);
         for(int x=-7;x<=7;x++)for(int y=0;y<=6;y++)w.setBlock(base.offset(x,y,-1),block(Math.abs(x)==6?"vermilion_pillar":y==0?"blue_bricks":y==5?"dark_oak_carved_beam":y==6?"roof_tiles":"lime_wall"),3);
-        for(int x:new int[]{-5,5})w.setBlock(base.offset(x,4,0),LANTERN.get().defaultBlockState().setValue(PeachLantern.SUPPORT,Direction.NORTH),3);
+        for(int x:new int[]{-5,5})w.setBlock(base.offset(x,4,0),LANTERN.get().defaultBlockState().setValue(PeachLantern.SUPPORT,PeachLantern.Mount.NORTH),3);
         for(int[] art:new int[][]{{-4,0},{-2,0},{2,2}})put(p,art[0],2,SCROLL.get().defaultBlockState().setValue(FACE,Direction.SOUTH).setValue(STYLE,art[1]));
         put(p,4,2,TAIJI.get().defaultBlockState().setValue(FACE,Direction.SOUTH));
         for(int x:new int[]{-5,5}) {w.setBlock(base.offset(x,0,1),Blocks.POLISHED_ANDESITE.defaultBlockState(),3);w.setBlock(base.offset(x,1,1),Blocks.POTTED_BAMBOO.defaultBlockState(),3);}

@@ -178,7 +178,7 @@ public class FolkloreTests {
         h.assertTrue(h.getBlockState(P).isAir(),"unsupported lantern");
         for(Direction side:Direction.Plane.HORIZONTAL) {
             h.setBlock(P.relative(side), Blocks.STONE);
-            h.setBlock(P,LANTERN.get().defaultBlockState().setValue(PeachLantern.SUPPORT,side));
+            h.setBlock(P,LANTERN.get().defaultBlockState().setValue(PeachLantern.SUPPORT,PeachLantern.Mount.forSide(side)));
             h.assertTrue(h.getBlockState(P).canSurvive(h.getLevel(),h.absolutePos(P)),"invalid wall mount "+side);
             h.setBlock(P.relative(side),Blocks.AIR);
             h.assertTrue(h.getBlockState(P).isAir(),"detached wall mount "+side);

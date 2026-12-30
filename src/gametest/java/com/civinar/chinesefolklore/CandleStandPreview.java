@@ -62,7 +62,7 @@ final class CandleStandPreview {
         }
         for (int sign:new int[]{-1,1}) {
             for (int y=0;y<=4;y++) w.setBlock(origin.offset(4*sign,y,2),block(y==0?"square_base":"vermilion_pillar"),3);
-            w.setBlock(origin.offset(3*sign,3,1),HouseholdLights.WHITE.get().defaultBlockState().setValue(PeachLantern.SUPPORT,Direction.NORTH),3);
+            w.setBlock(origin.offset(3*sign,3,1),HouseholdLights.WHITE.get().defaultBlockState().setValue(PeachLantern.SUPPORT,PeachLantern.Mount.NORTH),3);
             var pos=piece(2*sign);
             w.setBlock(pos.below(),block("cloud_stone_bricks"),3);
             w.setBlock(pos,Pottery.PLANTER.get().defaultBlockState(),3);

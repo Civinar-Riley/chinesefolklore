@@ -50,6 +50,16 @@ def textures():
                 d.polygon([(6,15),(10,11),(18,12),(21,8),(25,9),(27,13),(23,14),(22,19),(12,20),(9,17)],fill=c)
                 d.line((12,18,11,24,8,24),fill=c,width=2);d.line((19,18,22,24,25,24),fill=c,width=2)
                 d.line((8,14,4,11,3,14),fill=c,width=2);d.point((24,11),fill=color)
+            # Draw the rails into the silk, including small return corners and a narrow gilded rim.
+            frame,ink,brass,shine='#53261d','#8d3623','#dc8d30','#ffe397'
+            for y,c in enumerate((frame,brass,shine,ink)):
+                d.line((0,y,31,y),fill=c);d.line((0,31-y,31,31-y),fill=c)
+            for x,c in enumerate((frame,ink,brass)):
+                d.line((x,0,x,31),fill=c);d.line((31-x,0,31-x,31),fill=c)
+            for x,sx in [(3,1),(28,-1)]:
+                for y,sy in [(4,1),(27,-1)]:
+                    d.line([(x,y+4*sy),(x,y),(x+6*sx,y),(x+6*sx,y+2*sy),(x+3*sx,y+2*sy)],fill=ink)
+                    d.point((x+sx,y+sy),fill=brass)
         im.save(folder/f'lantern_{kind}_on.png')
         ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(.72)).enhance(.53).save(folder/f'lantern_{kind}_off.png')
     for name,_,_ in CUTS:
@@ -81,21 +91,32 @@ def red_parts(small=False, y=0):
             box([6,13,6,10,14,10],'gold'),box([7,14,7,9,16,9]),box([7,0,7,9,3,9],'tassel')]
 
 def hex_parts():
-    e=[]
+    # Six true facets. Use the full artwork on each outer face instead of cropping it to block UVs.
     panels=[(8,4,0,4),(8,12,0,4),(4,6,45,sqrt(32)),(12,6,-45,sqrt(32)),(4,10,-45,sqrt(32)),(12,10,45,sqrt(32))]
+    parts=[]
     for x,z,angle,length in panels:
-        p=box([x-length/2,4,z-.2,x+length/2,12,z+.2],'paper')
-        if angle:p['rotation']=dict(origin=[x,8,z],axis='y',angle=angle)
-        e.append(p)
-        for y in [3.5,12]:
-            p=box([x-length/2-.3,y,z-.4,x+length/2+.3,y+.5,z+.4],'gold')
-            if angle:p['rotation']=dict(origin=[x,8,z],axis='y',angle=angle)
-            e.append(p)
-    for x,z in [(6,4),(10,4),(14,8),(10,12),(6,12),(2,8)]:e.append(box([x-.35,4,z-.35,x+.35,12,z+.35]))
-    e.extend([box([7,13,7,9,16,9]),box([7,0,7,9,3.5,9],'tassel')])
-    return e
+        panel=box([x-length/2,3.5,z-.22,x+length/2,12.5,z+.22],'frame')
+        for side in ('north','south'):
+            panel['faces'][side]=dict(texture='#paper',uv=[0,0,16,16])
+        if angle:panel['rotation']=dict(origin=[x,8,z],axis='y',angle=angle)
+        parts.append(panel)
+    # The two braces meet both flat faces, the top hanger and the lower tassel.
+    parts.extend([box([6,12,4,10,13,12],'gold'),box([6,3,4,10,4,12],'gold'),
+                  box([7,13,7,9,16,9]),box([7,0,7,9,3,9],'tassel')])
+    return parts
+
+def lantern_state(name, lit_model=None):
+    layers=[dict(when={'OR':[{'powered':'true'},{'manual':'true'}]},apply=dict(model=B+(lit_model or name))),
+            dict(when={'powered':'false','manual':'false'},apply=dict(model=B+name+'_off'))]
+    for i,side in enumerate(('north','east','south','west')):
+        mount=dict(model=B+'peach_lantern_mount')
+        if i: mount['y']=i*90
+        layers.append(dict(when=dict(support=side),apply=mount))
+    layers.append(dict(when=dict(support='beam'),apply=dict(model=B+'garden_hook')))
+    write(A/f'blockstates/{name}.json',dict(multipart=layers))
 
 def models():
+    lantern_state('peach_lantern')
     for name,_,_ in LAMPS:
         kind='red' if name in ('red_lantern','red_lantern_string') else 'white' if name=='white_paper_lantern' else 'palace' if name=='palace_lantern' else 'shadow'
         if name=='red_lantern':parts=red_parts()
@@ -106,10 +127,7 @@ def models():
         else:parts=hex_parts()
         for on in [True,False]:
             model(name if on else name+'_off',parts,dict(frame=B+'lantern_frame',paper=B+f'lantern_{kind}_'+('on' if on else 'off'),gold=B+'lantern_gold',tassel=B+'lantern_tassel'))
-        parts=[dict(when={'OR':[{'powered':'true'},{'manual':'true'}]},apply=dict(model=B+name)),
-               dict(when={'powered':'false','manual':'false'},apply=dict(model=B+name+'_off'))]
-        parts.extend(dict(when=dict(support=d),apply=dict(model=B+'peach_lantern_mount',**({'y':i*90} if i else {}))) for i,d in enumerate(['north','east','south','west']))
-        write(A/f'blockstates/{name}.json',dict(multipart=parts))
+        lantern_state(name)
         write(A/f'models/item/{name}.json',dict(parent=B+name))
     for name,_,_ in CUTS:
         model(name,[box([1,1,15.8,15,15,15.9],'paper',[0,0,16,16])],dict(frame=B+'lantern_frame',paper=B+name))
@@ -142,7 +160,7 @@ def resources():
 
 def guide():
     for locale,zh in [('zh_cn',True),('en_us',False)]:
-        pages=[dict(type='patchouli:text',text=('六款基础灯笼可挂在墙面或天花板，放下就亮，空手右键切换。红石有信号时强制点亮，断电后恢复手动状态。无需燃料。' if zh else 'Hang the six basic lanterns on walls or ceilings. They start lit; interact empty-handed to toggle. Redstone forces them on, then restores your manual setting when power ends. No fuel needed.'))]
+        pages=[dict(type='patchouli:text',text=('七款灯笼都能挂在墙上、天花板下或横梁底面。普通梁和雕花梁会自动加挂钩。$(br2)放下就亮，空手右键开关。红石通电时强制点亮，断电后恢复原来的开关状态。无需燃料。' if zh else 'Hang any of the seven lanterns on a wall, ceiling or beam. Plain and carved beams add a hook.$(br2)They start lit. Use an empty hand to toggle. Redstone forces them on until power ends, then restores your setting.'))]
         pages += [dict(type='patchouli:crafting',recipe=M+a,recipe2=M+b) for a,b in [('peach_lantern','red_lantern'),('white_paper_lantern','palace_lantern'),('shadow_lantern','red_lantern_string'),('red_papercut','river_lantern')]]
         pages += [dict(type='patchouli:text',text=('窗花可贴在坚固墙面、玻璃、玻璃板与木窗格上。切石机可在四种剪纸之间无损转换，两片任意剪纸配一盏六角宫灯制作走马灯。图案为静态剪影。$(br2)手持普通河灯，对静水水面右键放出。河灯静浮发光，不会漂走；撤去承托水面只掉落自身一次。普通河灯亮度为 12。' if zh else 'Attach cut paper to solid walls, glass, panes or wooden lattice. Stonecutters swap all four designs one for one. Combine any two cuts with a palace lantern for a static shadow lantern.$(br2)Use a river lantern on still water. It stays in place and shines at light level 12. Removing its supporting water drops it once.'))]
         write(A/'patchouli_books/minsu_zhiguai'/locale/'entries/household_lights.json',dict(name='灯火与剪纸' if zh else 'Lanterns and Cut Paper',category=M+'basics',icon=M+'red_lantern',sortnum=20,pages=pages))
