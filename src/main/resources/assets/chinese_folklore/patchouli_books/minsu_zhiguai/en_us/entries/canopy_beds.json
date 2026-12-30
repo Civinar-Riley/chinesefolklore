@@ -1,0 +1,35 @@
+{
+  "name": "Canopy Beds",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:dark_oak_red_canopy_bed",
+  "sortnum": 31,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Canopy Beds",
+      "text": "Canopy beds occupy 2×3×3 blocks. Peachwood and dark oak frames each have red, blue and plain curtains. The head points in the placement direction. All 18 spaces, six floor supports and boundaries are checked before consuming an item.$(br2)Use either side of the frame or canopy to choose its independent pillow. Two players can sleep together. Vanilla sleep and respawn rules apply: daytime use sets a spawn point; night or thunder allows sleep. Monsters and solid obstructions prevent rest."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Waking, disconnecting and dying leave no occupancy flag. Breaking any part or floor support returns one bed and wakes sleepers. Unloaded sections are cleaned when their chunks return, without forcing loads.$(br2)Respawning searches safe positions beside the selected pillow first; an incomplete bed or fully blocked surroundings invalidates it. Beds explode in the Nether and End, as vanilla beds do. Curtains do not block exit. Empty beds have no seat entities or idle tickers."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_red_canopy_bed",
+      "recipe2": "chinese_folklore:dark_oak_red_canopy_bed",
+      "text": "Craft two matching beds, three matching wool and four planks in any order. Plain curtains use white beds and white wool."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_blue_canopy_bed",
+      "recipe2": "chinese_folklore:dark_oak_blue_canopy_bed",
+      "text": "Craft two matching beds, three matching wool and four planks in any order. Plain curtains use white beds and white wool."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:peach_plain_canopy_bed",
+      "recipe2": "chinese_folklore:dark_oak_plain_canopy_bed",
+      "text": "Craft two matching beds, three matching wool and four planks in any order. Plain curtains use white beds and white wool."
+    }
+  ]
+}

@@ -730,5 +730,11 @@
   "storage.chinese_folklore.normal_hint": "36格共享收纳 · 金色拉手表示已指定材料",
   "storage.chinese_folklore.sample_hint": "用光标上的样品指定；空手清除，已有材料须相同。",
   "storage.chinese_folklore.reserved": "指定：%s（空屉）",
-  "storage.chinese_folklore.unassigned": "空屉"
+  "storage.chinese_folklore.unassigned": "空屉",
+  "block.chinese_folklore.peach_red_canopy_bed": "桃木红幔架子床",
+  "block.chinese_folklore.peach_blue_canopy_bed": "桃木蓝幔架子床",
+  "block.chinese_folklore.peach_plain_canopy_bed": "桃木素幔架子床",
+  "block.chinese_folklore.dark_oak_red_canopy_bed": "深色橡木红幔架子床",
+  "block.chinese_folklore.dark_oak_blue_canopy_bed": "深色橡木蓝幔架子床",
+  "block.chinese_folklore.dark_oak_plain_canopy_bed": "深色橡木素幔架子床"
 }

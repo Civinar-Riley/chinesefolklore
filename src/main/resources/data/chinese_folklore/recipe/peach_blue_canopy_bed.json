@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:blue_bed"
+    },
+    {
+      "item": "minecraft:blue_bed"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "chinese_folklore:peach_planks"
+    },
+    {
+      "item": "minecraft:blue_wool"
+    },
+    {
+      "item": "minecraft:blue_wool"
+    },
+    {
+      "item": "minecraft:blue_wool"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:peach_blue_canopy_bed",
+    "count": 1
+  }
+}

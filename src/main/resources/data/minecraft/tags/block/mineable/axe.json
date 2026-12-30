@@ -91,6 +91,12 @@
     "chinese_folklore:peach_cabinet",
     "chinese_folklore:peach_medicine_cabinet",
     "chinese_folklore:dark_oak_cabinet",
-    "chinese_folklore:dark_oak_medicine_cabinet"
+    "chinese_folklore:dark_oak_medicine_cabinet",
+    "chinese_folklore:peach_red_canopy_bed",
+    "chinese_folklore:peach_blue_canopy_bed",
+    "chinese_folklore:peach_plain_canopy_bed",
+    "chinese_folklore:dark_oak_red_canopy_bed",
+    "chinese_folklore:dark_oak_blue_canopy_bed",
+    "chinese_folklore:dark_oak_plain_canopy_bed"
   ]
 }

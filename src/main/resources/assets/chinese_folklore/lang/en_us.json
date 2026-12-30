@@ -730,5 +730,11 @@
   "storage.chinese_folklore.normal_hint": "36 shared drawers · Gold pulls mark assigned materials",
   "storage.chinese_folklore.sample_hint": "Use a carried sample to assign, or empty cursor to clear. Stored items must match.",
   "storage.chinese_folklore.reserved": "Reserved: %s (empty)",
-  "storage.chinese_folklore.unassigned": "Empty"
+  "storage.chinese_folklore.unassigned": "Empty",
+  "block.chinese_folklore.peach_red_canopy_bed": "Peachwood Red Canopy Bed",
+  "block.chinese_folklore.peach_blue_canopy_bed": "Peachwood Blue Canopy Bed",
+  "block.chinese_folklore.peach_plain_canopy_bed": "Peachwood Plain Canopy Bed",
+  "block.chinese_folklore.dark_oak_red_canopy_bed": "Dark Oak Red Canopy Bed",
+  "block.chinese_folklore.dark_oak_blue_canopy_bed": "Dark Oak Blue Canopy Bed",
+  "block.chinese_folklore.dark_oak_plain_canopy_bed": "Dark Oak Plain Canopy Bed"
 }

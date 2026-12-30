@@ -603,3 +603,6 @@ furniture.generate()
 
 import storage_furniture
 storage_furniture.generate()
+
+import canopy_beds
+canopy_beds.generate()

@@ -126,7 +126,7 @@ public class FieldToolTests {
     }
     @GameTest(template="empty") public static void compassRadiusAndNearest(GameTestHelper h) {
         var p=navigator(h,1);var w=h.getLevel();var far=mob(h,Fuzhou.QING.get(),p,0,0,32);
-        h.assertTrue(Wayfinding.evil(w,p).kind()==1 && Wayfinding.evil(w,p).bearing()==4,"32-block boundary");
+        var boundary=Wayfinding.evil(w,p);h.assertTrue(boundary.kind()==1 && boundary.bearing()==4,"32-block boundary: "+boundary+" distance="+p.distanceToSqr(far)+" chunkLoaded="+(w.getChunkSource().getChunkNow(far.chunkPosition().x,far.chunkPosition().z)!=null));
         far.setPos(p.position().add(0,0,32.01));h.assertFalse(Wayfinding.evil(w,p).found(),"outside radius");
         var cow=mob(h,EntityType.COW,p,0,0,1);var a=mob(h,Fuzhou.QING.get(),p,5,0,0);
         var b=mob(h,Fuzhou.QING.get(),p,-8,0,0);h.assertTrue(Wayfinding.evil(w,p).bearing()==2 && cow.getHealth()==cow.getMaxHealth() && a.getHealth()==a.getMaxHealth() && b.getHealth()==b.getMaxHealth(),"nearest spirit selection");h.succeed();

@@ -54,16 +54,17 @@ public final class PendingStorageRemoval extends SavedData {
         root.putInt("Version",1);var list=new ListTag();
         for(var parts:waiting.values())for(var entry:parts.entrySet()) {
             var s=entry.getValue();var tag=new CompoundTag();tag.putLong("Pos",entry.getKey().asLong());tag.putString("Block",BuiltInRegistries.BLOCK.getKey(s.getBlock()).toString());
-            tag.putString("Facing",s.getValue(StorageFurniture.FACE).getName());tag.putInt("Part",s.getValue(StorageFurniture.PART));list.add(tag);
+            tag.putString("Facing",s.getValue(StorageFurniture.FACE).getName());tag.putInt("Part",s.getBlock() instanceof CanopyBed?s.getValue(CanopyBed.PART):s.getValue(StorageFurniture.PART));list.add(tag);
         }root.put("Pending",list);return root;
     }
     static PendingStorageRemoval load(CompoundTag root,HolderLookup.Provider r) {
         var data=new PendingStorageRemoval();
         for(var value:root.getList("Pending",Tag.TAG_COMPOUND)) {
             var tag=(CompoundTag)value;var key=ResourceLocation.tryParse(tag.getString("Block"));var facing=Direction.byName(tag.getString("Facing"));int part=tag.getInt("Part");
-            if(key==null || facing==null || !facing.getAxis().isHorizontal() || part<0 || part>3)continue;
-            var b=BuiltInRegistries.BLOCK.get(key);if(!(b instanceof StorageFurniture))continue;
-            data.keep(BlockPos.of(tag.getLong("Pos")),b.defaultBlockState().setValue(StorageFurniture.FACE,facing).setValue(StorageFurniture.PART,part));
+            if(key==null || facing==null || !facing.getAxis().isHorizontal() || part<0)continue;
+            var b=BuiltInRegistries.BLOCK.get(key);
+            if(b instanceof StorageFurniture && part<4)data.keep(BlockPos.of(tag.getLong("Pos")),b.defaultBlockState().setValue(StorageFurniture.FACE,facing).setValue(StorageFurniture.PART,part));
+            else if(b instanceof CanopyBed && part<18)data.keep(BlockPos.of(tag.getLong("Pos")),b.defaultBlockState().setValue(CanopyBed.FACE,facing).setValue(CanopyBed.PART,part));
         }return data;
     }
 }
