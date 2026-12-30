@@ -56,7 +56,7 @@ final class WallMirror extends Block implements EntityBlock {
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState s) { return new Mount(pos,s); }
     @Override public void setPlacedBy(Level w,BlockPos pos,BlockState s,LivingEntity owner,ItemStack stack) {
-        if (w.getBlockEntity(pos) instanceof Mount m) { m.stack=stack.copyWithCount(1);m.setChanged(); }
+        if (w.getBlockEntity(pos) instanceof Mount m) { m.stack=stack.copyWithCount(1);m.owner=owner==null?null:owner.getUUID();m.setChanged(); }
     }
     @Override public BlockState playerWillDestroy(Level w,BlockPos pos,BlockState s,Player player) {
         if (player.isCreative() && w.getBlockEntity(pos) instanceof Mount m) m.stack=ItemStack.EMPTY;
@@ -71,20 +71,24 @@ final class WallMirror extends Block implements EntityBlock {
     }
     static final class Mount extends BlockEntity {
         ItemStack stack=ItemStack.EMPTY;
+        java.util.UUID owner;
         Mount(BlockPos pos,BlockState s) { super(TYPE.get(),pos,s); }
         boolean shinesOn(PathfinderMob mob) {
             if (!(level instanceof ServerLevel w) || isRemoved() || !getBlockState().getValue(LIT)
                     || !RitualWeapons.readyMirror(stack) || mob instanceof CorpseKing || Sealing.protectedTarget(mob)) return false;
+            var ownerPlayer=owner==null?null:w.getPlayerByUUID(owner);
+            if(mob instanceof WanderingGhost ghost && ghost.festivalBound() && (ownerPlayer==null || !GhostFestival.allowed(ghost,ownerPlayer)))return false;
             var face=getBlockState().getValue(FACE);
             var center=worldPosition.getCenter(); var end=mob.getBoundingBox().getCenter();
             if (!RitualWeapons.cone(Vec3.atLowerCornerOf(face.getNormal()),end.subtract(center),8)) return false;
             return w.clip(new ClipContext(center,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mob)).getType()==HitResult.Type.MISS;
         }
         @Override protected void saveAdditional(CompoundTag n,HolderLookup.Provider p) {
-            super.saveAdditional(n,p); if (!stack.isEmpty()) n.put("Mirror",stack.save(p));
+            super.saveAdditional(n,p); if (!stack.isEmpty()) n.put("Mirror",stack.save(p));if(owner!=null)n.putUUID("Owner",owner);
         }
         @Override protected void loadAdditional(CompoundTag n,HolderLookup.Provider p) {
             super.loadAdditional(n,p); stack=ItemStack.parseOptional(p,n.getCompound("Mirror"));
+            owner=n.hasUUID("Owner")?n.getUUID("Owner"):null;
         }
         @Override public void onLoad() {
             super.onLoad(); if (getBlockState().getValue(LIT) && level instanceof ServerLevel w) IncenseAura.track(w,this);

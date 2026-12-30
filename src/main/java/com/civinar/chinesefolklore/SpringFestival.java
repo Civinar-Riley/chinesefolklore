@@ -111,7 +111,7 @@ public final class SpringFestival extends SavedData {
         var book=get(w);BlockPos chosen=null;double distance=Double.MAX_VALUE;
         for(var pos:BlockPos.betweenClosed(source.offset(-8,-4,-8),source.offset(8,4,8))) {
             if(!w.hasChunkAt(pos) || !(w.getBlockEntity(pos) instanceof Offerings) || !eligible(w,p,pos,16)
-                    || book.active.containsKey(pos) || !book.unused(pos,w.getGameTime()))continue;
+                    || book.active.containsKey(pos) || GhostFestival.get(w).active.containsKey(pos) || !book.unused(pos,w.getGameTime()))continue;
             double d=source.distSqr(pos);if(d>=distance || !inspect(w,pos,p).ready())continue;
             chosen=pos.immutable();distance=d;
         }
@@ -121,7 +121,7 @@ public final class SpringFestival extends SavedData {
     boolean ticket(Player p,BlockPos site,long now) {var t=invitations.get(p.getUUID());return t!=null && t.site.equals(site) && now<=t.until;}
     boolean begin(ServerLevel w,BlockPos site,Player p) {
         long now=w.getGameTime();
-        if(!SPRING_ENABLED.get() || w.getDifficulty()==Difficulty.PEACEFUL || active.containsKey(site) || !unused(site,now)
+        if(!SPRING_ENABLED.get() || w.getDifficulty()==Difficulty.PEACEFUL || active.containsKey(site) || GhostFestival.get(w).active.containsKey(site) || !unused(site,now)
                 || !ticket(p,site,now) || !eligible(w,p,site,16) || !inspect(w,site,p).ready()
                 || ((Offerings)w.getBlockEntity(site)).active!=null)return false;
         var f=new Session(UUID.randomUUID(),site,p.getUUID(),NIAN_HEALTH.get(),now+300);
@@ -284,6 +284,7 @@ public final class SpringFestival extends SavedData {
     @SubscribeEvent public static void commands(RegisterCommandsEvent e) {
         e.getDispatcher().register(Commands.literal("folklore").then(Commands.literal("festival").executes(ctx->{
             var p=ctx.getSource().getPlayerOrException();var book=get(p.serverLevel());BlockPos pos=null;
+            if(GhostFestival.openNearby(p))return 1;
             var ticket=book.invitations.get(p.getUUID());if(ticket!=null && ticket.until>=p.serverLevel().getGameTime())pos=ticket.site;
             if(pos==null)pos=book.active.keySet().stream().filter(at->at.closerToCenterThan(p.position(),32)).min(Comparator.comparingDouble(at->at.distToCenterSqr(p.position()))).orElse(null);
             if(pos!=null)SpringMenu.open(p,pos);else p.displayClientMessage(text("no_event"),false);return 1;

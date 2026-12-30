@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "chinese_folklore:lotus_river_lantern"
+    },
+    "title": {
+      "translate": "advancement.chinese_folklore.ghosts_home"
+    },
+    "description": {
+      "translate": "advancement.chinese_folklore.ghosts_home.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

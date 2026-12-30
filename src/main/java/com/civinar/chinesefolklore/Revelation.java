@@ -34,10 +34,11 @@ final class Revelation extends Item {
             } else {
                 if (p.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.fail(stack);
                 var targets=w.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(12),m->m.isAlive() && p.distanceToSqr(m)<=144
-                        && (m.getType().is(SPIRITS) || Sealing.zombie(m) && m.isInvisible()));
+                        && (m.getType().is(SPIRITS) || Sealing.zombie(m) && m.isInvisible())
+                        && (!(m instanceof WanderingGhost g) || !g.festivalBound() || GhostFestival.allowed(g,p)));
                 if (targets.isEmpty()) { p.displayClientMessage(msg("no_spirit"),true); return InteractionResultHolder.fail(stack); }
                 for (var m:targets) {
-                    if (m instanceof WanderingGhost ghost) ghost.reveal(400);
+                    if (m instanceof WanderingGhost ghost) ghost.reveal(p,400);
                     else {
                         if (m instanceof PaperDoll doll) doll.unmask();
                         m.addEffect(new MobEffectInstance(MobEffects.GLOWING,400,0,false,false,true));

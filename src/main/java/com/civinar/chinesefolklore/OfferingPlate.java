@@ -49,7 +49,7 @@ final class OfferingPlate extends Block implements EntityBlock {
             if (stack.isEmpty()) {
                 if (plate.portions==0) return ItemInteractionResult.FAIL;
                 p.getInventory().placeItemBackInInventory(plate.take());
-            } else if (plate.add(stack)) stack.consume(1,p);
+            } else if (plate.add(stack,p.getUUID())) stack.consume(1,p);
             else {
                 p.displayClientMessage(Fuzhou.msg("plate_limit"),true);
                 return ItemInteractionResult.FAIL;
@@ -70,19 +70,24 @@ final class OfferingPlate extends Block implements EntityBlock {
     static final class Contents extends BlockEntity {
         private ItemStack food=ItemStack.EMPTY;
         private int portions;
+        private final java.util.List<java.util.UUID> donors=new java.util.ArrayList<>();
         Contents(BlockPos pos,BlockState state) { super(CONTENTS.get(),pos,state); }
         ItemStack food() { return food; }
         int portions() { return portions; }
-        boolean add(ItemStack stack) {
+        java.util.UUID donor() {return donors.isEmpty()?null:donors.getFirst();}
+        boolean add(ItemStack stack) {return add(stack,null);}
+        boolean add(ItemStack stack,java.util.UUID donor) {
             if (stack.isEmpty() || !stack.has(DataComponents.FOOD) || portions>=16
                     || portions>0 && !ItemStack.isSameItemSameComponents(stack,food)) return false;
             if (portions++==0) food=stack.copyWithCount(1);
+            donors.add(donor);
             sync();
             return true;
         }
         ItemStack take() {
             if (portions==0) return ItemStack.EMPTY;
             var result=food.copy();
+            if(!donors.isEmpty())donors.removeFirst();
             if (--portions==0) food=ItemStack.EMPTY;
             sync();
             return result;
@@ -100,6 +105,7 @@ final class OfferingPlate extends Block implements EntityBlock {
             if (portions>0) {
                 tag.put("Food",food.save(registries));
                 tag.putInt("Portions",portions);
+                for(int i=0;i<donors.size();i++)if(donors.get(i)!=null)tag.putUUID("Donor"+i,donors.get(i));
             }
         }
         @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries) {
@@ -107,6 +113,7 @@ final class OfferingPlate extends Block implements EntityBlock {
             food=ItemStack.parseOptional(registries,tag.getCompound("Food")).copyWithCount(1);
             portions=food.has(DataComponents.FOOD) ? Math.clamp(tag.getInt("Portions"),0,16) : 0;
             if (portions==0) food=ItemStack.EMPTY;
+            donors.clear();for(int i=0;i<portions;i++)donors.add(tag.hasUUID("Donor"+i)?tag.getUUID("Donor"+i):null);
         }
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
         @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) { return saveWithoutMetadata(registries); }

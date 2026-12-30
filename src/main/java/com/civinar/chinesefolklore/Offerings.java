@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 final class Offerings extends BlockEntity {
     final NonNullList<ItemStack> items=NonNullList.withSize(3,ItemStack.EMPTY);
     final byte[] rotation=new byte[3];
+    final java.util.UUID[] donors=new java.util.UUID[3];
     RitualMenu active;
     Offerings(BlockPos pos,BlockState state) { super(Rites.OFFERINGS.get(),pos,state); }
     void sync() {
@@ -21,11 +22,13 @@ final class Offerings extends BlockEntity {
         super.saveAdditional(tag,registries);
         tag.putInt("Version",1); tag.putByteArray("Angles",rotation);
         ContainerHelper.saveAllItems(tag,items,registries);
+        for(int i=0;i<3;i++)if(donors[i]!=null && !items.get(i).isEmpty())tag.putUUID("Donor"+i,donors[i]);
     }
     @Override protected void loadAdditional(CompoundTag tag,HolderLookup.Provider registries) {
         super.loadAdditional(tag,registries);
         items.clear(); ContainerHelper.loadAllItems(tag,items,registries);
         var angles=tag.getByteArray("Angles");
+        for(int i=0;i<3;i++)donors[i]=tag.hasUUID("Donor"+i)?tag.getUUID("Donor"+i):null;
         if (angles.length==3) System.arraycopy(angles,0,rotation,0,3);
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }

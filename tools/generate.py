@@ -588,3 +588,6 @@ door_wards.generate()
 
 import nian
 nian.generate()
+
+import zhongyuan
+zhongyuan.generate()

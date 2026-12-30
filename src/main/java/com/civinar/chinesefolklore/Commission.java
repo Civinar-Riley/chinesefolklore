@@ -69,6 +69,11 @@ public enum Commission {
         Handbook.knowledge(p).putInt("ghostsAtRest",REPOSE.progress(p)+1);
         sync(p);
     }
+    static void festivalRepose(Player p,WanderingGhost ghost) {
+        if(REPOSE.state(p)!=ACTIVE || REPOSE.progress(p)>=REPOSE.goal)return;
+        var ledger=Escort.get(p.level().getServer());if(!ledger.delivered.add(ghost.getUUID()))return;ledger.setDirty();
+        Handbook.knowledge(p).putInt("ghostsAtRest",REPOSE.progress(p)+1);sync(p);
+    }
     boolean claim(Player p) {
         if (state(p)!=ACTIVE || progress(p)<goal) return false;
         int payment=reward(Garments.OFFICIAL.full(p));

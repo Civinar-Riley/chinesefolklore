@@ -51,7 +51,7 @@ final class RitualMenu extends AbstractContainerMenu {
     private long checkAt;
     private record Position(Offerings tray,int slot) {
         ItemStack item() { return tray.items.get(slot); }
-        void remove() { tray.items.set(slot,ItemStack.EMPTY); tray.sync(); }
+        void remove() {tray.donors[slot]=null;tray.items.set(slot,ItemStack.EMPTY);tray.sync();}
     }
     private final List<Position> items=new ArrayList<>();
     private final List<LivingEntity> targets=new ArrayList<>();
@@ -87,7 +87,7 @@ final class RitualMenu extends AbstractContainerMenu {
         return switch (rite()) {
             case PURIFY -> e instanceof Player && e.hasEffect(CorpsePoison.POISON);
             case BANISH -> e instanceof Mob m && Escort.valid(m) && Sealing.zombie(m) && m.hasEffect(Sealing.SEALED);
-            case REPOSE -> e instanceof WanderingGhost ghost && ghost.availableTo(this) && (due==0 || ghost==reserved && ghost.inRitual());
+            case REPOSE -> e instanceof WanderingGhost ghost && GhostFestival.canRepose(ghost,viewer,center) && ghost.availableTo(this) && (due==0 || ghost==reserved && ghost.inRitual());
             case BELL_RITE, PRAYER -> false;
         };
     }
@@ -119,6 +119,8 @@ final class RitualMenu extends AbstractContainerMenu {
     boolean inspect() {
         if (!stillValid(viewer)) return false;
         var world=(ServerLevel)viewer.level();
+        var festival=GhostFestival.get(world).active.get(center);
+        if(SpringFestival.get(world).active.containsKey(center) || festival!=null && (!festival.started || rite()!=Rite.REPOSE || !festival.accepts(viewer)))return false;
         var state=table.getBlockState();
         if (!(state.getBlock() instanceof OfferingTable t) || !t.altar || state.getValue(OfferingTable.PART)!=1) return false;
         items.clear(); targets.clear(); ding=null;
@@ -233,16 +235,21 @@ final class RitualMenu extends AbstractContainerMenu {
         var world=(ServerLevel)viewer.level();
         for (int i=2;i<=(rite()==Rite.REPOSE ? 2 : 4);i++) {
             int needed=cost(i);
-            for (var item:items) if (needed>0 && item.item().is(ingredient(i))) { item.remove(); needed--; }
+            for (var item:items) if (needed>0 && item.item().is(ingredient(i))) {
+                if(rite()==Rite.REPOSE && reserved!=null && reserved.festivalBound())GhostFestival.offering(world,center,item.tray.donors[item.slot]);
+                item.remove();needed--;
+            }
         }
         if (rite()==Rite.REPOSE) {
+            if(reserved.festivalBound())GhostFestival.offering(world,center,plate.donor());
             plate.take();
             world.sendParticles(ParticleTypes.END_ROD,reserved.getX(),reserved.getY()+.8,reserved.getZ(),32,.25,.5,.25,.035);
             world.playSound(null,reserved.blockPosition(),net.minecraft.sounds.SoundEvents.AMETHYST_BLOCK_CHIME,
                     net.minecraft.sounds.SoundSource.BLOCKS,.85f,1.2f);
-            Commission.laidToRest(viewer,reserved);
+            boolean event=reserved.festivalBound();
+            if(event)GhostFestival.reposed(reserved,viewer,center);else Commission.laidToRest(viewer,reserved);
             reserved.discard();
-            viewer.giveExperiencePoints(5);
+            if(!event)viewer.giveExperiencePoints(5);
             viewer.getInventory().placeItemBackInInventory(new ItemStack(Items.BOWL));
         } else if (rite()==Rite.PRAYER) Prayer.grant(viewer);
         else if (rite()==Rite.BELL_RITE) {

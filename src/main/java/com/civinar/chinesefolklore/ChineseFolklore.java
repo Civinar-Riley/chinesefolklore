@@ -54,6 +54,7 @@ public final class ChineseFolklore {
     static final ModConfigSpec.BooleanValue FRIENDLY_FIRE = CONFIG.translation("chinese_folklore.configuration.firecrackerFriendlyFire").comment("Allow firecrackers to hurt players, tamed animals, villagers, friendly Taoists and protected procession targets. PvP rules still apply.").define("firecrackerFriendlyFire", false);
     static final ModConfigSpec.DoubleValue KING_HEALTH = CONFIG.defineInRange("corpseKingHealthMultiplier", 1.0, .1, 10.0);
     static final ModConfigSpec.BooleanValue SPRING_ENABLED = CONFIG.define("springFestival", true);
+    static final ModConfigSpec.BooleanValue GHOST_ENABLED = CONFIG.define("ghostFestival", true);
     static final ModConfigSpec.DoubleValue NIAN_HEALTH = CONFIG.defineInRange("nianHealthMultiplier", 1.0, .1, 10.0);
     static { Trade.configure(CONFIG); }
     static final ModConfigSpec SPEC = CONFIG.build();
@@ -166,6 +167,7 @@ public final class ChineseFolklore {
         Gong.register();
         DoorWards.register(bus);
         Nian.register(bus);
+        GhostFestival.register();
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);

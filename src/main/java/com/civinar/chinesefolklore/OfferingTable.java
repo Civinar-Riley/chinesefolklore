@@ -71,18 +71,21 @@ final class OfferingTable extends Block implements EntityBlock {
             int slot=Math.clamp((int)((delta.x*face.getStepX()+delta.z*face.getStepZ()+.5)*3),0,2);
             if (p.isShiftKeyDown() && held.isEmpty() && altar && p instanceof ServerPlayer server) {
                 var center=section(pos,state,1);
+                var ghosts=GhostFestival.get(server.serverLevel());
+                if(ghosts.active.containsKey(center) || ghosts.ticket(p,center,world.getGameTime())) {GhostMenu.open(server,center);return ItemInteractionResult.SUCCESS;}
                 var festivals=SpringFestival.get(server.serverLevel());
                 if(festivals.active.containsKey(center) || festivals.ticket(p,center,world.getGameTime())) {SpringMenu.open(server,center);return ItemInteractionResult.SUCCESS;}
                 server.openMenu(new SimpleMenuProvider((id,inv,owner)->new RitualMenu(id,inv,center),getName()));
             } else if (held.isEmpty()) {
                 var taken=tray.items.set(slot,ItemStack.EMPTY);
+                tray.donors[slot]=null;
                 if (!taken.isEmpty()) p.getInventory().placeItemBackInInventory(taken);
                 tray.rotation[slot]=0;
                 tray.sync();
             } else if (p.isShiftKeyDown() && !(held.getItem() instanceof Talisman)) {
                 tray.rotation[slot]=(byte)((tray.rotation[slot]+1)%8); tray.sync();
             } else if (tray.items.get(slot).isEmpty()) {
-                tray.items.set(slot,held.copyWithCount(1)); held.consume(1,p); tray.sync();
+                tray.items.set(slot,held.copyWithCount(1));tray.donors[slot]=p.getUUID();held.consume(1,p);tray.sync();
             }
         }
         return ItemInteractionResult.sidedSuccess(world.isClientSide);

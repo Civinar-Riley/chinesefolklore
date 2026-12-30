@@ -133,7 +133,7 @@ public final class RitualWeapons {
         return dot>=0 && delta.lengthSqr()<=radius*radius && dot*dot*2+1e-6>=delta.lengthSqr();
     }
     static void illuminate(Player p,LivingEntity target) {
-        if (target instanceof WanderingGhost ghost) ghost.reveal(300);
+        if (target instanceof WanderingGhost ghost && !ghost.reveal(p,300))return;
         if (target instanceof PaperDoll doll) doll.unmask();
         target.addEffect(new MobEffectInstance(MobEffects.GLOWING,300,0,false,false,true),p);
         if (target instanceof CorpseKing k) k.interrupt(p);

@@ -37,6 +37,15 @@ final class WanderingGhost extends Monster {
     private long revealUntil, hideAt;
     // A menu can only reserve one loaded ghost. Neither side persists the reservation.
     private RitualMenu ritual;
+    java.util.UUID festival;BlockPos festivalSite;private long fadeAt;
+    boolean festivalBound() {return festival!=null;}
+    void bindFestival(java.util.UUID id,BlockPos site) {festival=id;festivalSite=site.immutable();setPersistenceRequired();}
+    void fadeFestival(long until) {if(fadeAt==0)fadeAt=until;setNoAi(true);setInvulnerable(true);}
+    boolean reveal(Player who,int ticks) {
+        if(festivalBound() && !GhostFestival.allowed(this,who))return false;
+        boolean effective=!revealedFor(ticks);reveal(ticks);if(festivalBound() && effective)GhostFestival.revealed(this,who);return true;
+    }
+    boolean revealedFor(int ticks) {return level().getGameTime()+ticks<=revealUntil;}
 
     static void register(IEventBus bus) {
         ITEMS.register("wandering_ghost_spawn_egg",()->new DeferredSpawnEggItem(TYPE,0x9ab5ba,0x304152,new Item.Properties()));
@@ -101,6 +110,7 @@ final class WanderingGhost extends Monster {
     }
     @Override public boolean isCurrentlyGlowing() { return super.isCurrentlyGlowing() || revealed(); }
     @Override public boolean hurt(DamageSource source,float amount) {
+        if(festivalBound() && (!(source.getEntity() instanceof Player p) || !GhostFestival.allowed(this,p)))return false;
         if (!revealed() && source.is(PHYSICAL)) amount*=.5f;
         return super.hurt(source,amount);
     }
@@ -133,9 +143,19 @@ final class WanderingGhost extends Monster {
         }
     }
     @Override protected boolean isImmobile() { return ritual!=null || super.isImmobile(); }
-    @Override public boolean canAttack(LivingEntity target) { return ritual==null && super.canAttack(target); }
+    @Override public boolean canAttack(LivingEntity target) { return ritual==null && (!festivalBound() || target instanceof Player p && GhostFestival.allowed(this,p)) && super.canAttack(target); }
     @Override public void tick() {
         if (!level().isClientSide) {
+            if(festivalBound() && level() instanceof ServerLevel w) {
+                if(GhostFestival.get(w).session(this)==null)fadeFestival(w.getGameTime()+60);
+                if(fadeAt>0) {
+                    if(w.getGameTime()>=fadeAt) {discard();return;}
+                    if(tickCount%5==0)w.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL,getX(),getY()+1,getZ(),2,.2,.4,.2,.01);
+                    Sealing.stop(this);
+                }
+                if(getTarget()!=null && !canAttack(getTarget()))setTarget(null);
+                if(fadeAt==0 && distanceToSqr(festivalSite.getCenter())>36*36 && tickCount%20==0)getNavigation().moveTo(festivalSite.getX()+.5,festivalSite.getY(),festivalSite.getZ()+.5,1);
+            }
             if (ritual!=null && !ritual.holds(this)) ritual=null;
             if (level() instanceof ServerLevel w && IncenseAura.illuminated(w,this)) reveal(100);
             else updateAppearance(level().getGameTime());
@@ -147,11 +167,13 @@ final class WanderingGhost extends Monster {
         super.addAdditionalSaveData(tag);
         tag.putLong("RevealUntil",revealUntil);
         tag.putLong("HideAt",hideAt);
+        if(festivalBound()) {tag.putUUID("GhostFestival",festival);tag.putLong("FestivalSite",festivalSite.asLong());tag.putLong("FestivalFade",fadeAt);}
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         revealUntil=tag.getLong("RevealUntil");
         if (tag.contains("HideAt")) hideAt=tag.getLong("HideAt");
+        festival=tag.hasUUID("GhostFestival")?tag.getUUID("GhostFestival"):null;festivalSite=festival==null?null:BlockPos.of(tag.getLong("FestivalSite"));fadeAt=tag.getLong("FestivalFade");
         ritual=null;
         updateAppearance(level().getGameTime());
     }

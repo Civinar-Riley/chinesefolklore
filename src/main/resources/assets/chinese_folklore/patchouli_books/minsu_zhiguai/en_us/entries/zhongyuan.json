@@ -1,0 +1,38 @@
+{
+  "name": "Zhongyuan: Homecoming",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:lotus_river_lantern",
+  "sortnum": 27,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Zhongyuan: Homecoming",
+      "text": "At night, prepare a connected 3×3 water surface within 12 blocks of an altar. Place a plate and 2 burning candles within 3 blocks horizontally and 2 vertically. Light 2 white paper lanterns within 12 blocks. Display 8 joss papers on the altar and place 2 rice bowls in nearby plates. Place the third river lantern on the same pond to receive the confirmation."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Required to Start",
+      "text": "Confirm for 15 seconds of voluntary registration within 32 blocks. Use /folklore festival or sneak-use the altar. A successful final check consumes 8 papers and 2 rice bowls, returning 2 bowls. Cancellation keeps offerings. Ordinary river lanterns are sufficient; lotus lights are rewards."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Suggested Supplies",
+      "text": "Starting and resting 5 souls use 23 papers, 7 rice bowls and 10 burning incense in total, returning 7 bowls. Prepare 24 papers and 12 incense; a new censer uses one incense to make ash beforehand, leaving one spare after rituals. Bring revelation talismans or a consecrated mirror. These suggestions are not additional opening requirements."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Reveal and Rest",
+      "text": "The event lasts 10 minutes within 48 blocks. Eight event souls appear in batches, at most 4 at once. Reveal a soul, select Open Repose Ritual on the event page, then use the normal altar ritual: 3 papers, 1 rice bowl in a plate, 2 burning incense, 2 candles and an ash-filled censer. Each ritual takes 10 seconds. Rest at least 5 to succeed."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Contribution and Ending",
+      "text": "Registered players contribute by revealing or guiding souls, donating consumed offerings, or completing rituals. Event souls accept attacks and player control only from participants. They give no ordinary coin drops or per-soul XP. Only the performer receives commission progress, once per soul. The fourth kill ends the event immediately. Unused offerings remain. Everyone away for 60 seconds or timeout also ends it."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "River Lights and Memorials",
+      "text": "On success contributors each earn 80 XP. One shared prize: 20–32 coins, 1 advanced thunder scroll, 2 lotus lights and 1 memorial tablet. Winning with zero kills awards Homecoming to contributors. River lights are static blocks and drop once if their water is removed. Ending fades only event souls. Lanterns and natural ghosts remain. Sessions, contributions and progress persist with the world."
+    }
+  ]
+}

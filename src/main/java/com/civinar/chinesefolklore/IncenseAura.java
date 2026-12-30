@@ -85,7 +85,9 @@ public final class IncenseAura {
         int x=ghost.getBlockX(), z=ghost.getBlockZ();
         for (int cx=(x-8)>>4;cx<=(x+8)>>4;cx++) for (int cz=(z-8)>>4;cz<=(z+8)>>4;cz++) {
             var sources=chunks.get(ChunkPos.asLong(cx,cz));
-            if (sources!=null) for (var source:sources) if (source instanceof WallMirror.Mount mirror && mirror.shinesOn(ghost)) return true;
+            if (sources!=null) for (var source:sources) if (source instanceof WallMirror.Mount mirror && mirror.shinesOn(ghost)) {
+                var owner=mirror.owner==null?null:w.getPlayerByUUID(mirror.owner);if(ghost.festivalBound() && owner!=null && !ghost.revealedFor(100))GhostFestival.revealed(ghost,owner);return true;
+            }
         }
         return false;
     }
