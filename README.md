@@ -2,6 +2,8 @@
 
 在 Minecraft 里种一片桃林，用青砖灰瓦和回纹窗格围出小院。夜里点亮桃木灯笼，在青铜鼎里燃一炷香。
 
+[下载 0.6.0-alpha.22 开发版 JAR](https://github.com/Civinar-Riley/chinesefolklore/releases/download/v0.6.0-alpha.22/chinesefolklore-1.21.1neoforge-20261231-3.jar) · [版本说明与校验值](https://github.com/Civinar-Riley/chinesefolklore/releases/tag/v0.6.0-alpha.22) · [安装与依赖](#运行与构建)
+
 ![桃木庭院实机截图](预览图/01-桃木庭院.png)
 
 当前为第六阶段开发版 `0.6.0-alpha.22`，适用于 **Minecraft Java 版 1.21.1 · NeoForge**。白天去道观换铜钱、读残卷，入夜前到土地庙上香求个平安。遇到游魂时，用显形符照出它的身影，带它到法坛前超度。若在义庄后堂发现缠着铁链的棺材，先备好桃木剑和开光八卦镜，再去[挑战尸王](#义庄后堂的尸王)。如今还能带黑狗看家、在林间采鹿茸，穿上飞鱼服试试绣春刀。
@@ -536,6 +538,8 @@
 ## 运行与构建
 
 使用 Java 21。客户端和服务端均需安装 NeoForge 21.1.268、GeckoLib 4.9.6、Curios 9.5.1 和 Patchouli 1.21.1-93。这里列出的是本项目构建时使用的版本，兼容范围见[模组配置](src/main/resources/META-INF/neoforge.mods.toml)。
+
+将下载的模组 JAR 和三个前置模组（GeckoLib、Curios、Patchouli）放入对应实例的 `mods` 文件夹。升级前请先备份存档，并移除旧版中式民俗 JAR。
 
 在项目根目录执行以下命令。Windows PowerShell 下将 `./gradlew` 换成 `.\gradlew.bat`。
 
