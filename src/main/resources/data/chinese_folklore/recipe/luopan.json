@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "CLC",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "chinese_folklore:peach_planks"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "L": {
+      "item": "minecraft:compass"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:luopan",
+    "count": 1
+  }
+}

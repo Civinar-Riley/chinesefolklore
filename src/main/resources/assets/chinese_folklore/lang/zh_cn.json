@@ -688,5 +688,22 @@
   "block.chinese_folklore.zhongyuan_tablet": "中元专属牌位",
   "advancement.chinese_folklore.ghosts_home": "魂归故里",
   "advancement.chinese_folklore.ghosts_home.desc": "整场零击杀，作出贡献并成功完成中元祭祀。",
-  "chinese_folklore.configuration.ghostFestival": "开启中元活动"
+  "chinese_folklore.configuration.ghostFestival": "开启中元活动",
+  "item.chinese_folklore.taoist_whisk": "拂尘",
+  "item.chinese_folklore.luopan": "罗盘",
+  "field_tools.chinese_folklore.whisk_sweep": "右键挥尘：前方4格、120°击退志怪；冷却6秒，耐久−1",
+  "field_tools.chinese_folklore.whisk_cleanse": "潜行右键净化：仅清除志怪来源的缓慢、虚弱与惊惧；冷却15秒，耐久−2",
+  "field_tools.chinese_folklore.cleanse_empty": "没有可由拂尘净化的志怪状态",
+  "field_tools.chinese_folklore.cleansed": "尘秽已净，尸毒仍需驱除",
+  "field_tools.chinese_folklore.mode": "罗盘模式：%s",
+  "field_tools.chinese_folklore.evil_mode": "寻邪",
+  "field_tools.chinese_folklore.trail_mode": "寻迹",
+  "field_tools.chinese_folklore.compass_hint": "潜行右键切换；右键主动探测。成功耐久−1，冷却5秒",
+  "field_tools.chinese_folklore.reading": "%s · %s",
+  "field_tools.chinese_folklore.evil": "志怪气息",
+  "field_tools.chinese_folklore.temple": "道观线索",
+  "field_tools.chinese_folklore.mortuary": "义庄线索",
+  "field_tools.chinese_folklore.no_evil": "已加载的32格范围内未发现志怪",
+  "field_tools.chinese_folklore.no_trail": "尚无本维度的道观或义庄记录；可向土地庙求线索",
+  "field_tools.chinese_folklore.here": "就在附近"
 }

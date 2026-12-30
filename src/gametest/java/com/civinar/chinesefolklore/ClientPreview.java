@@ -36,6 +36,7 @@ public final class ClientPreview {
     private static final boolean DOORS = Boolean.getBoolean("folklore.doors");
     private static final boolean NIAN = Boolean.getBoolean("folklore.nian");
     private static final boolean ZHONGYUAN = Boolean.getBoolean("folklore.zhongyuan");
+    private static final boolean FIELD_TOOLS = Boolean.getBoolean("folklore.fieldTools");
     private static final boolean PACKETS = Boolean.getBoolean("folklore.packets");
     private static final boolean LIGHTS = Boolean.getBoolean("folklore.lights");
     private static final boolean WILDLIFE = Boolean.getBoolean("folklore.wildlife");
@@ -215,12 +216,13 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,ZHONGYUAN || NIAN || CRACKERS || WILDLIFE || RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,FIELD_TOOLS || ZHONGYUAN || NIAN || CRACKERS || WILDLIFE || RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(GRAVES ? Long.getLong("folklore.graveSeed",271230L) : 271228L,GRAVES || TEMPLE || SHRINE || MORTUARY && SURVEY,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(GRAVES || TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (FIELD_TOOLS && (ticks>=12 || mc.screen==null)) {ticks++;FieldToolPreview.tick(mc);return;}
         if (CRACKERS && (ticks>=12 || mc.screen==null)) { ticks++; FirecrackerPreview.tick(mc); return; }
         if (DOORS && (ticks>=12 || mc.screen==null)) { ticks++; DoorWardPreview.tick(mc); return; }
         if (ZHONGYUAN && (ticks>=12 || mc.screen==null)) {ticks++;GhostFestivalPreview.tick(mc);return;}

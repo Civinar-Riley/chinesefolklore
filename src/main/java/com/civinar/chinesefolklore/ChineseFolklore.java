@@ -156,6 +156,8 @@ public final class ChineseFolklore {
         PaperDoll.register(bus);
         CorpseKing.register(bus);
         RitualWeapons.register();
+        FieldTools.register();
+        Wayfinding.register(bus);
         Ornament.register(bus);
         Wildlife.register(bus);
         Garments.register(bus);

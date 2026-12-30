@@ -1,0 +1,38 @@
+{
+  "name": "Whisk and Luopan",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:luopan",
+  "sortnum": 27,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Whisk and Luopan",
+      "text": "Both tools work without consecration. The whisk has 200 durability, deals 3 ordinary attack damage and uses white wool for repairs. The luopan has 320 durability and uses copper ingots. Indigo robes can conserve either tool."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Repel and Cleanse",
+      "text": "Use to repel spirits about 3 blocks in a 4-block, 120° cone. Cooldown: 6s; cost: 1 durability. Walls, corpse kings and protected targets are respected. Sneak-use cleanses your spirit-caused Slowness, Weakness and Fear for 2 durability with a 15s cooldown. No valid affliction costs nothing. Corpse poison and other sources remain."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Seek Spirits",
+      "text": "Sneak-use switches modes without probing or wear. Seek Spirits checks only loaded spirits within 32 blocks and reports the nearest direction. Holding, carrying or displaying the luopan does not search. No result costs nothing."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Follow Traces",
+      "text": "Follow Traces uses recorded temples and mortuaries, or shrine clues. Entering loaded structure sections records discoveries; use inside an older discovered site to record it. Unknown sites are never located and distant chunks are never loaded. A result costs 1 durability with a 5s cooldown. Its fixed direction disappears after 5s and never updates as you move."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:taoist_whisk",
+      "text": "Each white wool repairs 50 durability on an anvil. Ordinary attacks deal 3 damage. Compatible vanilla sword enchantments apply. Repelling and cleansing share the item cooldown."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:luopan",
+      "text": "Each copper ingot repairs 80 durability on an anvil. Compatible durability enchantments include Unbreaking and Mending. The mode stays with the item. Obtain a shrine clue before following its trace."
+    }
+  ]
+}

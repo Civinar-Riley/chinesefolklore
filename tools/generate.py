@@ -591,3 +591,6 @@ nian.generate()
 
 import zhongyuan
 zhongyuan.generate()
+
+import field_tools
+field_tools.generate()

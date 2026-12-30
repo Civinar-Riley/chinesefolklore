@@ -688,5 +688,22 @@
   "block.chinese_folklore.zhongyuan_tablet": "Zhongyuan Memorial Tablet",
   "advancement.chinese_folklore.ghosts_home": "Homecoming",
   "advancement.chinese_folklore.ghosts_home.desc": "Contribute to a successful Zhongyuan with zero event souls killed.",
-  "chinese_folklore.configuration.ghostFestival": "Enable Zhongyuan"
+  "chinese_folklore.configuration.ghostFestival": "Enable Zhongyuan",
+  "item.chinese_folklore.taoist_whisk": "Taoist Whisk",
+  "item.chinese_folklore.luopan": "Luopan",
+  "field_tools.chinese_folklore.whisk_sweep": "Use: repel spirits in a 4-block, 120° cone; 6s cooldown, 1 durability",
+  "field_tools.chinese_folklore.whisk_cleanse": "Sneak-use: cleanse spirit-caused Slowness, Weakness and Fear; 15s cooldown, 2 durability",
+  "field_tools.chinese_folklore.cleanse_empty": "No spirit-caused effects to cleanse",
+  "field_tools.chinese_folklore.cleansed": "Spirit afflictions cleansed; corpse poison needs a separate cure",
+  "field_tools.chinese_folklore.mode": "Luopan mode: %s",
+  "field_tools.chinese_folklore.evil_mode": "Seek Spirits",
+  "field_tools.chinese_folklore.trail_mode": "Follow Traces",
+  "field_tools.chinese_folklore.compass_hint": "Sneak-use to switch; use to probe. A result costs 1 durability, with a 5s cooldown",
+  "field_tools.chinese_folklore.reading": "%s · %s",
+  "field_tools.chinese_folklore.evil": "Spirit presence",
+  "field_tools.chinese_folklore.temple": "Taoist temple",
+  "field_tools.chinese_folklore.mortuary": "Mortuary",
+  "field_tools.chinese_folklore.no_evil": "No spirits within 32 loaded blocks",
+  "field_tools.chinese_folklore.no_trail": "No temple or mortuary records in this dimension; seek a shrine clue",
+  "field_tools.chinese_folklore.here": "At this location"
 }

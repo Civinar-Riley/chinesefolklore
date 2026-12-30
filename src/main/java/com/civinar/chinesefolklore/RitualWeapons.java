@@ -55,7 +55,7 @@ public final class RitualWeapons {
         lines.add(msg(!blessed(s)?"tool_altar":s.is(MIRROR.get())?"mirror_hint":s.is(COINS.get())?"wave_hint":"peach_hint"));
     }
     enum Material implements Tier {
-        PEACH(250,15), COINS(300,12), SABER(768,18);
+        PEACH(250,15), COINS(300,12), SABER(768,18), WHISK(200,15);
         private final int uses,enchant;
         Material(int uses,int enchant) { this.uses=uses; this.enchant=enchant; }
         public int getUses() { return uses; }
@@ -63,7 +63,7 @@ public final class RitualWeapons {
         public float getSpeed() { return 5; }
         public float getAttackDamageBonus() { return 0; }
         public TagKey<Block> getIncorrectBlocksForDrops() { return Tiers.IRON.getIncorrectBlocksForDrops(); }
-        public Ingredient getRepairIngredient() { return Ingredient.of(this==SABER ? Items.IRON_INGOT : this==PEACH ? PLANKS.get().asItem() : Fuzhou.COIN.get()); }
+        public Ingredient getRepairIngredient() { return Ingredient.of(this==WHISK ? Items.WHITE_WOOL : this==SABER ? Items.IRON_INGOT : this==PEACH ? PLANKS.get().asItem() : Fuzhou.COIN.get()); }
     }
     static boolean corpse(Entity target) { return target instanceof CorpseKing || Sealing.zombie(target); }
     static float bonus(ItemStack s,Entity target) {
