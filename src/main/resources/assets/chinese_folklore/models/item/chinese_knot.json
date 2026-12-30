@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/chinese_knot",
+  "display": {
+    "gui": {
+      "rotation": [
+        8,
+        191,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    }
+  }
+}

@@ -28,7 +28,7 @@ abstract class GardenDecor extends Block {
     static final DirectionProperty FACE = BlockStateProperties.HORIZONTAL_FACING;
     static final BooleanProperty TABLE = BooleanProperty.create("on_table");
     static final BooleanProperty BEAM = BooleanProperty.create("on_beam");
-    private static final TagKey<Block> BEAMS = TagKey.create(Registries.BLOCK, id("hanging_beams"));
+    static final TagKey<Block> BEAMS = TagKey.create(Registries.BLOCK, id("hanging_beams"));
     static final BooleanProperty RINGING = BooleanProperty.create("ringing");
     static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     private static Supplier<SoundEvent> sound(String key) {

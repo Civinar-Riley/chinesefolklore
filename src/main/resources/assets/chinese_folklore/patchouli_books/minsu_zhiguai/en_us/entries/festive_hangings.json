@@ -1,0 +1,26 @@
+{
+  "name": "Festive Hangings",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:chinese_knot",
+  "sortnum": 39,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Arrange five red cords in a cross for two knots. Combine scarlet cloth and red cord for four lengths of silk.$(br2)Use a solid wall to mount them flat, or click the underside of a beam to hang them facing you."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:chinese_knot",
+      "recipe2": "chinese_folklore:red_silk"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Place string between two lengths of red silk in a row. Hang the streamers side by side facing the same way to join the cords.$(br2)Walk through all three decorations. Each drops once if its support breaks. New Year still needs red lanterns."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:hanging_streamers",
+      "recipe2": "chinese_folklore:red_cord"
+    }
+  ]
+}

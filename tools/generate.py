@@ -627,3 +627,6 @@ garden_decor.generate()
 
 import candle_stand
 candle_stand.generate()
+
+import festive_hangings
+festive_hangings.generate()

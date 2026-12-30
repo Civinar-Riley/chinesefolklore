@@ -1,0 +1,22 @@
+{
+  "parent": "chinese_folklore:block/hanging_streamers",
+  "display": {
+    "gui": {
+      "rotation": [
+        8,
+        191,
+        0
+      ],
+      "translation": [
+        0,
+        -1,
+        0
+      ],
+      "scale": [
+        0.94,
+        0.94,
+        0.94
+      ]
+    }
+  }
+}

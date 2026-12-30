@@ -1,0 +1,92 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "north",
+        "mount": "ceiling|beam"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chinese_knot",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mount": "ceiling|beam"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chinese_knot",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mount": "ceiling|beam"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chinese_knot",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mount": "ceiling|beam"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chinese_knot",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "mount": "wall"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chinese_knot_wall",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "mount": "wall"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chinese_knot_wall",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "mount": "wall"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chinese_knot_wall",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "mount": "wall"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/chinese_knot_wall",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "mount": "beam"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/garden_hook"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "rsr"
+  ],
+  "key": {
+    "r": {
+      "item": "chinese_folklore:red_silk"
+    },
+    "s": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:hanging_streamers",
+    "count": 2
+  }
+}

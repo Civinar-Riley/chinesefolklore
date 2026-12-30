@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "chinese_folklore:scarlet_cloth"
+    },
+    {
+      "item": "chinese_folklore:red_cord"
+    }
+  ],
+  "result": {
+    "id": "chinese_folklore:red_silk",
+    "count": 4
+  }
+}

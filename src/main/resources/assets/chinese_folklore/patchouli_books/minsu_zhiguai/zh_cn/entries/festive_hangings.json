@@ -1,0 +1,26 @@
+{
+  "name": "结绳与挂彩",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:chinese_knot",
+  "sortnum": 39,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "把五根红绳摆成十字，可编一对中国结。绯红布匹和红绳合成四幅红绸。$(br2)对准坚固墙面右键，挂饰会贴在墙上。也可以站在梁下，抬头点横梁底面，挂饰会朝向你。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:chinese_knot",
+      "recipe2": "chinese_folklore:red_silk"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "把线夹在两幅红绸中间，横排可做两串彩带。沿梁同向挂上一排，彩带的红绳就能首尾相接。$(br2)三种挂饰都能穿过。拆掉承托，各自掉落一件。守岁布置场地时，记得另挂红灯笼。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:hanging_streamers",
+      "recipe2": "chinese_folklore:red_cord"
+    }
+  ]
+}
