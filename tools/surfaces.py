@@ -4,6 +4,7 @@ Run this script alone to rebuild the building finishes, or as part of generate.p
 An optional output directory (the mod's assets root) is useful for a clean comparison.
 """
 import json
+import peachwood
 from math import cos, pi, sin
 from pathlib import Path
 from random import Random
@@ -382,112 +383,22 @@ def grain(base, seed, contrast=8):
     return match_edges(im)
 
 
-def planks(v):
-    im=grain('cb815f',541+v)
-    d=ImageDraw.Draw(im)
-    for i, y in enumerate(range(0,32,8)):
-        x=[[9,25,5,21],[17,4,23,11],[23,12,24,7],[5,20,11,27]][v][i]
-        d.line((0,y,31,y),'#e49e71');d.line((0,y+7,31,y+7),'#96573e')
-        d.line((x,y,x,y+6),'#9e5b40');d.line((x+1,y+1,x+1,y+4),'#e19869');d.point((x,y),'#ab6747')
-        d.point((x-1,y+6),'#ae6648')
-    x,y=[(15,12),(9,20),(17,27),(22,4)][v]
-    d.line([(x-5,y),(x-3,y-1),(x+1,y-1),(x+4,y)],'#ad6849')
-    d.line((x-1,y,x+1,y),'#a96243');d.line([(x-4,y+1),(x-2,y+2),(x+2,y+2)],'#e3976a')
-    if v:
-        ref=planks(0)
-        for x in [0,31]:im.paste(ref.crop((x,0,x+1,N)),(x,0))
-    return im
+TIMBER = {'dark_oak': '503327', 'vermilion': '9e3024'}
 
 
-def peach_tree(bare, end):
-    if end:
-        im=field('de976b',76,10)
-        d=ImageDraw.Draw(im)
-        for x,y,i,j in [(0,0,31,31),(5,4,27,26),(9,8,24,23),(12,12,20,19),(15,15,18,17)]:
-            d.rounded_rectangle((x,y,i,j),radius=2,outline='#b36444' if x or bare else '#673b31',width=1 if x or bare else 3)
-            if i-x>5:d.line([(x+2,j-1),(x+1,j-3),(x+1,y+2),(x+2,y+1),(i-3,y+1)],'#efb37d')
-        d.line([(29,8),(25,11),(24,13),(22,14)],'#a76144')
-        if not bare:
-            for x,y in [(0,0),(31,0),(0,31),(31,31)]:d.point((x,y),'#51302b')
-        return im
-    im=grain('cd7e57' if bare else '683d33', 274 if bare else 211,10 if bare else 16)
-    rng=Random(186)
-    for _ in range(37):
-        x,y=rng.randrange(N),rng.randrange(2,30)
-        for j in range(rng.randint(3,13)):
-            at=((x+j)%N, y+int(j>6))
-            im.putpixel(at,tone('ce805a' if bare else '59352d',-14 if bare else -10))
-            if not bare:im.putpixel((at[0],at[1]+1),tone('8d5441',rng.randint(-8,7)))
-    return match_edges(im).transpose(Image.Transpose.ROTATE_90)
-
-
-TIMBER={'peach':'b76b4b','dark_oak':'503327','vermilion':'9e3024'}
-
-
-def carving_band(wood,base):
+def carving_band(base):
     im=grain(base,48,5)
     d=ImageDraw.Draw(im)
-    gilt='#edbf70' if wood!='peach' else '#ffcf80'
+    gilt='#edbf70'
     for y in [1,8,21,28]:
         d.line((0,y,31,y),tone(base,-36));d.line((0,y+1,31,y+1),'#daa05e')
-    for y in [10,20]:d.line((0,y,31,y),'#22524e' if wood!='peach' else '#713b2d')
+    for y in [10,20]:d.line((0,y,31,y),'#22524e')
     for x in (0,16):
         for delta,color in [(1,'#542c20'),(0,gilt)]:
             path=[(0,19),(2,19),(2,12),(13,12),(13,18),(6,18),(6,15),(10,15),(10,16)]
             d.line([(x+i,j+delta) for i,j in path],color)
         for a,b in [(2,12),(13,18),(6,15)]:d.point((x+a,b),'#ffe6a8')
         d.line((x+15,11,x+15,19),'#b37c42')
-    return im
-
-
-def peach_door(trap=False):
-    h=32 if trap else 64
-    im=Image.new('RGBA',(N,h));d=ImageDraw.Draw(im)
-    for y in range(0,h,N):im.paste(grain('ad6041',415).transpose(Image.Transpose.ROTATE_90),(0,y))
-    d.rectangle((0,0,31,h-1),outline='#66382b');d.line([(1,h-2),(1,1),(30,1)],'#e19360')
-    d.line([(2,h-2),(30,h-2),(30,2)],'#86472f')
-    for x in [3,28]:d.line((x,3,x,h-4),'#89472e')
-    d.rectangle((4,4,27,27),fill='#713c2d')
-    d.rectangle((5,5,26,26),fill=(0,0,0,0))
-    for j in [5,21]:
-        for i in [5,21]:d.rectangle((i,j,i+5,j+5),outline='#d1814b')
-    d.rectangle((8,8,23,23),outline='#b36a3c');d.rectangle((9,9,22,22),outline='#e6a26a')
-    for i in range(4):
-        points=[(15,5),(15,10),(10,15),(5,15)]
-        for _ in range(i):points=[(31-y,x) for x,y in points]
-        d.line(points,'#c67b49')
-    d.rectangle((13,13,18,18),fill='#834528',outline='#df9a55');d.rectangle((15,15,16,16),fill='#f5c562')
-    if not trap:
-        for x in [4,17]:
-            d.rectangle((x,35,x+10,59),fill='#995032',outline='#6d3d2b')
-            d.line([(x+1,58),(x+1,36),(x+9,36)],'#f3a365')
-            d.rectangle((x+3,39,x+8,56),outline='#b66a44')
-            d.line((x+5,42,x+5,53),'#cf8655')
-        for x in [1,26]:
-            for y in [4,56]:
-                d.rectangle((x,y,x+4,y+2),fill='#5c392a'); d.point((x+2,y+1),'#d7a358')
-        d.rounded_rectangle((22,28,28,35),1,fill='#754425',outline='#563424')
-        d.ellipse((23,30,27,35),outline='#e6a242');d.line((24,30,26,30),'#ffdc81');d.point((25,31),'#c18538')
-    return im
-
-
-def leaves(v):
-    rng=Random(971+v)
-    im=field('c87578', 74+v,18).convert('RGBA');d=ImageDraw.Draw(im)
-    for _ in range(75):
-        x,y=rng.randrange(N),rng.randrange(N)
-        c=rng.choice(['#8d5057','#a75a66','#d58386','#d8978d',(0,0,0,0)])
-        d.rectangle((x,y,x+2,y+rng.randint(1,3)),fill=c)
-    for _ in range(22):
-        x,y=rng.randrange(N),rng.randrange(N)
-        d.line((x-1,y+2,x+2,y-1),'#526049',2);d.line((x,y,x+1,y-1),'#909454')
-    for _ in range(38):
-        x,y=rng.randrange(N),rng.randrange(N)
-        c=rng.choice(['#ed9da1','#eb9499','#f8bac1','#f2a8a7'])
-        for dx,dy in [(-2,0),(0,-2),(1,-2),(2,0),(0,1)]:
-            d.rectangle((x+dx,y+dy,x+dx+1,y+dy+1),fill=c)
-        d.line((x-1,y-1,x+1,y-1),'#ffd9ca');d.point((x-2,y),'#ffded0');d.point((x,y),'#f5c468')
-        d.point((x+1,y+1),'#c96e79')
     return im
 
 
@@ -527,16 +438,16 @@ def generate(root=ASSETS):
     (tex/'connected').mkdir(parents=True, exist_ok=True)
     (root/'textures/item').mkdir(parents=True, exist_ok=True)
     def save(name,image):image.save(tex/(name+'.png'))
+    peachwood.surfaces(root/'textures')
     for name in ('blue_bricks','bluestone','cracked_blue_bricks','mossy_blue_bricks','lime_wall',
                  'aged_lime_wall','rammed_earth','peach_planks','peach_leaves'):
         variants=[]
         for v in range(4):
             part=name+('_'+str(v+1) if v else '')
-            if name=='peach_planks': image=planks(v)
-            elif name=='peach_leaves':image=leaves(v)
-            elif name in ('lime_wall','aged_lime_wall','rammed_earth'): image=plaster(name,v)
-            else: image=masonry(name,v)
-            save(part,image)
+            if name in ('lime_wall','aged_lime_wall','rammed_earth'):
+                save(part,plaster(name,v))
+            elif name not in ('peach_planks','peach_leaves'):
+                save(part,masonry(name,v))
             if v:
                 write(root/f'models/block/{part}.json',dict(parent=BLOCK+name,textures={'all':BLOCK+part}))
             variants.append(dict(model=BLOCK+part))
@@ -545,18 +456,13 @@ def generate(root=ASSETS):
         sheet=stone_sheet(name)
         save(name,sheet.crop((0,0,sheet.width//8,sheet.height//6)))
         save('connected/'+name,sheet)
-    for bare in [True,False]:
-        for end in [True,False]:save(('stripped_' if bare else '')+'peach_log'+('_top' if end else ''),peach_tree(bare,end))
     for wood,base in TIMBER.items():
         board=grain(base,81,5 if wood=='vermilion' else 8)
         save(wood+'_timber',board.transpose(Image.Transpose.ROTATE_90));save(wood+'_beam_side',board)
-        save(wood+'_carving',carving_band(wood,base))
+        save(wood+'_carving',carving_band(base))
     save('roof_tiles',roof());save('tile_lips',eave_face())
     save('altar_wood',grain('522921',41,6));save('altar_red',field('93251f',135,10,3))
     save('cinnabar_ore',ore(False));save('deepslate_cinnabar_ore',ore(True));save('talisman_desk',desk())
-    door=peach_door();save('peach_door_top',door.crop((0,0,N,N)));save('peach_door_bottom',door.crop((0,N,N,2*N)))
-    save('peach_trapdoor',peach_door(True))
-    icon=Image.new('RGBA',(N,N));icon.paste(door.resize((16,32),0),(8,0));icon.save(root/'textures/item/peach_door.png')
 
 
 if __name__=='__main__':

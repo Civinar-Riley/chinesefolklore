@@ -243,6 +243,69 @@ final class SurfacePreview {
                 .setValue(PeachLantern.SUPPORT,PeachLantern.Mount.NORTH),3);
         look(p,0,3.12,10,180,-2);
     }
+    // Inspect cut faces, both door hinges, chain slots and the board colour under lettering.
+    private static void woodshop(ServerPlayer p) {
+        var w = p.serverLevel();
+        origin = origin.offset(0, 0, 46);
+        for (int x = -10; x <= 11; x++) {
+            int a = x < 1 ? -x : x-1;
+            for (int z = -3; z <= 10; z++) {
+                if (a <= 4 || z < 2) put(w,x,-1,z,a <= 1 ? "polished_bluestone" : "bluestone");
+            }
+            for (int y = 0; y < 4; y++) {
+                put(w,x,y,-3,y == 0 ? "blue_bricks" : "lime_wall");
+                if (a > 6 || a == 0 && y < 2) continue;
+                if (a == 1 || a == 5) put(w,x,y,0,a == 1 ? "stripped_peach_log" : "peach_log");
+                else if (y == 1 && (a == 2 || a == 3)) {
+                    var shutter = block("peach_trapdoor").setValue(HORIZONTAL_FACING,SOUTH).setValue(TrapDoorBlock.OPEN,true);
+                    w.setBlock(origin.offset(x,y,0),shutter,3);
+                } else put(w,x,y,0,"peach_planks");
+            }
+            if (a > 6) continue;
+            put(w,x,3,1,a == 2 ? "peach_wood" : "peach_carved_beam");
+            for (int z = -3; z <= 1; z++) put(w,x,4,z,"roof_tiles");
+            w.setBlock(origin.offset(x,4,2),block("eave_tile").setValue(HORIZONTAL_FACING,SOUTH),3);
+            if (a == 0) {
+                var door = block("peach_door").setValue(HORIZONTAL_FACING,SOUTH).setValue(DoorBlock.HINGE,
+                    x == 0 ? net.minecraft.world.level.block.state.properties.DoorHingeSide.RIGHT
+                           : net.minecraft.world.level.block.state.properties.DoorHingeSide.LEFT);
+                w.setBlock(origin.offset(x,0,0),door,2);
+                w.setBlock(origin.offset(x,1,0),door.setValue(DoorBlock.HALF,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER),3);
+            }
+            if (a == 1) put(w,x,0,1,"peach_slab");
+            if (a == 4) w.setBlock(origin.offset(x,2,1),LANTERN.get().defaultBlockState()
+                .setValue(PeachLantern.SUPPORT,PeachLantern.Mount.NORTH),3);
+        }
+        // A stack of rough and peeled timber next to a newly planted sapling.
+        for (int x = -4; x <= -2; x++) {
+            String type = x == -4 ? "peach_log" : x == -3 ? "stripped_peach_log" : "peach_planks";
+            put(w,x,0,3,type);
+            if (x < -2) w.setBlock(origin.offset(x,0,4),block(type).setValue(RotatedPillarBlock.AXIS,Direction.Axis.Z),3);
+        }
+        put(w,-4,1,3,"peach_log");
+        w.setBlock(origin.offset(-2,0,4),block("peach_stairs").setValue(HORIZONTAL_FACING,NORTH),3);
+        for (int x = 3; x < 6; x++) put(w,x,0,3,"peach_fence");
+        w.setBlock(origin.offset(3,-1,4),Blocks.GRASS_BLOCK.defaultBlockState(),3);
+        put(w,3,0,4,"peach_sapling");
+        for (int x : new int[]{-2,3}) {
+            var pos = origin.offset(x,2,1);
+            w.setBlock(pos, HANGING.get().defaultBlockState().setValue(CeilingHangingSignBlock.ATTACHED,x<0),3);
+            var sign = (net.minecraft.world.level.block.entity.SignBlockEntity)w.getBlockEntity(pos);
+            sign.setText(sign.getText(true).setMessage(1,net.minecraft.network.chat.Component.literal(x < 0 ? "桃 木" : "木 作")),true);
+        }
+        var marker = origin.offset(2,0,3);
+        put(w,2,0,3,"peach_sign");
+        var sign = (net.minecraft.world.level.block.entity.SignBlockEntity)w.getBlockEntity(marker);
+        sign.setText(sign.getText(true).setMessage(1,net.minecraft.network.chat.Component.literal("桃 花 渡")),true);
+        for (int z = 1; z <= 8; z++) {
+            put(w,-6,0,z,"blue_bricks");
+            put(w,-6,1,z,"peach_leaves");
+            put(w,-7,1,z,"peach_leaves");
+            if (z != 4) put(w,-7,2,z,"peach_leaves");
+            if (z <= 3) put(w,-7,3,z,"peach_leaves");
+        }
+        look(p,.5,2.22,7.70,180,4);
+    }
     private static void crossChunk(Minecraft mc, boolean hole) {
         var p=origin.offset(0,-1,4);
         check((p.getX()&15)==15,"test is not on chunk boundary");
@@ -294,6 +357,20 @@ final class SurfacePreview {
             case 450 -> run(mc,p->look(p,0,2.72,28.4,180,3));
             case 515 -> {
                 photo(mc,"surfaces_gate.png");
+                mc.options.fov().set(50);run(mc,SurfacePreview::woodshop);
+            }
+            case 605 -> {
+                check(mc.level.getBlockState(origin.offset(2,0,3)).is(SIGN.get()),"missing peach sign");
+                for (int x : new int[]{-2,3}) {
+                    var pos=origin.offset(x,2,1);
+                    check(mc.level.getBlockState(pos).is(HANGING.get()) &&
+                            mc.level.getBlockState(pos).getValue(CeilingHangingSignBlock.ATTACHED)==(x<0),"hanging sign variant");
+                }
+                photo(mc,"peach_shop.png");
+            }
+            case 610 -> {mc.options.fov().set(40);run(mc,p->look(p,-.15,3.35,7.35,141,29));}
+            case 674 -> {
+                photo(mc,"peach_stock.png");
                 System.out.println("FOLKLORE_SURFACES_CLIENT_OK");mc.stop();
             }
         }

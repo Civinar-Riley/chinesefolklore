@@ -2,10 +2,11 @@
 from PIL import Image, ImageDraw, ImageColor, ImageOps, ImageEnhance
 from random import Random
 from itertools import product
+import peachwood
 
 rng = Random(271228)
 woods = dict(zip('oak spruce birch jungle acacia dark_oak mangrove cherry bamboo peach'.split(),
-                 'b98950 785032 d9bf84 ad684e c96336 523222 9d423a e797a1 c3a54d cd7455'.split()))
+                 'b98950 785032 d9bf84 ad684e c96336 523222 9d423a e797a1 c3a54d c68065'.split()))
 
 def color(base, delta=0):
     return tuple(max(0,min(255,c+delta)) for c in ImageColor.getrgb('#'+base))
@@ -18,13 +19,17 @@ def field(base, jitter=8, grain=False, size=16):
 
 def make_lattice(root,tex,wood,name,idx):
     if idx == 1:
-        from window_art import dragon
-        dragon(woods[wood]).save(tex/'block'/(name+'.png'))
+        from window_art import dragon, dragon_cut
+        img = peachwood.lattice(dragon_cut()) if wood == 'peach' else dragon(woods[wood])
+        img.save(tex/'block'/(name+'.png'))
         return
     original=Image.open(root/'建模参考'/'木窗格-1.png').convert('RGBA')
     # A shared rail is half a sixteenth per pane. Keep only three pixels of flat rim beneath it.
     original=original.crop((3,3,125,125)).resize((128,128), Image.Resampling.NEAREST)
     mask=original.getchannel('A').point(lambda a:255 if a>=130 else 0)
+    if wood == 'peach':
+        peachwood.lattice(mask.point(lambda a: int(bool(a)))).save(tex/'block'/(name+'.png'))
+        return
     pixels=ImageOps.grayscale(original);base=woods[wood]
     img=Image.new('RGBA',mask.size)
     for x,y in product(range(mask.width),range(mask.height)):
@@ -40,54 +45,10 @@ def draw_textures(t):
     def save(n,img,k='block'):img.save(t/k/(n+'.png'))
     def blank(size=16):return Image.new('RGBA',(size,size))
     def icon(n,im):save(n,im,'item')
-    # Heartwood, bark and sawn boards
-    for n,base in [('peach_log','6a3c34'),('stripped_peach_log','cd7958')]:
-        bark=field(base,11,True).transpose(Image.Transpose.ROTATE_90);d=ImageDraw.Draw(bark)
-        for i in range(22):
-            x,y=rng.randrange(16),rng.randrange(16);d.line((x,y,x,y+rng.randint(1,6)),color(base,rng.choice([-32,25])))
-        save(n,bark);end=field('d88e66');d=ImageDraw.Draw(end)
-        for i in [0,3,6]:d.rectangle((i,i,15-i,15-i),outline=color(base) if not i else '#b87150')
-        d.line((3,3,6,3),'#e9a878');d.point((7,7),'#935033');save(n+'_top',end)
-    plank=field('d68967',6,True);d=ImageDraw.Draw(plank)
-    for y,x in zip(range(0,16,4),[2,12,5,10]):
-        d.line((0,y,15,y),'#f1ab86');d.line((0,y+3,15,y+3),'#a35a47');d.line((x,y,x,y+2),'#9c5440')
-        d.line(((x+2)%14,y+1,(x+2)%14+2,y+1),'#c07253')
-    save('peach_planks',plank)
-    for name,base in [('peach','b8654b'),('vermilion','a53024'),('dark_oak','513224')]:
-        timber=field(base,5,True).transpose(Image.Transpose.ROTATE_90);save(name+'_timber',timber)
-        ornament=field(base,4,True);d=ImageDraw.Draw(ornament)
-        for y in [1,13]:d.line((0,y,15,y),color(base,-34));d.line((0,y+1,15,y+1),'#daa75e')
-        for x in (0,8):
-            d.line([(x,10),(x,5),(x+6,5),(x+6,10),(x+2,10),(x+2,7),(x+4,7),(x+4,8)],'#e4b265')
-        save(name+'_carving',ornament)
-    foliage=field('f4b2b6',14);d=ImageDraw.Draw(foliage)
-    for i in range(50):
-        x,y=rng.randrange(16),rng.randrange(16)
-        d.rectangle((x,y,x+rng.randrange(2),y+1),fill=rng.choice(['#cf788b','#ffe2db','#e696a8','#ffcecf','#fcedd8',(0,0,0,0)]))
-    save('peach_leaves',foliage)
-    sap=blank();d=ImageDraw.Draw(sap);d.line([(7,15),(8,11),(7,6),(10,3)],'#713f32',2);d.line([(8,10),(4,6),(5,3)],'#834b40',2)
-    for x,y in [(4,4),(11,7),(9,3),(5,9),(8,7)]:
-        d.rectangle((x-2,y-1,x+2,y+1),'#d07b8e');d.rectangle((x-1,y-2,x+1,y+1),'#ffbabb');d.point((x,y-1),'#fff1d8')
-    save('peach_sapling',sap)
-    for n in ['peach_door_bottom','peach_door_top','peach_trapdoor']:
-        im=plank.copy();d=ImageDraw.Draw(im);d.rectangle((0,0,15,15),outline='#894632');d.rectangle((1,1,14,14),outline='#eca580')
-        if n!='peach_door_bottom':
-            d.rectangle((2,2,13,13),fill=(0,0,0,0),outline='#a55139')
-            for i in (5,10):
-                d.line((i,2,i,13),'#bb684a');d.line((2,i,13,i),'#bf7053')
-            d.rectangle((4,4,11,11),outline='#edab7d')
-        else:
-            for x in (3,9):d.rectangle((x,3,x+3,12),outline='#90482c');d.line((x+1,4,x+1,10),'#f6b98b')
-            d.rectangle((12,1,14,3),fill='#6e4236');d.point((13,2),'#efbe53')
-        save(n,im)
-    door=blank();door.paste(Image.open(t/'block/peach_door_top.png').resize((8,8),0),(4,0));door.paste(Image.open(t/'block/peach_door_bottom.png').resize((8,8),0),(4,8));icon('peach_door',door)
-    for hanging in [False,True]:
-        im=blank();d=ImageDraw.Draw(im)
-        if hanging:
-            for x in (3,12):d.line((x,1,x,6),'#544747',2);d.point((x,3),'#e4c58e')
-        else:d.rectangle((7,8,8,15),fill='#8c5336')
-        y=5 if hanging else 2;im.paste(plank.crop((0,0,14,8)),(1,y));d.rectangle((1,y,14,y+7),outline='#733e30')
-        icon('peach_hanging_sign' if hanging else 'peach_sign',im)
+    peachwood.accessories(t)
+    # The retired wood generator consumed 5,693 32-bit draws on this seed.
+    # Keep the sequence for clay, crops, ores and all subsequent art unchanged.
+    rng.getrandbits(5693 * 32)
     # Fired clay, masonry and ceramic glazes
     for n,base in [('bluestone','73808a'),('polished_bluestone','85969d'),('lime_wall','e5dfcf'),('aged_lime_wall','c7bfa6'),('rammed_earth','b18a5c')]:
         im=field(base,6 if n!='aged_lime_wall' else 14,n=='rammed_earth');d=ImageDraw.Draw(im)
@@ -186,27 +147,3 @@ def draw_textures(t):
         im=field('ffe7a3' if lit else '997553',5);d=ImageDraw.Draw(im)
         for i in (1,6,10,14): d.line((0,i,15,i),'#edbd64' if lit else '#715039')
         save('paper_lit' if lit else 'paper_off',im)
-    for hanging in [False,True]:
-        folder=t/'entity/signs'/('hanging' if hanging else ''); folder.mkdir(parents=True, exist_ok=True)
-        sign=Image.new('RGBA',(64,32))
-        for x in range(0,64,16):
-            for y in [0,16]:sign.paste(plank,(x,y))
-        if hanging: ImageDraw.Draw(sign).rectangle((0,0,63,5),'#624938')
-        sign.save(folder/'peach.png')
-    for chest in [False,True]:
-        folder=t/'entity'/('chest_boat' if chest else 'boat');folder.mkdir(parents=True,exist_ok=True)
-        hull=Image.new('RGBA',(128,128 if chest else 64))
-        for x in range(0,128,16):
-            for y in range(0,hull.height,16): hull.paste(plank,(x,y))
-        d=ImageDraw.Draw(hull)
-        for y in [15,27,39,51]:d.line((0,y,127,y),'#703225')
-        if chest:
-            d.rectangle((0,59,48,96),'#a26231');d.rectangle((0,59,48,96),outline='#653e26',width=2)
-            for x in [0,12,24,36,47]:d.line((x,59,x,96),'#442d20',2)
-            for y in [72,75,88,95]:d.line((0,y,48,y),'#482b20')
-            d.rectangle((0,59,5,64),'#ffd997')
-        hull.save(folder/'peach.png')
-        im=blank();d=ImageDraw.Draw(im);d.polygon([(0,7),(5,5),(15,7),(14,11),(9,14),(2,12)],'#813c2b');d.polygon([(1,8),(5,6),(14,8),(9,11)],'#ffc79b');d.line([(1,9),(9,12),(14,9)],'#dc8462');d.line((2,3,9,10),'#984833',2)
-        if chest:
-            d.rectangle((7,3,13,9),'#b86a2d',outline='#593820');d.line((7,5,13,5),'#543129');d.rectangle((10,5,11,6),'#ffe2a5')
-        icon('peach_chest_boat' if chest else 'peach_boat',im)

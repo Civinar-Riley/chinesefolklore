@@ -1,6 +1,7 @@
 """Table joinery, ritual implements and short non-musical bell cues."""
 from PIL import Image, ImageDraw
 import math, subprocess, struct, shutil
+import peachwood
 
 
 def cues(folder):
@@ -47,10 +48,7 @@ def artwork(T):
         p.polygon([(3,12),(8,4),(10,6),(8,10),(12,10),(13,12),(8,13)],'#535264')
         p.line([(4,11),(7,7),(6,11),(10,12)],'#97bf88');p.point((12,3),'#90ce9b')
     icon('item/corpse_residue',shard)
-    def nail(p):
-        p.line((2,13,11,4),'#542327',4);p.line((1,14,11,4),'#df8660',2)
-        p.line((8,2,14,8),'#502824',4);p.line((8,1,14,7),'#c7b4a6',2);p.line((6,7,8,9),'#af2218',2)
-    icon('item/peach_nail',nail)
+    peachwood.nail().save(T/'item/peach_nail.png')
     def bell(p,blessed):
         p.rectangle((6,0,9,5),'#571f14');p.rectangle((7,1,8,3),'#d69344')
         p.polygon([(1,13),(1,11),(3,10),(4,5),(6,4),(9,4),(11,5),(12,10),(14,11),(14,13)],'#46211a')

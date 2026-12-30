@@ -5,6 +5,7 @@ import random
 import struct
 from mortuary import A,D,M,V,read,write
 from king import save_sound
+import peachwood
 
 T=A/'textures'
 INK='#2d1820'; WOOD='#8b4521'; DARK='#55251a'; LIGHT='#d68a41'; GOLD='#e9ac4a'; HIGH='#ffe096'
@@ -66,24 +67,6 @@ def mirror(level,back=False):
     return grain(im,98,6)
 
 
-def blade_art(level):
-    im=Image.new('RGBA',(16,64),WOOD); p=ImageDraw.Draw(im);rng=random.Random(723)
-    for x in range(16):
-        p.line((x,0,x,63),[INK,DARK,LIGHT,'#a15329','#914529','#a95829','#9d5323','#c47235','#9f5425','#78371e','#984a22','#874623','#8b421c','#b9622b',DARK,INK][x])
-    for _ in range(40):
-        x=rng.randrange(3,13);y=rng.randrange(63);p.line((x,y,x,y+rng.randrange(2,11)),'#b76a30' if x<8 else '#77311a')
-    rune=HOT if level else '#76251c'; dark=RED if level else DARK
-    path=[(10,4),(4,12),(11,20)];p.line(path,dark,2)
-    for x,y in path:
-        p.ellipse((x-2,y-2,x+2,y+2),CORD);p.rectangle((x-1,y-1,x+1,y+1),rune);p.point((x,y),GOLD if level else WOOD)
-    for line in [[(3,26),(12,26)],[(5,30),(10,30)],[(8,25),(8,50),(5,54)],[(4,35),(11,32),(11,41),(4,41),(4,38),(6,38)],[(11,46),(13,51),(11,55)],[(3,47),(3,54),(5,58),(10,58)]]:
-        p.line([(x+1,y+1) for x,y in line],dark,2);p.line(line,rune,1)
-    if level==2:
-        for x in [2,13]:p.line((x,0,x,63),GOLD)
-        for y in [3,12,21,29,39,49,60]:p.line((2,y,4,y+1),HIGH);p.line((13,y,11,y+1),HIGH)
-    return grain(im)
-
-
 def textures():
     for name in ['handle','guard','tassel','rim','edge','knot']:
         im=Image.new('RGBA',(16,16),WOOD);d=ImageDraw.Draw(im)
@@ -106,7 +89,7 @@ def textures():
             if name=='edge':d.line((2,0,2,15),GOLD); d.line((13,0,13,15),INK)
         tile('relic_'+name,grain(im))
     for i,suffix in enumerate(['','_blessed','_tempered']):
-        tile('peach_edge'+suffix,blade_art(i))
+        tile('peach_edge'+suffix,peachwood.blade(i))
         if i==2:continue
         tile('mirror_face'+suffix,mirror(i));tile('mirror_reverse'+suffix,mirror(i,True));tile('coin_disc'+suffix,coin(i))
         im=Image.new('RGBA',(16,16),CORD if not i else RED);p=ImageDraw.Draw(im)
@@ -119,6 +102,9 @@ def textures():
 
 
 def icon(name,level,suffix):
+    if name == 'peach_sword':
+        tile(name+suffix, peachwood.sword_icon(level))
+        return
     im=Image.new('RGBA',(48,48));p=ImageDraw.Draw(im)
     if name=='bagua_mirror':
         im.alpha_composite(mirror(level).resize((40,40),Image.Resampling.NEAREST),(4,8));p.ellipse((20,0,28,8),outline=GOLD,width=2);p.rectangle((22,6,26,10),RED)
@@ -126,16 +112,9 @@ def icon(name,level,suffix):
         p.rectangle((21,30,26,40),WOOD,INK)
         for y in [31,34,37]:p.line((21,y,26,y+2),HOT,2)
         p.rectangle((22,40,25,42),RED);p.rectangle((21,43,26,47),CORD);p.line((23,43,23,47),HOT)
-        if name=='peach_sword':
-            p.polygon([(19,30),(19,7),(24,0),(28,7),(28,30)],WOOD,INK);p.line((20,7,20,29),GOLD if level==2 else LIGHT)
-            p.line([(24,5),(23,9),(25,12),(24,26)],RED if not level else HOT,2)
-            p.line((20,17,26,17),HOT if level else DARK);p.line((21,20,26,20),HOT if level else DARK)
-            p.polygon([(14,27),(20,29),(28,29),(33,27),(32,31),(27,33),(20,33),(15,31)],LIGHT,INK)
-            if level==2:p.rectangle((22,29,26,32),GOLD)
-        else:
-            c=coin(level).resize((10,10),Image.Resampling.NEAREST)
-            for x,y in [(13,24),(25,24)]+[(19,z) for z in range(0,27,5)]: im.alpha_composite(c,(x,y))
-            p.line((23,2,23,33),HOT if level else RED,2)
+        c=coin(level).resize((10,10),Image.Resampling.NEAREST)
+        for x,y in [(13,24),(25,24)]+[(19,z) for z in range(0,27,5)]: im.alpha_composite(c,(x,y))
+        p.line((23,2,23,33),HOT if level else RED,2)
         im=im.rotate(-45,Image.Resampling.NEAREST,expand=True); im=ImageOps.contain(im.crop(im.getbbox()),(32,32),Image.Resampling.NEAREST)
     tile(name+suffix,im if im.width==im.height else ImageOps.pad(im,(32,32),Image.Resampling.NEAREST,color=(0,0,0,0)))
 

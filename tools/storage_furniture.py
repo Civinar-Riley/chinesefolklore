@@ -4,6 +4,7 @@ from mortuary import A,D,M,V,write
 from relics import part
 from wildlife import tag,shapeless,localize
 from furniture import WOODS
+import peachwood
 
 B=M+'block/'
 KINDS=[('cabinet','中式木柜','Cabinet'),('medicine_cabinet','药柜','Medicine Cabinet')]
@@ -32,8 +33,11 @@ def geometry(medicine):
 def textures():
     from PIL import Image,ImageDraw
     for wood,_,_ in WOODS:
-        peach=wood=='peach';im=Image.new('RGB',(16,16),'#8a5436' if peach else '#483024');d=ImageDraw.Draw(im)
-        d.rectangle((0,0,15,0),fill='#c8955d' if peach else '#785336');d.rectangle((0,15,15,15),fill='#34231c')
+        if wood == 'peach':
+            peachwood.storage(A/'textures')
+            continue
+        im=Image.new('RGB',(16,16),'#483024');d=ImageDraw.Draw(im)
+        d.rectangle((0,0,15,0),fill='#785336');d.rectangle((0,15,15,15),fill='#34231c')
         d.rectangle((5,3,10,7),fill='#e3c99b');d.line((6,5,9,5),fill='#5d4b34');d.rectangle((6,10,9,12),fill='#c5a154');d.rectangle((7,11,8,13),fill='#6a482b')
         im.save(A/f'textures/block/{wood}_medicine_drawer.png')
         im=Image.new('RGB',(16,16),'#b59a48');im.save(A/f'textures/block/{wood}_cabinet_brass.png')

@@ -5,6 +5,7 @@ from pathlib import Path
 from parts import STONE, TIMBER
 from surfaces import ASSETS, BLOCK, SIDES, write, grain, TIMBER as FINISHES
 from artwork import woods, make_lattice
+import peachwood
 
 FACES = SIDES + ['up', 'down']
 OPPOSITE = dict(zip(FACES,['south','west','north','east','down','up']))
@@ -84,7 +85,7 @@ def course(root, name, kind, layers, wood):
 
 
 def architectural_parts(root):
-    for wood in FINISHES:
+    for wood in ('peach', *FINISHES):
         for kind,layers in TIMBER.items():
             name=wood+'_'+kind
             if kind in ('beam','carved_beam'):
@@ -121,7 +122,8 @@ def windows(root, project):
     for wood,base in woods.items():
         # Wrap at the ends so a pair of half-width rails meets without a colour jump.
         frame=wood+'_frame'
-        grain(base,306,5).save(root/f'textures/block/{frame}.png')
+        board = peachwood.frame() if wood == 'peach' else grain(base,306,5)
+        board.save(root/f'textures/block/{frame}.png')
         for idx,style in enumerate(['meander','dragon']):
             name=wood+'_'+style+'_lattice'
             make_lattice(project,root/'textures',wood,name,idx)
