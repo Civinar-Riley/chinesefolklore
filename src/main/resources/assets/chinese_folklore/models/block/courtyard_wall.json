@@ -1,9 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "tex": "chinese_folklore:block/roof_tiles",
-    "particle": "chinese_folklore:block/roof_tiles",
-    "brick": "chinese_folklore:block/blue_bricks"
+    "body": "chinese_folklore:block/roof_tiles",
+    "particle": "chinese_folklore:block/blue_bricks",
+    "brick": "chinese_folklore:block/blue_bricks",
+    "eave": "chinese_folklore:block/tile_lips"
   },
   "elements": [
     {
@@ -22,13 +23,15 @@
           "texture": "#brick"
         },
         "east": {
-          "texture": "#brick"
+          "texture": "#brick",
+          "cullface": "east"
         },
         "south": {
           "texture": "#brick"
         },
         "west": {
-          "texture": "#brick"
+          "texture": "#brick",
+          "cullface": "west"
         },
         "up": {
           "texture": "#brick"
@@ -51,22 +54,36 @@
       ],
       "faces": {
         "north": {
-          "texture": "#tex"
+          "texture": "#eave",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ]
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "east"
         },
         "south": {
-          "texture": "#tex"
+          "texture": "#eave",
+          "uv": [
+            0,
+            0,
+            16,
+            4
+          ]
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "west"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#body"
         }
       }
     },
@@ -83,22 +100,24 @@
       ],
       "faces": {
         "north": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "east"
         },
         "south": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "west"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#body"
         }
       }
     }

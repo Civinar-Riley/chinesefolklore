@@ -1,0 +1,6 @@
+{
+  "parent": "chinese_folklore:block/peach_leaves",
+  "textures": {
+    "all": "chinese_folklore:block/peach_leaves_2"
+  }
+}

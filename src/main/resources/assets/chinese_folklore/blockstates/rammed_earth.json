@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "chinese_folklore:block/rammed_earth"
-    }
+    "": [
+      {
+        "model": "chinese_folklore:block/rammed_earth"
+      },
+      {
+        "model": "chinese_folklore:block/rammed_earth_2"
+      },
+      {
+        "model": "chinese_folklore:block/rammed_earth_3"
+      },
+      {
+        "model": "chinese_folklore:block/rammed_earth_4"
+      }
+    ]
   }
 }

@@ -1,9 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "tex": "chinese_folklore:block/dark_oak_timber",
-    "particle": "chinese_folklore:block/dark_oak_timber",
-    "ornament": "chinese_folklore:block/dark_oak_carving"
+    "body": "chinese_folklore:block/dark_oak_beam_side",
+    "particle": "chinese_folklore:block/dark_oak_beam_side"
   },
   "elements": [
     {
@@ -19,22 +18,24 @@
       ],
       "faces": {
         "north": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "east"
         },
         "south": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "west"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#body"
         }
       }
     }

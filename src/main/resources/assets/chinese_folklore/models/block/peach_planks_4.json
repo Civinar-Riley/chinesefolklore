@@ -1,0 +1,6 @@
+{
+  "parent": "chinese_folklore:block/peach_planks",
+  "textures": {
+    "all": "chinese_folklore:block/peach_planks_4"
+  }
+}

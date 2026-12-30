@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "chinese_folklore:block/lime_wall"
-    }
+    "": [
+      {
+        "model": "chinese_folklore:block/lime_wall"
+      },
+      {
+        "model": "chinese_folklore:block/lime_wall_2"
+      },
+      {
+        "model": "chinese_folklore:block/lime_wall_3"
+      },
+      {
+        "model": "chinese_folklore:block/lime_wall_4"
+      }
+    ]
   }
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "chinese_folklore:block/lime_wall",
+  "textures": {
+    "all": "chinese_folklore:block/lime_wall_2"
+  }
+}

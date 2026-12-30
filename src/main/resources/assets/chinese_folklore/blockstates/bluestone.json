@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "chinese_folklore:block/bluestone"
-    }
+    "": [
+      {
+        "model": "chinese_folklore:block/bluestone"
+      },
+      {
+        "model": "chinese_folklore:block/bluestone_2"
+      },
+      {
+        "model": "chinese_folklore:block/bluestone_3"
+      },
+      {
+        "model": "chinese_folklore:block/bluestone_4"
+      }
+    ]
   }
 }

@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "chinese_folklore:block/peach_leaves"
-    }
+    "": [
+      {
+        "model": "chinese_folklore:block/peach_leaves"
+      },
+      {
+        "model": "chinese_folklore:block/peach_leaves_2"
+      },
+      {
+        "model": "chinese_folklore:block/peach_leaves_3"
+      },
+      {
+        "model": "chinese_folklore:block/peach_leaves_4"
+      }
+    ]
   }
 }

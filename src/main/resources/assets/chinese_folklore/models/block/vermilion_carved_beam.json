@@ -1,40 +1,42 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "tex": "chinese_folklore:block/vermilion_timber",
-    "particle": "chinese_folklore:block/vermilion_timber",
-    "ornament": "chinese_folklore:block/vermilion_carving"
+    "body": "chinese_folklore:block/vermilion_beam_side",
+    "particle": "chinese_folklore:block/vermilion_beam_side",
+    "fret": "chinese_folklore:block/vermilion_carving"
   },
   "elements": [
     {
       "from": [
         0,
-        4,
+        5,
         4
       ],
       "to": [
         16,
-        12,
+        11,
         12
       ],
       "faces": {
         "north": {
-          "texture": "#ornament"
+          "texture": "#fret"
         },
         "east": {
-          "texture": "#ornament"
+          "texture": "#body",
+          "cullface": "east"
         },
         "south": {
-          "texture": "#ornament"
+          "texture": "#fret"
         },
         "west": {
-          "texture": "#ornament"
+          "texture": "#body",
+          "cullface": "west"
         },
         "up": {
-          "texture": "#ornament"
+          "texture": "#body"
         },
         "down": {
-          "texture": "#ornament"
+          "texture": "#body"
         }
       }
     },
@@ -51,22 +53,24 @@
       ],
       "faces": {
         "north": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "east"
         },
         "south": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "west"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#body"
         }
       }
     },
@@ -83,22 +87,24 @@
       ],
       "faces": {
         "north": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "east"
         },
         "south": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#body",
+          "cullface": "west"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#body"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#body"
         }
       }
     }

@@ -3,7 +3,7 @@
   "textures": {
     "tex": "chinese_folklore:block/roof_tiles",
     "particle": "chinese_folklore:block/roof_tiles",
-    "brick": "chinese_folklore:block/blue_bricks"
+    "lip": "chinese_folklore:block/tile_lips"
   },
   "elements": [
     {
@@ -83,7 +83,13 @@
       ],
       "faces": {
         "north": {
-          "texture": "#tex"
+          "texture": "#lip",
+          "uv": [
+            0,
+            0,
+            4,
+            4
+          ]
         },
         "east": {
           "texture": "#tex"

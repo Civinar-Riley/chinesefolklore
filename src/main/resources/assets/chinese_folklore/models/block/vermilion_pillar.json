@@ -31,10 +31,12 @@
           "texture": "#tex"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "up"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "down"
         }
       }
     },
@@ -63,10 +65,12 @@
           "texture": "#tex"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "up"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "down"
         }
       }
     },
@@ -95,10 +99,12 @@
           "texture": "#tex"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "up"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "down"
         }
       }
     },
@@ -127,10 +133,12 @@
           "texture": "#tex"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "up"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "down"
         }
       }
     },
@@ -159,10 +167,12 @@
           "texture": "#tex"
         },
         "up": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "up"
         },
         "down": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "down"
         }
       }
     }

@@ -5,7 +5,7 @@ from itertools import product
 import json
 from PIL import Image, ImageDraw, ImageChops, ImageOps
 from parts import STONE, TIMBER, generate_java
-from artwork import draw_textures, make_lattice
+from artwork import draw_textures
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = 'chinese_folklore'
@@ -257,41 +257,21 @@ for wood,zh in woods.items():
     for idx,n in enumerate(names):
         block(n,zh+['回纹','龙纹'][idx]+'窗格',tool='axe'); mix(n,1,names[1-idx])
         if idx==0:shaped(n,4,'sps/ s /sps',stick,src)
-        make_lattice(ROOT,T,wood,n,idx)
-        # Preserve the circular motif on corner arms by giving it a square opening.
-        side=B+('peach_planks' if wood=='peach' else wood+'_frame')
-        for suffix,x0,x1 in [('',0,16),('_arm',8,16)]:
-            inset=4 if idx==1 and suffix else 0
-            pieces=[box((x0,inset,7.4,x1,16-inset,8.6),'tex',[0,0,16,16],['north','south'])]
-            if inset:
-                for y in [3,12]: pieces.append(box((x0+1,y,7,x1-1,y+1,9),'frame'))
-            for b in [(x0,0,7,x1,1,9),(x0,15,7,x1,16,9),(x0,1,7,x0+1,15,9),(x1-1,1,7,x1,15,9)]:pieces.append(box(b,'frame'))
-            solid(n+suffix,B+n,pieces,True,frame=side)
-        parts=[]
-        for flags in product([False,True],repeat=4):
-            cond={d:str(v).lower() for d,v in zip(DIR,flags)}
-            z=flags[0] or flags[2];x=flags[1] or flags[3]
-            if z and x:
-                for i,on in enumerate(flags):
-                    if on:parts.append({'when':cond,'apply':ref(n+'_arm',i*90-90)})
-            elif z or x: parts.append({'when':cond,'apply':ref(n,90 if z else 0)})
-            else:
-                for axis in ['true','false']:parts.append({'when':dict(cond,along_x=axis),'apply':ref(n,0 if axis=='true' else 90)})
-        state(n,parts=parts)
         write(A/'models/item'/n,{'parent':'minecraft:item/generated','textures':{'layer0':B+n}})
 
 for mat,zh in materials.items():
     for (kind,boxes),label,q in zip(TIMBER.items(),['柱','横梁','雕花横梁','斗拱','雀替','柱头'],[1,1,1,2,2,2]):
-        n=mat+'_'+kind;block(n,zh+label,tool='axe');horizontal(n)
-        solid(n,B+mat+'_timber',[box(b,'ornament' if kind in ['carved_beam','dougong','spandrel','capital'] and i==0 else 'tex') for i,b in enumerate(boxes)],ornament=B+mat+'_carving')
+        n=mat+'_'+kind;block(n,zh+label,tool='axe')
+        if kind not in ('beam','carved_beam'):horizontal(n)
         if kind!='pillar': cut(n,q,mat+'_pillar')
         elif mat!='vermilion': cut(n,1,'stripped_peach_log' if mat=='peach' else 'minecraft:stripped_dark_oak_log')
 stripped=[('minecraft:' if w!='peach' else NS+':')+'stripped_'+w+'_log' for w in woods if w!='bamboo']
 tags['item',mid('stripped_overworld_logs')]=stripped
 shaped('vermilion_pillar',8,'aaa/ada/aaa','#'+mid('stripped_overworld_logs'),'minecraft:red_dye')
 for (n,boxes),label,q in zip(STONE.items(),'斜屋瓦 檐口瓦 飞檐 正脊 斜脊 瓦当 鸱吻 院墙墙帽 方形柱础 圆形柱础 青砖院墙'.split(),[2,2,1,2,2,4,1,2,1,1,1]):
-    block(n,label);horizontal(n)
-    solid(n,B+('bluestone' if 'base' in n else 'roof_tiles'),[box(b,'brick' if n=='courtyard_wall' and i==0 else 'tex') for i,b in enumerate(boxes)],brick=B+'blue_bricks')
+    block(n,label)
+    if n not in ('wall_cap','ridge','courtyard_wall'):horizontal(n)
+    if n in ('sloping_ridge','chiwen','square_base','round_base'):solid(n,B+('bluestone' if 'base' in n else 'roof_tiles'),[box(b,'brick' if n=='courtyard_wall' and i==0 else 'tex') for i,b in enumerate(boxes)],brick=B+'blue_bricks')
     if n=='courtyard_wall':mix(n,1,'wall_cap','blue_brick_wall')
     else:cut(n,q,'bluestone' if 'base' in n else 'roof_tiles')
 
@@ -628,3 +608,8 @@ candle_stand.generate()
 
 import festive_hangings
 festive_hangings.generate()
+
+# The same targeted builders can regenerate architectural assets without worldgen, audio or recipes.
+import surfaces, joinery
+surfaces.generate(A)
+joinery.generate(A,ROOT)

@@ -2,8 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "tex": "chinese_folklore:block/roof_tiles",
-    "particle": "chinese_folklore:block/roof_tiles",
-    "brick": "chinese_folklore:block/blue_bricks"
+    "particle": "chinese_folklore:block/roof_tiles"
   },
   "elements": [
     {
@@ -22,13 +21,15 @@
           "texture": "#tex"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "east"
         },
         "south": {
           "texture": "#tex"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "west"
         },
         "up": {
           "texture": "#tex"
@@ -54,13 +55,15 @@
           "texture": "#tex"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "east"
         },
         "south": {
           "texture": "#tex"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "west"
         },
         "up": {
           "texture": "#tex"
@@ -86,13 +89,15 @@
           "texture": "#tex"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "east"
         },
         "south": {
           "texture": "#tex"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "west"
         },
         "up": {
           "texture": "#tex"
@@ -118,13 +123,15 @@
           "texture": "#tex"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "east"
         },
         "south": {
           "texture": "#tex"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "west"
         },
         "up": {
           "texture": "#tex"
@@ -150,13 +157,15 @@
           "texture": "#tex"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "east"
         },
         "south": {
           "texture": "#tex"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "west"
         },
         "up": {
           "texture": "#tex"
@@ -182,13 +191,15 @@
           "texture": "#tex"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "east"
         },
         "south": {
           "texture": "#tex"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "west"
         },
         "up": {
           "texture": "#tex"
@@ -214,13 +225,15 @@
           "texture": "#tex"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "east"
         },
         "south": {
           "texture": "#tex"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "west"
         },
         "up": {
           "texture": "#tex"
@@ -246,13 +259,15 @@
           "texture": "#tex"
         },
         "east": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "east"
         },
         "south": {
           "texture": "#tex"
         },
         "west": {
-          "texture": "#tex"
+          "texture": "#tex",
+          "cullface": "west"
         },
         "up": {
           "texture": "#tex"

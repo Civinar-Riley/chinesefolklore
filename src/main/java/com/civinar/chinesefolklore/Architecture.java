@@ -14,13 +14,20 @@ final class Architecture extends Block {
     private static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
 
+    private static Block piece(String part, Block prototype, int[][] boxes) {
+        return switch (part) {
+            case "courtyard_wall", "wall_cap", "ridge", "beam", "carved_beam" -> new JoinedRun(prototype,boxes);
+            default -> new Architecture(prototype,boxes);
+        };
+    }
+
     static void register() {
         BuildingParts.BOXES.forEach((part, boxes) -> {
             if (BuildingParts.TIMBER.contains(part)) {
                 for (String material : List.of("peach", "dark_oak", "vermilion")) {
-                    ChineseFolklore.block(material + "_" + part, () -> new Architecture(Blocks.CHERRY_PLANKS, boxes));
+                    ChineseFolklore.block(material + "_" + part, () -> piece(part, Blocks.CHERRY_PLANKS, boxes));
                 }
-            } else ChineseFolklore.block(part, () -> new Architecture(Blocks.STONE_BRICKS, boxes));
+            } else ChineseFolklore.block(part, () -> piece(part, Blocks.STONE_BRICKS, boxes));
         });
     }
     Architecture(Block prototype, int[][] boxes) {
@@ -41,6 +48,12 @@ final class Architecture extends Block {
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING); }
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) { return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite()); }
+    @Override protected boolean skipRendering(BlockState state, BlockState other, Direction side) {
+        // Only faces on full contact planes were marked for culling in the models.
+        if (!other.is(this)) return false;
+        if (!side.getAxis().isHorizontal()) return true;
+        return state.getValue(FACING)==other.getValue(FACING);
+    }
     @Override protected BlockState rotate(BlockState s, Rotation r) { return s.setValue(FACING, r.rotate(s.getValue(FACING))); }
     @Override protected BlockState mirror(BlockState s, Mirror m) { return rotate(s, m.getRotation(s.getValue(FACING))); }
     @Override protected VoxelShape getShape(BlockState s, BlockGetter world, BlockPos pos, CollisionContext c) { return shapes.get(s.getValue(FACING)); }

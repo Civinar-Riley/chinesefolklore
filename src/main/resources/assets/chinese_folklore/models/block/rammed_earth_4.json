@@ -1,0 +1,6 @@
+{
+  "parent": "chinese_folklore:block/rammed_earth",
+  "textures": {
+    "all": "chinese_folklore:block/rammed_earth_4"
+  }
+}

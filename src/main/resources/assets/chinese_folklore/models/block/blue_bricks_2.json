@@ -1,0 +1,6 @@
+{
+  "parent": "chinese_folklore:block/blue_bricks",
+  "textures": {
+    "all": "chinese_folklore:block/blue_bricks_2"
+  }
+}

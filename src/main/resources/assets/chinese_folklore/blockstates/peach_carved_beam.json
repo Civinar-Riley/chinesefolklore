@@ -1,19 +1,203 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "chinese_folklore:block/peach_carved_beam"
+  "multipart": [
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "facing": "north|south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam"
+      }
     },
-    "facing=east": {
-      "model": "chinese_folklore:block/peach_carved_beam",
-      "y": 90
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "false",
+        "facing": "east|west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam",
+        "y": 90
+      }
     },
-    "facing=south": {
-      "model": "chinese_folklore:block/peach_carved_beam",
-      "y": 180
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam",
+        "y": 90
+      }
     },
-    "facing=west": {
-      "model": "chinese_folklore:block/peach_carved_beam",
-      "y": 270
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_corner"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_corner",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_tee"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_corner",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_tee",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_corner",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_tee",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_tee",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_carved_beam_cross"
+      }
     }
-  }
+  ]
 }

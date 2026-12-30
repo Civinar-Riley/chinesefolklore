@@ -62,11 +62,18 @@ final class LatticeBlock extends IronBarsBlock {
         return rot == Rotation.CLOCKWISE_90 || rot == Rotation.COUNTERCLOCKWISE_90 ? turned.cycle(ALONG_X) : turned;
     }
 
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+    // A corner uses individual short arms and must never borrow a flat panel's outer rail.
+    static Direction.Axis panelAxis(BlockState state) {
         boolean x = state.getValue(EAST) || state.getValue(WEST);
         boolean z = state.getValue(NORTH) || state.getValue(SOUTH);
-        if (x && z) return super.getShape(state, level, pos, ctx);
-        return x || !z && state.getValue(ALONG_X) ? X : Z;
+        if (x && z) return null;
+        return x || !z && state.getValue(ALONG_X) ? Direction.Axis.X : Direction.Axis.Z;
+    }
+
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        var axis = panelAxis(state);
+        if (axis == null) return super.getShape(state, level, pos, ctx);
+        return axis == Direction.Axis.X ? X : Z;
     }
 
     @Override protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {

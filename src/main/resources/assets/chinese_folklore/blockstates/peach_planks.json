@@ -1,7 +1,18 @@
 {
   "variants": {
-    "": {
-      "model": "chinese_folklore:block/peach_planks"
-    }
+    "": [
+      {
+        "model": "chinese_folklore:block/peach_planks"
+      },
+      {
+        "model": "chinese_folklore:block/peach_planks_2"
+      },
+      {
+        "model": "chinese_folklore:block/peach_planks_3"
+      },
+      {
+        "model": "chinese_folklore:block/peach_planks_4"
+      }
+    ]
   }
 }

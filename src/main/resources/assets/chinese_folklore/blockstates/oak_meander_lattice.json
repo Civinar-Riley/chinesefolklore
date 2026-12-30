@@ -56,6 +56,17 @@
         "west": "true"
       },
       "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm",
         "y": 90
       }
@@ -102,6 +113,17 @@
         "west": "false"
       },
       "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm"
       }
     },
@@ -115,6 +137,17 @@
       "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm",
         "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
       }
     },
     {
@@ -172,6 +205,17 @@
         "west": "true"
       },
       "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm",
         "y": 270
       }
@@ -208,6 +252,17 @@
         "west": "true"
       },
       "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "false",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm",
         "y": 270
       }
@@ -244,6 +299,17 @@
         "west": "false"
       },
       "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm",
         "y": 270
       }
@@ -257,6 +323,17 @@
       },
       "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
       }
     },
     {
@@ -302,6 +379,17 @@
         "west": "false"
       },
       "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "true",
+        "west": "false"
+      },
+      "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm",
         "y": 270
       }
@@ -327,6 +415,17 @@
       "apply": {
         "model": "chinese_folklore:block/oak_meander_lattice_arm",
         "y": 90
+      }
+    },
+    {
+      "when": {
+        "north": "true",
+        "east": "true",
+        "south": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/oak_lattice_post"
       }
     },
     {

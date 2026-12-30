@@ -17,7 +17,13 @@ def field(base, jitter=8, grain=False, size=16):
     return img
 
 def make_lattice(root,tex,wood,name,idx):
-    original=Image.open(root/'建模参考'/f'木窗格-{idx+1}.png').convert('RGBA')
+    if idx == 1:
+        from window_art import dragon
+        dragon(woods[wood]).save(tex/'block'/(name+'.png'))
+        return
+    original=Image.open(root/'建模参考'/'木窗格-1.png').convert('RGBA')
+    # A shared rail is half a sixteenth per pane. Keep only three pixels of flat rim beneath it.
+    original=original.crop((3,3,125,125)).resize((128,128), Image.Resampling.NEAREST)
     mask=original.getchannel('A').point(lambda a:255 if a>=130 else 0)
     pixels=ImageOps.grayscale(original);base=woods[wood]
     img=Image.new('RGBA',mask.size)
@@ -28,7 +34,6 @@ def make_lattice(root,tex,wood,name,idx):
         elif x==127 or y==127 or not mask.getpixel((x,y+1)) or not mask.getpixel((x+1,y)):v-=35
         img.putpixel((x,y),color(base,v))
     img.save(tex/'block'/(name+'.png'))
-    if wood!='peach' and idx==0:field(base,6,True).save(tex/'block'/(wood+'_frame.png'))
 
 def draw_textures(t):
     for folder in ['block','item','mob_effect']:(t/folder).mkdir(parents=True,exist_ok=True)

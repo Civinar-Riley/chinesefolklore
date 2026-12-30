@@ -1,0 +1,6 @@
+{
+  "parent": "chinese_folklore:block/bluestone",
+  "textures": {
+    "all": "chinese_folklore:block/bluestone_3"
+  }
+}
