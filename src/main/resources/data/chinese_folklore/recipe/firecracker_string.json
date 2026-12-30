@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "chinese_folklore:small_firecrackers"
+    }
+  },
+  "result": {
+    "id": "chinese_folklore:firecracker_string",
+    "count": 1
+  }
+}

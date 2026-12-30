@@ -88,5 +88,11 @@
     "sounds": [
       "chinese_folklore:coin_wave"
     ]
+  },
+  "bronze_gong": {
+    "subtitle": "subtitles.chinese_folklore.bronze_gong",
+    "sounds": [
+      "chinese_folklore:bronze_gong"
+    ]
   }
 }

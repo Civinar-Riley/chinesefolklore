@@ -583,5 +583,20 @@
   "red_packet.chinese_folklore.claimed": "这封红包已经领过了",
   "red_packet.chinese_folklore.invalid": "红包内容无效，无法领取",
   "red_packet.chinese_folklore.changed": "红包已变化，请关闭后重新打开",
-  "red_packet.chinese_folklore.balance_changed": "余额已变化，请重新预览"
+  "red_packet.chinese_folklore.balance_changed": "余额已变化，请重新预览",
+  "item.chinese_folklore.firecracker": "鞭炮",
+  "block.chinese_folklore.ground_firecracker": "地面鞭炮",
+  "block.chinese_folklore.small_firecrackers": "小挂鞭炮",
+  "block.chinese_folklore.firecracker_string": "鞭炮串",
+  "block.chinese_folklore.bronze_gong": "铜锣",
+  "entity.chinese_folklore.lit_firecracker": "点燃的鞭炮",
+  "subtitles.chinese_folklore.bronze_gong": "铜锣鸣响",
+  "firecracker.chinese_folklore.single_hint": "地面放置后点燃；副手持打火石或燃香可投掷",
+  "firecracker.chinese_folklore.small_hint": "地面放置后点燃，四响，不可投掷",
+  "firecracker.chinese_folklore.string_hint": "地面放置后点燃，十六响，不可投掷",
+  "firecracker.chinese_folklore.protection": "默认保护玩家、宠物、村民、道士与受控目标；不毁方块",
+  "death.attack.chinese_folklore.firecracker": "%1$s 被鞭炮炸伤了",
+  "death.attack.chinese_folklore.firecracker.player": "%1$s 被 %2$s 的鞭炮炸伤了",
+  "chinese_folklore.configuration.firecrackerFriendlyFire": "鞭炮友方伤害",
+  "chinese_folklore.configuration.firecrackerFriendlyFire.tooltip": "默认关闭。开启后鞭炮可伤害玩家、驯服动物、村民、道士与受保护目标；仍遵守玩家对战规则。"
 }

@@ -583,5 +583,20 @@
   "red_packet.chinese_folklore.claimed": "This envelope has already been claimed.",
   "red_packet.chinese_folklore.invalid": "This envelope is invalid and cannot be claimed.",
   "red_packet.chinese_folklore.changed": "The envelope changed. Close it and open it again.",
-  "red_packet.chinese_folklore.balance_changed": "Your balance changed. Preview the gift again."
+  "red_packet.chinese_folklore.balance_changed": "Your balance changed. Preview the gift again.",
+  "item.chinese_folklore.firecracker": "Firecracker",
+  "block.chinese_folklore.ground_firecracker": "Ground Firecracker",
+  "block.chinese_folklore.small_firecrackers": "Small Firecracker Bunch",
+  "block.chinese_folklore.firecracker_string": "Full Firecracker String",
+  "block.chinese_folklore.bronze_gong": "Bronze Gong",
+  "entity.chinese_folklore.lit_firecracker": "Lit Firecracker",
+  "subtitles.chinese_folklore.bronze_gong": "Bronze gong rings",
+  "firecracker.chinese_folklore.single_hint": "Place on the ground, then ignite. Hold flint and steel or lit incense offhand to throw.",
+  "firecracker.chinese_folklore.small_hint": "Place and ignite for four bursts. Cannot be thrown.",
+  "firecracker.chinese_folklore.string_hint": "Place and ignite for sixteen bursts. Cannot be thrown.",
+  "firecracker.chinese_folklore.protection": "Protects players, pets, villagers, Taoists and controlled targets by default. Never breaks blocks.",
+  "death.attack.chinese_folklore.firecracker": "%1$s was caught in firecrackers",
+  "death.attack.chinese_folklore.firecracker.player": "%1$s was caught in %2$s's firecrackers",
+  "chinese_folklore.configuration.firecrackerFriendlyFire": "Firecracker Friendly Fire",
+  "chinese_folklore.configuration.firecrackerFriendlyFire.tooltip": "Off by default. Enables firecracker damage to players, tamed animals, villagers, Taoists and protected targets; PvP rules still apply."
 }

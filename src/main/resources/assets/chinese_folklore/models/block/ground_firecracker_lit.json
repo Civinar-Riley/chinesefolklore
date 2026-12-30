@@ -1,0 +1,174 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "chinese_folklore:block/cracker_cap",
+    "frame": "chinese_folklore:block/cracker_fuse",
+    "red": "chinese_folklore:block/cracker_red",
+    "gold": "chinese_folklore:block/cracker_gold",
+    "paper": "chinese_folklore:block/cracker_cap",
+    "fuse": "chinese_folklore:block/cracker_fuse"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        5
+      ],
+      "to": [
+        9,
+        3,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#red"
+        },
+        "down": {
+          "texture": "#red"
+        },
+        "north": {
+          "texture": "#red"
+        },
+        "east": {
+          "texture": "#red"
+        },
+        "south": {
+          "texture": "#red"
+        },
+        "west": {
+          "texture": "#red"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0,
+        5
+      ],
+      "to": [
+        9,
+        3,
+        5.5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        0,
+        10.5
+      ],
+      "to": [
+        9,
+        3,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        0.8,
+        2
+      ],
+      "to": [
+        7.7,
+        1.5,
+        5
+      ],
+      "faces": {
+        "up": {
+          "texture": "#fuse"
+        },
+        "down": {
+          "texture": "#fuse"
+        },
+        "north": {
+          "texture": "#fuse"
+        },
+        "east": {
+          "texture": "#fuse"
+        },
+        "south": {
+          "texture": "#fuse"
+        },
+        "west": {
+          "texture": "#fuse"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        0.5,
+        0
+      ],
+      "to": [
+        8.6,
+        1.7,
+        1.2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#gold"
+        },
+        "down": {
+          "texture": "#gold"
+        },
+        "north": {
+          "texture": "#gold"
+        },
+        "east": {
+          "texture": "#gold"
+        },
+        "south": {
+          "texture": "#gold"
+        },
+        "west": {
+          "texture": "#gold"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Firecrackers and Gongs",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:firecracker_string",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Place on solid ground, then use flint and steel or active lit incense to ignite. The fuse lasts 2.5 seconds; landing never detonates it early.$(br2)With a single firecracker in the main hand and an igniter offhand, use air or a block to throw it. Flint and steel loses one durability per successful ignition. Incense keeps its existing burn time."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:firecracker",
+      "recipe2": "chinese_folklore:small_firecrackers"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:firecracker_string",
+      "recipe2": "chinese_folklore:bronze_gong"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Surround an empty center with eight singles to make a four-burst bunch. Eight bunches make a sixteen-burst string. Both must be placed.$(br2)After the fuse, bursts alternate across a 3×3 area every 0.25 seconds. Adjacent burning incense or a lit firecracker can ignite them. Unlit pieces can be recovered; breaking lit ones gives no firecrackers."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each burst has a 3-block damage radius: 3 base damage, or 6 and two seconds of Fear to zombie-like mobs. Armor still applies. Players, tamed animals, villagers, friendly Taoists and protected targets are safe by default. Blocks and fire are unaffected.$(br2)The server can change firecrackerFriendlyFire. Fuses and completed bursts are saved; completed shots never repeat on reload."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Craft a gong from six copper ingots, a stick and a red cord. Place on solid ground and use an empty hand or stick to strike it, without consuming the stick or durability.$(br2)These are everyday firecrackers and a working gong. Festival confirmation, Nian fright and rewards are not yet available. A string does not consume a banquet or summon Nian."
+    }
+  ]
+}

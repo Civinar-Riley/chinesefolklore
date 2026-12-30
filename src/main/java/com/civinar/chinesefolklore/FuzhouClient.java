@@ -34,6 +34,7 @@ public final class FuzhouClient {
         e.registerEntityRenderer(WanderingGhost.TYPE.get(), GhostRenderer::new);
         e.registerEntityRenderer(QING.get(), ctx -> new GeoEntityRenderer<>(ctx, new QingModel()));
         e.registerEntityRenderer(FLIGHT.get(), ThrownItemRenderer::new);
+        e.registerEntityRenderer(Firecrackers.FLIGHT.get(), ThrownItemRenderer::new);
     }
     @SubscribeEvent public static void clearWater(ViewportEvent.RenderFog event) {
         if (event.getType() != net.minecraft.world.level.material.FogType.WATER

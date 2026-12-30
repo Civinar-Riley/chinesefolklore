@@ -51,6 +51,7 @@ public final class ChineseFolklore {
     static final ModConfigSpec.IntValue MINT_YIELD = CONFIG.defineInRange("coinsPerIngot", 4, 1, 64);
     static final ModConfigSpec.IntValue MINT_SECONDS = CONFIG.defineInRange("mintSeconds", 5, 1, 60);
     static final ModConfigSpec.DoubleValue TRADE_RATE = CONFIG.defineInRange("taoistPriceMultiplier", 1.0, .1, 10.0);
+    static final ModConfigSpec.BooleanValue FRIENDLY_FIRE = CONFIG.translation("chinese_folklore.configuration.firecrackerFriendlyFire").comment("Allow firecrackers to hurt players, tamed animals, villagers, friendly Taoists and protected procession targets. PvP rules still apply.").define("firecrackerFriendlyFire", false);
     static final ModConfigSpec.DoubleValue KING_HEALTH = CONFIG.defineInRange("corpseKingHealthMultiplier", 1.0, .1, 10.0);
     static { Trade.configure(CONFIG); }
     static final ModConfigSpec SPEC = CONFIG.build();
@@ -159,6 +160,8 @@ public final class ChineseFolklore {
         SpringCouplet.register(bus);
         FuPaper.register();
         RedPacket.register(bus);
+        Firecrackers.register();
+        Gong.register();
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
         BLOCKS.register("old_paper",OldPaper::new);

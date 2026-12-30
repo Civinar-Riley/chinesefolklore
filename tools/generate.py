@@ -579,3 +579,6 @@ spring_paper.generate()
 
 import red_packets
 red_packets.generate()
+
+import firecrackers
+firecrackers.generate()

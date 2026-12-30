@@ -1,0 +1,34 @@
+{
+  "name": "爆竹与铜锣",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:firecracker_string",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "右键坚固地面放下鞭炮，再用打火石或点燃的香右键点火。引信为 2.5 秒，落地不会提前爆炸。$(br2)只要主手持单个鞭炮、副手持打火石或有效燃香，右键空气或方块即可点燃并投出。打火石每次成功点火耗 1 耐久，燃香不额外扣时。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:firecracker",
+      "recipe2": "chinese_folklore:small_firecrackers"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:firecracker_string",
+      "recipe2": "chinese_folklore:bronze_gong"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "小挂用 8 个鞭炮围成空心一圈制作，共 4 响；整串再用 8 小挂同样合成，共 16 响。两者都只能放置燃放。$(br2)引信结束后每隔 0.25 秒一响，在所在的 3×3 范围交替爆点。邻接的已点燃鞭炮或正在燃烧的香也能引燃。未点燃时可正常回收；点燃后拆除不返还鞭炮。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每响伤害半径 3 格，一般生物受 3 点基础伤害，僵尸类受 6 点并惊惧 2 秒。伤害仍受护甲等减免。默认不会误伤任何玩家、驯服动物、村民、友方道士或受保护目标。不会毁坏方块或起火。$(br2)服主可用 firecrackerFriendlyFire 调整友方伤害。燃放时保存引信和已放响数，重新载入不会重发已完成的爆点。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "铜锣用 6 个铜锭、1 根木棍和 1 根红绳制作。放在坚固地面，空手或持木棍右键敲响，不消耗木棍或耐久。$(br2)本轮接通日常燃放与敲锣。春节场地确认、年兽惊吓与奖励仍待活动接入，燃放整串现在不会消耗年夜饭或召唤年兽。"
+    }
+  ]
+}
