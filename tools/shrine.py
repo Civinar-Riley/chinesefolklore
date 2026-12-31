@@ -60,7 +60,7 @@ def structure():
         put(x,1,7,'mossy_blue_bricks')
         put(x,2,7,V+'azalea_leaves',persistent=True)
     put(5,2,3,'earth_god_tablet',facing='south')
-    put(5,1,4,'round_bronze_ding',dict(id=M+'incense',Version=1,Ash=1,Count=0),ash_layer=True)
+    put(5,1,4,'round_bronze_ding',dict(id=M+'incense',Version=1,Ash=1,Count=0),ash_layer=True,facing='south')
     court.save('wayside', 'earth_shrine', 10)
     name = 'earth_shrine'
     entry = dict(element_type=V+'single_pool_element',location=M+name+'/wayside',projection='rigid',processors=V+'empty')
@@ -120,21 +120,18 @@ def models():
 
 
 def icons():
-    icon = Image.new('RGBA',(18,18))
-    p = ImageDraw.Draw(icon)
+    blessing = Image.new('RGBA',(18,18))
+    p = ImageDraw.Draw(blessing)
     p.polygon([(1,7),(9,1),(16,7),(14,7),(14,13),(9,17),(3,13),(3,7)],fill='#174d42',outline='#f4ce75')
     p.line([(6,9),(12,9)],'#fcda75'); p.line([(9,6),(9,12)],'#fcda75'); p.line([(5,12),(13,12)],'#fcda75')
-    icon.save(A/'textures/mob_effect/shrine_blessing.png')
+    blessing.save(A/'textures/mob_effect/shrine_blessing.png')
     for name in ('house_ward','sticky_rice_bowl','dumpling'):
         im = Image.new('RGBA',(16,16))
         p = ImageDraw.Draw(im)
         if name == 'house_ward':
-            p.rectangle((4,0,11,15),fill='#ffcf51',outline='#803621')
-            p.line([(5,1),(10,1)],'#fff2a6')
-            for line in [[(5,3),(6,4),(8,2),(9,4),(10,3)],[(5,7),(8,5),(10,7)],[(6,8),(10,8)],
-                         [(6,8),(6,11),(10,11),(10,8)],[(8,6),(8,14)],[(7,12),(5,14)],[(9,12),(10,13)]]:
-                p.line(line,'#ae201b')
-            im.crop((4,0,12,16)).resize((16,16), Image.Resampling.NEAREST).save(A/'textures/block/house_ward.png')
+            from talisman_art import charm, icon
+            im=icon('house_ward')
+            charm('house_ward').resize((64,64),Image.Resampling.NEAREST).save(A/'textures/block/house_ward.png')
         elif name == 'sticky_rice_bowl':
             p.polygon([(0,6),(15,6),(13,12),(10,13),(10,14),(5,14),(5,13),(2,12)],fill='#74b1ba',outline='#263752')
             p.ellipse((0,4,15,10),fill='#fff0c9',outline='#364d63')

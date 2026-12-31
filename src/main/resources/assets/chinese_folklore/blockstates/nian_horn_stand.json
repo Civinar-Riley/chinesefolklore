@@ -5,7 +5,7 @@
       "y": 0
     },
     "facing=north,wall=true": {
-      "model": "chinese_folklore:block/nian_horn_stand",
+      "model": "chinese_folklore:block/nian_horn_stand_wall",
       "y": 0
     },
     "facing=east,wall=false": {
@@ -13,7 +13,7 @@
       "y": 90
     },
     "facing=east,wall=true": {
-      "model": "chinese_folklore:block/nian_horn_stand",
+      "model": "chinese_folklore:block/nian_horn_stand_wall",
       "y": 90
     },
     "facing=south,wall=false": {
@@ -21,7 +21,7 @@
       "y": 180
     },
     "facing=south,wall=true": {
-      "model": "chinese_folklore:block/nian_horn_stand",
+      "model": "chinese_folklore:block/nian_horn_stand_wall",
       "y": 180
     },
     "facing=west,wall=false": {
@@ -29,7 +29,7 @@
       "y": 270
     },
     "facing=west,wall=true": {
-      "model": "chinese_folklore:block/nian_horn_stand",
+      "model": "chinese_folklore:block/nian_horn_stand_wall",
       "y": 270
     }
   }

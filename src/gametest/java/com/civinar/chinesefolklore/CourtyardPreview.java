@@ -150,9 +150,10 @@ final class CourtyardPreview {
             });
             case 395->click(mc,stool(),0,.5,0);
             case 420->{check(mc.player.getVehicle() instanceof Seating.Seat,"seat tracking");run(mc,p->check(p.isPassenger() && p.getVehicle().blockPosition().equals(stool()),"server seat"));}
-            case 435->{shift(mc,true);mc.player.connection.send(new ServerboundPlayerInputPacket(0,0,false,true));}
+            // Hold the actual key across client ticks so the next movement update cannot cancel the dismount.
+            case 435->mc.options.keyShift.setDown(true);
             case 465->{
-                shift(mc,false);check(!mc.player.isPassenger(),"stool dismount");run(mc,p->{
+                mc.options.keyShift.setDown(false);check(!mc.player.isPassenger(),"stool dismount");run(mc,p->{
                     check(!p.isPassenger() && p.serverLevel().getEntitiesOfClass(Seating.Seat.class,new AABB(stool()).inflate(4)).isEmpty(),"seat cleanup");
                     System.out.println("FOLKLORE_STONE_SEAT_OK insert=1 turn=1 retrieval=1 seat=1 dismount=1 cleanup=ok");
                     p.setGameMode(GameType.SPECTATOR);view(p,-2.45,.89,6.9,152,29);

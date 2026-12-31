@@ -81,19 +81,9 @@ def draw_textures(t):
         im=blank();d=ImageDraw.Draw(im);d.polygon([(1,7),(10,3),(14,5),(14,9),(5,13),(1,11)],fill=color(base,-23),outline=color(base,-49));d.polygon([(1,7),(10,3),(14,5),(5,9)],fill=color(base,35));d.line((5,9,14,5),color(base,60))
         if 'tile' in n:d.line([(2,6),(4,6),(6,8),(14,5)],color(base,-18),2);d.line((3,7,11,4),color(base,65))
         icon(n,im)
-    # Cinnabar flecks and faceted rock crystal
-    crystal=field('dc321d');d=ImageDraw.Draw(crystal)
-    d.polygon([(0,0),(5,0),(8,15),(0,15)],fill='#ff5c25');d.polygon([(11,0),(15,0),(15,15),(8,15)],fill='#a51414');d.line((2,1,3,9),'#ffb052',2);d.line((0,15,15,15),'#8d1310',2)
-    save('crystal',crystal);save('crystal_tip',field('ff6732'))
-    for deep in [False,True]:
-        im=field('383237' if deep else '776963',11,deep);d=ImageDraw.Draw(im)
-        for x,y in [(2,2),(8,3),(4,8),(11,10),(6,13),(13,5),(1,12)]:
-            d.rectangle((x-1,y,x+2,y+2),fill='#66241d');d.rectangle((x,y-1,x+1,y+1),fill='#cc2618');d.point((x,y-1),'#ff9a49');d.point((x+1,y),'#f7471c')
-        save(('deepslate_' if deep else '')+'cinnabar_ore',im)
-    im=blank();d=ImageDraw.Draw(im)
-    for x,y,w,h in [(6,1,5,11),(2,6,4,7),(9,7,4,7),(5,10,4,5)]:
-        d.polygon([(x,y+2),(x+w//2,y),(x+w,y+2),(x+w,y+h),(x,y+h)],'#901615');d.rectangle((x+1,y+2,x+w-1,y+h-1),'#df2819');d.line((x+1,y+1,x+1,y+4),'#ff9c38')
-    icon('cinnabar',im)
+    # Cinnabar now uses its own seed. Advance the original stream for unrelated crops.
+    for base in ('dc321d','ff6732','776963','383237'):
+        field(base,8 if base in ('dc321d','ff6732') else 11,base=='383237')
     # Rice shoots, leaves, nodding seed heads
     for age in range(8):
         im=blank(); d=ImageDraw.Draw(im)
@@ -130,16 +120,9 @@ def draw_textures(t):
         stroke([(5,15),(8,15),(9,17),(6,17),(5,15)],'#e3b670')
         stroke([(0,20),(4,23),(10,23),(12,21)],'#a67f48')
     save('taotie',mask)
-    for n in ['incense','lit_incense']:
-        im=blank();d=ImageDraw.Draw(im)
-        for x in ([4] if n=='lit_incense' else [2,5,8]):
-            d.line((x,14,x+5,2),'#643621',2);d.line((x,13,x+5,2),'#e2ad60');d.line((x,14,x+1,11),'#c53222',2)
-            if n=='lit_incense':d.rectangle((x+4,2,x+6,3),'#f44812');d.point((x+5,1),'#ffe889');d.point((x+4,0),'#cec7ba')
-        icon(n,im)
-    im=blank();d=ImageDraw.Draw(im);d.polygon([(1,11),(6,6),(10,6),(14,11),(12,13),(4,13)],'#625956')
-    for i in range(70):
-        y=rng.randint(6,11);x=rng.randint(12-y,3+y);d.point((x,y),color('afa598',rng.randint(-38,42)))
-    icon('incense_ash',im)
+    # Keep the paper lantern RNG independent of the new incense icons.
+    for _ in range(70):
+        y=rng.randint(6,11);rng.randint(12-y,3+y);rng.randint(-38,42)
     im=blank(18);d=ImageDraw.Draw(im)
     for x in [2,5,8,11,14]:d.polygon([(x,15),(x-2,10),(x,5 if x==8 else 8),(x+2,10)],fill='#9edccb',outline='#345953')
     d.line((3,15,14,15),'#f5cc75');d.point((8,2),'#fff5b2');save('calm',im,'mob_effect')

@@ -1,5 +1,6 @@
 """Six basic household lanterns, cut paper and a static river lantern."""
 from math import sqrt
+from papercuts import cut
 from PIL import Image, ImageDraw, ImageEnhance
 from mortuary import A,D,M,V,read,write
 from wildlife import T,localize,shapeless,recipe,tag
@@ -63,25 +64,7 @@ def textures():
         im.save(folder/f'lantern_{kind}_on.png')
         ImageEnhance.Brightness(ImageEnhance.Color(im).enhance(.72)).enhance(.53).save(folder/f'lantern_{kind}_off.png')
     for name,_,_ in CUTS:
-        im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im);c=(193,34,40,255)
-        d.polygon([(16,1),(30,16),(16,30),(1,16)],outline=c,width=2)
-        if name=='red_papercut':
-            for x,y in [(16,9),(23,16),(16,23),(9,16)]:d.ellipse((x-4,y-4,x+4,y+4),outline=c,width=2)
-            d.rectangle((13,13,19,19),outline=c,width=2)
-        elif name=='dragon_papercut':
-            d.line([(8,22),(8,17),(22,17),(22,11),(17,9),(13,11),(14,14)],fill=c,width=3)
-            d.line([(11,20),(15,23),(19,21),(22,23)],fill=c,width=2)
-            d.polygon([(20,9),(19,6),(23,8),(25,11),(22,12)],fill=c);d.point((22,10),fill=(0,0,0,0))
-            d.line([(9,15),(7,11),(11,12)],fill=c,width=2)
-        elif name=='phoenix_papercut':
-            d.line([(10,24),(18,15),(19,10),(23,8)],fill=c,width=2)
-            d.polygon([(18,15),(9,8),(11,16),(6,19),(16,18)],fill=c)
-            for i in range(3):d.line([(16,18),(18+i*3,24-i),(12+i*2,26)],fill=c,width=2)
-        else:
-            d.polygon([(8,16),(15,10),(23,16),(15,22)],outline=c,width=2)
-            d.polygon([(21,16),(26,12),(26,20)],fill=c);d.ellipse((10,14,13,17),fill=c)
-            d.line((16,12,16,20),fill=c);d.line((18,14,18,18),fill=c)
-        im.save(folder/(name+'.png'))
+        cut(name).save(folder/(name+'.png'))
 
 def red_parts(small=False, y=0):
     if small:
@@ -130,7 +113,11 @@ def models():
         lantern_state(name)
         write(A/f'models/item/{name}.json',dict(parent=B+name))
     for name,_,_ in CUTS:
-        model(name,[box([1,1,15.8,15,15,15.9],'paper',[0,0,16,16])],dict(frame=B+'lantern_frame',paper=B+name))
+        # Do not wrap the design onto the thin edges. The back reads as the reverse of the cut.
+        sheet=box([1,1,15.87,15,15,15.96],'paper',[0,0,16,16])
+        sheet['faces']={k:sheet['faces'][k] for k in ('north','south')}
+        sheet['faces']['south']['uv']=[16,0,0,16]
+        model(name,[sheet],dict(frame=B+name,paper=B+name))
         write(A/f'blockstates/{name}.json',dict(variants={'facing='+d:dict(model=B+name,**({'y':i*90} if i else {})) for i,d in enumerate(['north','east','south','west'])}))
         write(A/f'models/item/{name}.json',dict(parent=V+'item/generated',textures=dict(layer0=B+name)))
     model('river_lantern',[box([2,0,2,14,.8,14]),box([2,.8,2,3,2,14],'gold'),box([13,.8,2,14,2,14],'gold'),

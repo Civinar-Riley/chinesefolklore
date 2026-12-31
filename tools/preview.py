@@ -25,7 +25,8 @@ def texture(name):
 
 def faces(model):
     """Emit top-left, top-right and bottom-left vertices for each face, with block UVs."""
-    data=json.loads((ASSETS/'models/block'/(model+'.json')).read_text(encoding='utf8'))
+    if isinstance(model,dict):data=model
+    else:data=json.loads((ASSETS/'models/block'/(model+'.json')).read_text(encoding='utf8'))
     for element in data['elements']:
         x,y,z=element['from']
         X,Y,Z=element['to']
@@ -46,17 +47,18 @@ def faces(model):
                 points = np.array([b, b+c-a, a])
             if 'rotation' in element:
                 rotation=element['rotation']
-                assert rotation['axis']=='y'
                 rad=np.deg2rad(rotation['angle'])
                 co,si=np.cos(rad),np.sin(rad)
                 center=np.array(rotation['origin'])
-                points=(points-center)@np.array([[co,0,-si],[0,1,0],[si,0,co]])+center
+                matrix={'x':[[1,0,0],[0,co,si],[0,-si,co]],'y':[[co,0,-si],[0,1,0],[si,0,co]],
+                        'z':[[co,si,0],[-si,co,0],[0,0,1]]}[rotation['axis']]
+                points=(points-center)@np.array(matrix)+center
             yield points,props.get('uv',uv),texture(data['textures'][props['texture'][1:]])
 
 
-def render(model, yaw=31, pitch=23, *, extra_layers=()):
+def render(model, yaw=31, pitch=23, *, extra_layers=(), size=(290, 222), detail=15):
     layers=[model, *extra_layers]
-    if model.endswith('_ding'):
+    if isinstance(model,str) and model.endswith('_ding'):
         layers.append(model+'_ash')
         for i in range(1,4 if model.startswith('round') else 5):
             layers.extend([f'{model}_{i}',f'{model}_{i}_fire'])
@@ -76,7 +78,7 @@ def render(model, yaw=31, pitch=23, *, extra_layers=()):
     all_xy=np.vstack([np.vstack([v,v[1]+v[2]-v[0]])[:,:2] for v,_,_,_ in quads])
     low=all_xy.min(axis=0)
     span=all_xy.max(axis=0)-low
-    scale=min(870/span[0],665/span[1],45)
+    scale=3*min(size[0]/span[0],size[1]/span[1],detail)
     w,h=np.ceil(span*scale).astype(int)+2
     img=np.zeros((h,w,4),dtype=np.uint8)
     depth=np.full((h,w),-np.inf)

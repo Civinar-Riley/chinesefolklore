@@ -1,98 +1,12 @@
 """Original four-legged Nian, lion-face rewards and the voluntary Spring Festival."""
-import math,random
-from PIL import Image,ImageDraw,ImageEnhance
+from nian_art import textures
+from nian_rig import creature
 from mortuary import A,D,M,V,read,write
 from wildlife import localize,recipe,shapeless,tag
-from household_lights import box,model,lantern_state
-
-INK='#172d32';SCALE='#294b50';RED='#a52d35';GOLD='#d5a64c';LIGHT='#f3d891';CREAM='#f2e4b8'
-
-def textures():
-    colors=[SCALE,RED,GOLD,CREAM,'#8c332c','#365c5b','#121f2a','#7d5736','#254249','#742932','#e4c06e','#e8c98e','#596e60','#c34b37','#4c6d68','#332c32']
-    atlas=Image.new('RGB',(256,64),INK);rng=random.Random(6123006)
-    for i,c in enumerate(colors):
-        im=Image.new('RGB',(32,32),c);d=ImageDraw.Draw(im)
-        if i in (0,5,8,12,14):
-            for y in range(0,32,6):
-                for x in range(-3 if y%12 else 0,32,6):
-                    d.arc((x,y-2,x+8,y+5),0,180,INK,2);d.line((x+2,y+2,x+5,y+2),'#668279')
-        if i in (1,9,13):
-            for x in range(-8,32,6):d.line([(x+6,0),(x,14),(x+4,31)],'#5e2330',2);d.line([(x+7,0),(x+2,13),(x+5,30)],'#cf5740')
-        if i in (2,7,10,11):
-            d.rectangle((0,0,31,31),outline=INK,width=2)
-            for y in (3,27):d.line((2,y,29,y),LIGHT)
-            for x in (6,15,24):d.rectangle((x,13,x+2,16),LIGHT)
-        if i==4:
-            d.rectangle((0,0,31,31),INK);d.rectangle((2,3,29,26),RED)
-            for x in (3,18):
-                d.rectangle((x,6,x+10,15),GOLD);d.rectangle((x+1,7,x+9,14),CREAM);d.rectangle((x+4,9,x+7,15),INK);d.point((x+5,9),'#ffffff')
-                d.line([(x-1,5),(x+3,2),(x+11,4)],LIGHT,3);d.line([(x+1,17),(x+6,20),(x+10,18)],GOLD,2)
-            d.rectangle((12,14,19,20),'#b98544');d.line((13,15,18,15),LIGHT,2);d.rectangle((5,23,26,29),INK)
-            for x in (7,21):d.polygon([(x,23),(x+3,23),(x+2,28)],CREAM)
-        for x in range(32):
-            for y in range(32):
-                v=rng.randint(-4,4);im.putpixel((x,y),tuple(max(0,min(255,c+v)) for c in im.getpixel((x,y))))
-        atlas.paste(im,(i%8*32,i//8*32))
-    (A/'textures/entity').mkdir(parents=True,exist_ok=True);atlas.save(A/'textures/entity/nian.png')
-    for name,index in [('nian_scale',0),('nian_mane',1),('nian_gold',2),('nian_face',4),('nian_cream',3)]:atlas.crop((index*32,0,index*32+32,32)).save(A/f'textures/block/{name}.png')
-    face=atlas.crop((128,0,160,32));face.save(A/'textures/block/nian_lantern_on.png');ImageEnhance.Brightness(face).enhance(.43).save(A/'textures/block/nian_lantern_off.png')
-    im=Image.new('RGBA',(16,16));d=ImageDraw.Draw(im);d.polygon([(2,14),(4,8),(6,6),(7,2),(10,0),(10,6),(13,10),(12,14)],INK)
-    d.polygon([(4,13),(5,9),(8,7),(8,3),(9,2),(9,7),(11,11),(10,13)],GOLD);d.line((6,11,9,9),LIGHT,2)
-    im.save(A/'textures/item/nian_horn.png')
-
-def cube(x,y,z,w,h,l,t,front=None):
-    def uv(i):return dict(uv=[i%8*32,i//8*32],uv_size=[32,32])
-    return dict(origin=[x,y,z],size=[w,h,l],uv={s:uv(front if s=='north' and front is not None else t) for s in ('east','west','up','down','north','south')})
-
-def creature():
-    def bone(name,pivot,cubes,parent='body'):return dict(name=name,pivot=pivot,cubes=cubes,**(dict(parent=parent) if parent else {}))
-    body=[cube(-7,10,-6,14,11,23,0),cube(-6,9,0,12,3,15,5),cube(-7.8,16,-6.4,15.6,6,7,1),cube(-5,21,-5,10,2,13,8)]
-    head=[cube(-7.5,15,-16,15,12,12,1,4),cube(-6,12.5,-17,12,4,11,9),cube(-4.5,15,-19,9,5,4,7,4),cube(-3.5,17,-20,7,2.4,1.5,6),
-          cube(-8.5,18,-13,2.5,9,8,13),cube(6,18,-13,2.5,9,8,13),cube(-6,26,-13,12,2,8,2),
-          cube(-1.7,27,-10,3.4,5.5,3.4,10),cube(-1.2,32,-9.5,2.4,4,2.4,11),cube(-.6,35.5,-9,1.2,2,1.2,3)]
-    for s in (-1,1):
-        head.extend([cube(s*6.5-1.5,24,-5,3,4,5,1),cube(s*6-1.2,12.5,-16,2.4,4,2,3),cube(s*7-1,15,-18,2,2,6,2)])
-    bones=[bone('root',[0,0,0],[],None),bone('body',[0,13,3],body,'root'),bone('head',[0,19,-6],head)]
-    for name,x,z in [('front_left',-5,-5),('front_right',5,-5),('back_left',-5,13),('back_right',5,13)]:
-        bones.append(bone(name,[x,13,z],[cube(x-2.5,3,z-2.5,5,10,5,0),cube(x-3,0,z-4,6,4,7,7),cube(x-3,1,z-4.3,6,1.5,1,3)],'root'))
-    bones.append(bone('tail',[0,17,16],[cube(-1.8,15,16,3.6,4,10,5),cube(-2.5,13,24,5,5,6,1)]))
-    desc=dict(identifier='geometry.nian',texture_width=256,texture_height=64,visible_bounds_width=5,visible_bounds_height=4,visible_bounds_offset=[0,1.4,0])
-    write(A/'geo/nian.geo.json',{'format_version':'1.12.0','minecraft:geometry':[dict(description=desc,bones=bones)]},True)
-    def anim(length,**channels):
-        def frames(v):return {str(round(i*length/(len(v)-1),3)):a if isinstance(a,list) else [a,0,0] for i,a in enumerate(v)}
-        return dict(loop=True,animation_length=length,bones={b:dict(rotation=frames(v)) for b,v in channels.items()})
-    actions=dict(idle=anim(2.8,head=[-2,2,-2],tail=[[0,-8,0],[0,8,0],[0,-8,0]]),
-        walk=anim(.8,front_left=[-24,24,-24],back_right=[-24,24,-24],front_right=[24,-24,24],back_left=[24,-24,24],head=[1,-2,1]),
-        run=anim(.45,front_left=[-38,38,-38],back_right=[-38,38,-38],front_right=[38,-38,38],back_left=[38,-38,38],body=[-3,6,-3]),
-        warn=anim(1.25,head=[12,23,20],front_left=[0,18,0],body=[1,5,1]),
-        leap=anim(.8,front_left=[-38,-55,-38],front_right=[-38,-55,-38],back_left=[35,50,35],back_right=[35,50,35],body=[-8,-15,-8]),
-        roar=anim(1.4,head=[-8,-23,-8],body=[-2,-7,-2]),flee=anim(.48,head=[-12,-6,-12],front_left=[-32,32,-32],front_right=[32,-32,32],back_left=[32,-32,32],back_right=[-32,32,-32]),
-        bite=anim(.5,head=[-13,22,-13],body=[0,7,0]))
-    write(A/'animations/nian.animation.json',dict(format_version='1.8.0',animations={'animation.nian.'+k:v for k,v in actions.items()}))
-    return sum(len(b['cubes']) for b in bones)
+from nian_trophies import models
 
 def objects():
-    textures=dict(frame=M+'block/nian_gold',paper=M+'block/nian_face',mane=M+'block/nian_mane',scale=M+'block/nian_scale',cream=M+'block/nian_cream')
-    face=[box([2,3,3,14,13,13],'mane'),box([2.5,5,2,13.5,12,3],'paper'),box([4,2,1,12,5,8],'frame'),box([6.5,13,7,9.5,16,10],'frame')]
-    for name,parts in [('nian_head',face+[box([0,5,6,2,12,12],'scale'),box([14,5,6,16,12,12],'scale')]),('nian_lion_mask',face),
-            ('nian_horn_stand',[box([1,0,2,15,2,14],'scale'),box([3,2,4,13,4,12],'frame'),box([6,4,6,10,10,10],'frame'),box([7,10,7,10,14,10],'frame'),box([8,14,8,10,17,10],'cream')])]:
-        model(name,parts,textures)
-        write(A/f'blockstates/{name}.json',dict(variants={f'facing={f},wall={str(wall).lower()}':dict(model=M+'block/'+name,y=rot) for f,rot in [('north',0),('east',90),('south',180),('west',270)] for wall in (False,True)}))
-        write(A/f'models/item/{name}.json',dict(parent=M+'block/'+name,display=dict(head=dict(rotation=[0,180,0],translation=[0,13,0],scale=[1,1,1]),gui=dict(rotation=[20,140,0],scale=[.8,.8,.8]))))
-    for lit in (False,True):
-        t=dict(textures,paper=M+'block/nian_lantern_'+('on' if lit else 'off'))
-        parts=[box([3,3,3,13,13,13],'mane'),box([2,12,2,14,14,14],'frame'),box([4,2,2,12,4,14],'frame'),
-               box([7,14,7,9,16,9],'frame'),box([7,0,7,9,3,9],'mane')]
-        # Keep all four brows, eyes and fangs visible at any mounting angle.
-        for side,bounds in [('north',[3,4,2.8,13,12,3]),('south',[3,4,13,13,12,13.2]),
-                            ('west',[2.8,4,3,3,12,13]),('east',[13,4,3,13.2,12,13])]:
-            panel=box(bounds,'mane')
-            panel['faces'][side]=dict(texture='#paper',uv=[0,0,16,16])
-            parts.append(panel)
-        model('nian_lantern_'+('on' if lit else 'off'),parts,t)
-    lantern_state('nian_lantern','nian_lantern_on')
-    write(A/'models/item/nian_lantern.json',dict(parent=M+'block/nian_lantern_on'))
-    write(A/'models/item/nian_horn.json',dict(parent=V+'item/generated',textures=dict(layer0=M+'item/nian_horn')))
+    models()
     for name in ['nian_head','nian_lion_mask','nian_horn_stand','nian_lantern']:
         loot=read(D/'loot_table/blocks/corpse_king_head.json');loot['pools'][0]['entries'][0]['name']=M+name;write(D/f'loot_table/blocks/{name}.json',loot)
     shapeless('nian_lantern',2,[M+'nian_horn',M+'red_lantern']+[V+'gold_nugget']*4)

@@ -1,33 +1,38 @@
 {
-  "parent": "chinese_folklore:block/nian_lion_mask",
+  "parent": "chinese_folklore:block/nian_lion_mask_wear",
   "display": {
-    "head": {
+    "gui": {
       "rotation": [
-        0,
-        180,
+        19,
+        149,
         0
       ],
       "translation": [
         0,
-        13,
+        0,
         0
       ],
       "scale": [
-        1,
-        1,
-        1
+        0.88,
+        0.88,
+        0.88
       ]
     },
-    "gui": {
+    "head": {
       "rotation": [
-        20,
-        140,
+        0,
+        0,
         0
       ],
+      "translation": [
+        0,
+        1.98,
+        -4.97
+      ],
       "scale": [
-        0.8,
-        0.8,
-        0.8
+        1.94,
+        1.94,
+        1.94
       ]
     }
   }

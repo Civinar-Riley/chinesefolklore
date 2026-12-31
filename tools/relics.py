@@ -6,6 +6,7 @@ import struct
 from mortuary import A,D,M,V,read,write
 from king import save_sound
 import peachwood
+from ritual_blades import cash as coin, coins, wooden, materials, icon as sword_icon
 
 T=A/'textures'
 INK='#2d1820'; WOOD='#8b4521'; DARK='#55251a'; LIGHT='#d68a41'; GOLD='#e9ac4a'; HIGH='#ffe096'
@@ -23,17 +24,6 @@ def grain(im,seed=87,weight=8):
 
 def tile(name,im):
     im=im.convert('RGBA'); im.save(T/f'item/{name}.png');return M+'item/'+name
-
-
-def coin(level):
-    im=Image.new('RGBA',(16,16)); p=ImageDraw.Draw(im)
-    colors=[INK,'#8b7450','#48372e','#695437','#887351'] if not level else [INK,HIGH,'#79462c',GOLD,'#c58539']
-    for r,c in enumerate(colors):p.rounded_rectangle((r,r,15-r,15-r),radius=max(1,7-r),fill=c)
-    p.line((3,3,5,2),HIGH if level else '#bfa974');p.line((1,6,1,9),GOLD if level else PATINA)
-    p.rectangle((5,5,10,10),outline=colors[2]);p.rectangle((6,6,9,9),INK);p.rectangle((7,7,8,8),(0,0,0,0))
-    p.line((11,12,13,9),PATINA);p.line((10,13,11,13),PATINA)
-    for y in [6,8]:p.line((2,y,4,y),colors[2]);p.line((11,y,13,y),colors[2])
-    return grain(im)
 
 
 def mirror(level,back=False):
@@ -68,25 +58,16 @@ def mirror(level,back=False):
 
 
 def textures():
-    for name in ['handle','guard','tassel','rim','edge','knot']:
+    for name,texture in materials().items():tile(name,texture)
+    for name in ['rim','knot']:
         im=Image.new('RGBA',(16,16),WOOD);d=ImageDraw.Draw(im)
-        if name=='handle':
-            for x in range(0,16,4):d.line((x,0,x,15),DARK)
-            for i in (-8,0,8):
-                for a,b in [(4,12),(12,4)]:
-                    d.line((0,i+a,15,i+b),CORD,4);d.line((0,i+a-1,15,i+b-1),RED,2)
-        elif name=='tassel':
-            d.rectangle((0,0,15,15),CORD)
-            for x in range(0,16,3):d.line((x,0,x,15),RED,2)
-            d.line((4,0,4,13),HOT);d.line((0,2,15,2),INK)
-        elif name=='knot':
+        if name=='knot':
             im=Image.new('RGBA',(16,16)); d=ImageDraw.Draw(im);d.ellipse((1,0,14,13),DARK);d.ellipse((2,1,13,12),outline=GOLD,width=2)
             d.rectangle((6,11,9,15),RED)
         else:
             for y in range(16):
-                colors=['#45352a','#b27e4a','#574034','#95643e'] if name=='rim' else [DARK,'#974626',WOOD,LIGHT]
+                colors=['#45352a','#b27e4a','#574034','#95643e']
                 d.line((0,y,15,y),colors[(y//3)%4])
-            if name=='edge':d.line((2,0,2,15),GOLD); d.line((13,0,13,15),INK)
         tile('relic_'+name,grain(im))
     for i,suffix in enumerate(['','_blessed','_tempered']):
         tile('peach_edge'+suffix,peachwood.blade(i))
@@ -102,21 +83,12 @@ def textures():
 
 
 def icon(name,level,suffix):
-    if name == 'peach_sword':
-        tile(name+suffix, peachwood.sword_icon(level))
+    if name!='bagua_mirror':
+        tile(name+suffix,sword_icon(level,name=='coin_sword'))
         return
     im=Image.new('RGBA',(48,48));p=ImageDraw.Draw(im)
-    if name=='bagua_mirror':
-        im.alpha_composite(mirror(level).resize((40,40),Image.Resampling.NEAREST),(4,8));p.ellipse((20,0,28,8),outline=GOLD,width=2);p.rectangle((22,6,26,10),RED)
-    else:
-        p.rectangle((21,30,26,40),WOOD,INK)
-        for y in [31,34,37]:p.line((21,y,26,y+2),HOT,2)
-        p.rectangle((22,40,25,42),RED);p.rectangle((21,43,26,47),CORD);p.line((23,43,23,47),HOT)
-        c=coin(level).resize((10,10),Image.Resampling.NEAREST)
-        for x,y in [(13,24),(25,24)]+[(19,z) for z in range(0,27,5)]: im.alpha_composite(c,(x,y))
-        p.line((23,2,23,33),HOT if level else RED,2)
-        im=im.rotate(-45,Image.Resampling.NEAREST,expand=True); im=ImageOps.contain(im.crop(im.getbbox()),(32,32),Image.Resampling.NEAREST)
-    tile(name+suffix,im if im.width==im.height else ImageOps.pad(im,(32,32),Image.Resampling.NEAREST,color=(0,0,0,0)))
+    im.alpha_composite(mirror(level).resize((40,40),Image.Resampling.NEAREST),(4,8));p.ellipse((20,0,28,8),outline=GOLD,width=2);p.rectangle((22,6,26,10),RED)
+    tile(name+suffix,im)
 
 
 def part(start,end,texture,front=None,back=None,crop=None):
@@ -151,25 +123,13 @@ def models():
                     elements.append(e)
                 write(A/f'models/block/wall_mirror{suffix}.json',dict(parent=V+'block/block',render_type=V+'cutout',textures=textures,elements=elements),True)
             else:
-                parts=[part([7.05,.4,7.05],[8.95,5.4,8.95],'handle'),part([7.28,-.6,7.28],[8.72,.4,8.72],'tassel'),
-                       part([7.42,-4.2,7.45],[8.58,-.6,8.55],'tassel'),part([7,-4.6,7.15],[9,-3.8,8.85],'tassel')]
+                textures.update(gold=M+'item/sword_gilt',jade=M+'item/sword_jade')
                 if name=='peach_sword':
                     textures['blade']=M+'item/peach_edge'+suffix
-                    parts.extend([part([4.4,5.15,6.8],[11.6,6.25,9.2],'guard'),part([6.9,4.9,6.62],[9.1,6.46,9.38],'rim' if level==2 else 'guard')])
-                    for x in [4,10.95]:parts.append(part([x,5.6,6.96],[x+1.05,6.73,9.04],'guard'))
-                    for low,high,x in [(6.25,19.1,1.47),(19.1,20.1,1.14),(20.1,21.1,.78),(21.1,22,.4)]:
-                        offset=(1.47-x)*16/2.94
-                        parts.append(part([8-x,low,7.57],[8+x,high,8.43],'edge','blade',None,[offset,(22-high)*16/15.75,16-offset,(22-low)*16/15.75]))
+                    parts=wooden(level)
                 else:
                     textures.update(disc=M+'item/coin_disc'+suffix,cord=M+'item/coin_cord'+suffix)
-                    # Discs overlap, with a staggered depth that keeps adjacent rims separate.
-                    for i,(x,y) in enumerate([(6,5.9),(10,5.9)]+[(8,5.9+1.82*k) for k in range(9)]):
-                        depth=.77 if i<3 else .36+.13*(i%2)
-                        if i==2:depth=.97
-                        parts.append(part([x-1.35,round(y-1.35,3),8-depth],[x+1.35,round(y+1.35,3),8+depth],'disc'))
-                    parts.append(part([7.84,5.5,7.42],[8.16,21.6,8.58],'cord'))
-                    parts.append(part([7.84,5.5,6.96],[8.16,7.2,9.04],'cord'))
-                    parts.append(part([7.73,21.25,7.74],[8.27,21.95,8.26],'rim'))
+                    parts=coins(level)
             mirror_item=name=='bagua_mirror'
             def transform(rot,trans,s):return dict(rotation=rot,translation=trans,scale=[s,s,s])
             display=dict(ground=transform([0,0,0],[0,3,0],.48),fixed=transform([0,0,0],[0,0,0],1.05 if mirror_item else .96),
@@ -179,6 +139,8 @@ def models():
                 display['thirdperson_'+hand]=transform([79,0,0],[0,1,0],.64) if mirror_item else transform([0,90,60],[0,2.25,3.65],.86)
             model={'loader':'neoforge:separate_transforms','base':dict(parent=V+'block/block',render_type=V+'cutout',textures=textures,elements=parts,display=display),
                    'perspectives':{'gui':dict(parent=V+'item/generated',textures=dict(layer0=M+'item/'+name+suffix))}}
+            # The GUI lighting choice is read from the outer model before NeoForge selects its flat sprite.
+            if not mirror_item:model['gui_light']='front'
             if not level:model['overrides']=[{'predicate':{M+'blessed':i},'model':M+'item/'+name+s} for i,s in enumerate(suffixes) if i]
             write(A/f'models/item/{name}{suffix}.json',model,True)
     variants={}

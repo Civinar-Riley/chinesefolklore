@@ -3,7 +3,7 @@
   "render_type": "minecraft:cutout",
   "textures": {
     "particle": "chinese_folklore:block/phoenix_papercut",
-    "frame": "chinese_folklore:block/lantern_frame",
+    "frame": "chinese_folklore:block/phoenix_papercut",
     "paper": "chinese_folklore:block/phoenix_papercut"
   },
   "elements": [
@@ -11,42 +11,15 @@
       "from": [
         1,
         1,
-        15.8
+        15.87
       ],
       "to": [
         15,
         15,
-        15.9
+        15.96
       ],
       "faces": {
-        "up": {
-          "texture": "#paper",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#paper",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
         "north": {
-          "texture": "#paper",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "east": {
           "texture": "#paper",
           "uv": [
             0,
@@ -58,18 +31,9 @@
         "south": {
           "texture": "#paper",
           "uv": [
-            0,
-            0,
             16,
-            16
-          ]
-        },
-        "west": {
-          "texture": "#paper",
-          "uv": [
             0,
             0,
-            16,
             16
           ]
         }

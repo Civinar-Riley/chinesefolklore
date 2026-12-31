@@ -1,11 +1,1 @@
-{
-  "parent": "minecraft:block/block",
-  "textures": {
-    "wood": "chinese_folklore:block/dark_oak_timber",
-    "carving": "chinese_folklore:block/dark_oak_carving",
-    "cloth": "chinese_folklore:block/canopy_red",
-    "pillow": "chinese_folklore:block/canopy_pillow",
-    "particle": "chinese_folklore:block/dark_oak_timber"
-  },
-  "elements": []
-}
+{"parent": "minecraft:block/block", "textures": {"particle": "chinese_folklore:block/dark_oak_joinery", "cord": "chinese_folklore:block/fitting_cord"}, "elements": [{"from": [14.62, 14.31, 0.99], "to": [15.38, 16, 2.01], "faces": {"north": {"texture": "#cord", "uv": [0.0, 6.86486, 16.0, 16.0]}, "east": {"texture": "#cord", "uv": [0.0, 6.86486, 16.0, 16.0]}, "south": {"texture": "#cord", "uv": [0.0, 6.86486, 16.0, 16.0]}, "west": {"texture": "#cord", "uv": [0.0, 6.86486, 16.0, 16.0]}, "down": {"texture": "#cord", "uv": [0.0, 0.0, 16.0, 16.0]}}}, {"from": [14.62, 14.31, 13.99], "to": [15.38, 16, 15.01], "faces": {"north": {"texture": "#cord", "uv": [0.0, 6.86486, 16.0, 16.0]}, "east": {"texture": "#cord", "uv": [0.0, 6.86486, 16.0, 16.0]}, "south": {"texture": "#cord", "uv": [0.0, 6.86486, 16.0, 16.0]}, "west": {"texture": "#cord", "uv": [0.0, 6.86486, 16.0, 16.0]}, "down": {"texture": "#cord", "uv": [0.0, 0.0, 16.0, 16.0]}}}]}

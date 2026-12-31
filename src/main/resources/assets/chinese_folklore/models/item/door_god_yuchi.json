@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "chinese_folklore:block/door_god_yuchi"
+    "layer0": "chinese_folklore:item/door_god_yuchi"
   }
 }

@@ -31,6 +31,7 @@ public final class ClientPreview {
     private static int ticks;
     private static BlockPos base;
     private static final boolean SURVEY = Boolean.getBoolean("folklore.survey");
+    private static final boolean COLLECTION = Boolean.getBoolean("folklore.collection");
     private static final boolean SPRING = Boolean.getBoolean("folklore.spring");
     private static final boolean CRACKERS = Boolean.getBoolean("folklore.crackers");
     private static final boolean DOORS = Boolean.getBoolean("folklore.doors");
@@ -106,7 +107,7 @@ public final class ClientPreview {
         put(w,0,2,0,door.setValue(DoorBlock.HALF,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
         for (int side : new int[]{-1,1}) {
             for (int x=1; x<=4; x++) place(w,side*x,0,4,x==2 ? "cloud_stone_bricks" : "polished_bluestone");
-            place(w,side*2,1,4,side<0 ? "round_bronze_ding" : "square_bronze_ding");
+            put(w,side*2,1,4,facing(side<0 ? "round_bronze_ding" : "square_bronze_ding",Direction.SOUTH));
             IncenseEntity be=(IncenseEntity)w.getBlockEntity(base.offset(side*2,1,4));
             be.addAsh();
             for (int j=0; j<(side<0 ? 3 : 4); j++) be.insert();
@@ -229,12 +230,13 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,FIELD_TOOLS || ZHONGYUAN || NIAN || CRACKERS || WILDLIFE || RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,COLLECTION || FIELD_TOOLS || ZHONGYUAN || NIAN || CRACKERS || WILDLIFE || RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(GRAVES ? Long.getLong("folklore.graveSeed",271230L) : 271228L,GRAVES || TEMPLE || SHRINE || MORTUARY && SURVEY,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(GRAVES || TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (COLLECTION && (ticks>=12 || mc.screen==null)) {ticks++;CollectionPreview.tick(mc);return;}
         if (WEAPON_RACKS && (ticks>=12 || mc.screen==null)) {ticks++;WeaponRackPreview.tick(mc);return;}
         if (FURNITURE && (ticks>=12 || mc.screen==null)) {ticks++;FurniturePreview.tick(mc);return;}
         if (BEDS && (ticks>=12 || mc.screen==null)) {ticks++;CanopyBedPreview.tick(mc);return;}
@@ -502,6 +504,8 @@ public final class ClientPreview {
         w.setDayTime(12640);
         w.updateSkyBrightness();
         ghost=type.create(w);
+        // The preview spawns the cemetery encounter explicitly after checking the natural spawn rules.
+        ghost.getPersistentData().putString(ID+".origin","cemetery");
         ghost.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,front.toYRot()-12,0);
         ghost.setYHeadRot(front.toYRot()-12);
         ghost.setNoAi(true);
@@ -530,7 +534,7 @@ public final class ClientPreview {
             w.setBlock(relative(3,x),Gravestone.STAND.get().defaultBlockState(),3);
             w.setBlock(relative(3,x).above(),Rites.CANDLE.get().defaultBlockState().setValue(CandleBlock.LIT,true),3);
         }
-        w.setBlock(relative(4,1),ROUND.get().defaultBlockState(),3);
+        w.setBlock(relative(4,1),ROUND.get().defaultBlockState().setValue(IncenseBlock.Ding.FACING,front),3);
         var ding=(IncenseEntity)w.getBlockEntity(relative(4,1));
         ding.addAsh(); ding.insert(); ding.insert(); ding.ignite(w);
         w.setBlock(relative(4,-1),Gravestone.STAND.get().defaultBlockState(),3);
@@ -543,6 +547,8 @@ public final class ClientPreview {
         Revelation.CHARM.get().use(w,p,net.minecraft.world.InteractionHand.MAIN_HAND);
         p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,ItemStack.EMPTY);
         if (!ghost.revealed() || ghost.isInvisible()) throw new IllegalStateException("Revelation");
+        if (!ReturnRite.allowed(ghost) || !Commission.REPOSE.accept(p) || !Commission.REPOSE.track(p))
+            throw new IllegalStateException("Cemetery commission setup");
     }
     private static void spirits(Minecraft mc) throws Exception {
         var server=mc.getSingleplayerServer();
@@ -573,6 +579,8 @@ public final class ClientPreview {
         if (ticks==238) {
             var m=(RitualMenu)mc.player.containerMenu;
             if (m.data.get(7)<=0 || !m.ready()) throw new IllegalStateException("No countdown");
+            if (mc.player.getPersistentData().getInt(ID+".pin")!=Commission.REPOSE.ordinal()+1)
+                throw new IllegalStateException("Repose advanced before settlement");
             photo(mc,"repose.png");
         }
         if (ticks==380) {
@@ -584,7 +592,7 @@ public final class ClientPreview {
             server.execute(()->{
                 var p=server.getPlayerList().getPlayer(uuid);
                 var w=p.serverLevel();
-                if (ghost.isAlive() || p.totalExperience!=5 || p.getInventory().countItem(Items.BOWL)!=1 || CoinPouch.balance(p)!=0
+                if (ghost.isAlive() || Commission.REPOSE.progress(p)!=1 || p.totalExperience!=5 || p.getInventory().countItem(Items.BOWL)!=1 || CoinPouch.balance(p)!=0
                         || ((IncenseEntity)w.getBlockEntity(relative(4,1))).available(w)!=0
                         || ((OfferingPlate.Contents)w.getBlockEntity(relative(4,-1).above())).portions()!=0)
                     throw new IllegalStateException("Wrong settlement");
@@ -593,10 +601,19 @@ public final class ClientPreview {
             });
         }
         if (ticks==385) {
-            if (!ghostChecked) {
-                if (++waitTicks>3100) throw new IllegalStateException("Server check");
+            if (!ghostChecked || mc.player.getPersistentData().getInt(ID+".pin")!=((1<<4) | (Commission.REPOSE.ordinal()+1))) {
+                if (++waitTicks>3100) throw new IllegalStateException("Server settlement or tracker sync");
                 ticks--; return;
             }
+            mc.player.closeContainer();
+            mc.getToasts().clear();
+            mc.options.hideGui=false;
+        }
+        if (ticks==419) {
+            if (mc.screen!=null || mc.player.getPersistentData().getInt(ID+".pin")!=((1<<4) | (Commission.REPOSE.ordinal()+1)))
+                throw new IllegalStateException("Missing tracked commission after closing the altar");
+            photo(mc,"repose_progress.png");
+            System.out.println("FOLKLORE_REPOSE_TRACKER_OK before=0 after=1 goal="+Commission.REPOSE.goal);
             mc.stop();
         }
     }
@@ -656,6 +673,7 @@ public final class ClientPreview {
             if (coins<3 || coins>16 || chest.countItem(Swiftness.TOME.get())!=1 || chest.countItem(Items.FEATHER)<1
                     || !(w.getBlockEntity(relative(2,0)) instanceof IncenseEntity ding) || ding.ashes()!=1)
                 throw new IllegalStateException("Temple loot or altar");
+            checkDingFront(w,relative(2,0),SQUARE.get(),front,"temple");
             System.out.println("FOLKLORE_TEMPLE seed="+w.getSeed()+" bounds="+bounds+" altar="+base+" front="+front+" coins="+coins);
             ShrineClue.award(w,p,located.getFirst().offset(16,0,16),result -> {
                 var data=Handbook.knowledge(p);
@@ -806,6 +824,12 @@ public final class ClientPreview {
         }
         if (ticks==698) mc.stop();
     }
+    private static void checkDingFront(ServerLevel world, BlockPos pos, IncenseBlock vessel, Direction front, String site) {
+        var state=world.getBlockState(pos);
+        if (!state.is(vessel) || state.getValue(IncenseBlock.Ding.FACING)!=front)
+            throw new IllegalStateException(site+" expected ding facing "+front+" at "+pos+", found "+state);
+        System.out.println("FOLKLORE_DING_FRONT_OK site="+site+" facing="+front);
+    }
     private static void shrine(Minecraft mc) throws Exception {
         var server = mc.getSingleplayerServer();
         var uuid = mc.player.getUUID();
@@ -824,6 +848,7 @@ public final class ClientPreview {
             front = w.getBlockState(pos).getValue(Shrine.FACE);
             var ding = (IncenseEntity)w.getBlockEntity(pos.relative(front).below());
             if (ding == null || ding.ashes() != 1 || ding.insert() != null || !ding.ignite(w)) throw new IllegalStateException("shrine ding");
+            checkDingFront(w,pos.relative(front).below(),ROUND.get(),front,"shrine");
             long before = System.nanoTime();
             ShrineClue.award(w, p, pos, direction -> {
                 var knowledge = Handbook.knowledge(p);
@@ -969,11 +994,15 @@ public final class ClientPreview {
             if (!m.contents.isEmpty()) throw new IllegalStateException("opened the wrong pouch");
             mc.player.closeContainer();
             System.out.println("FOLKLORE_ECONOMY_OK");
+            // Leave the belt visible to the front camera, even with a handbook in slot zero.
+            mc.player.getInventory().selected=1;
             server.execute(() -> view(server.getPlayerList().getPlayer(uuid),.5,0,8.9,-12,-9));
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
             mc.options.fov().set(36);
         }
+        if (ticks>248 && ticks<=271) mc.player.yBodyRot=mc.player.getYRot()+24;
         if (ticks==271) {
+            if (!mc.player.getMainHandItem().isEmpty()) throw new IllegalStateException("Belt obscured by held item");
             photo(mc,"belt.png");
             mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
             mc.options.fov().set(62);
@@ -988,11 +1017,14 @@ public final class ClientPreview {
         }
         if (ticks==290) {
             var screen=(RitualScreen)mc.screen;
-            screen.mouseClicked(screen.getGuiLeft()+210,screen.getGuiTop()+36,0);
+            int tabX=11+46*RitualMenu.Rite.PRAYER.ordinal()+22;
+            if (!screen.mouseClicked(screen.getGuiLeft()+tabX,screen.getGuiTop()+38,0))
+                throw new IllegalStateException("prayer tab did not handle click");
         }
         if (ticks==306) {
             var m=(RitualMenu)mc.player.containerMenu;
-            if (!m.ready() || m.rite()!=RitualMenu.Rite.PRAYER || m.data.get(6)!=124) throw new IllegalStateException("prayer sync");
+            if (!m.ready() || m.rite()!=RitualMenu.Rite.PRAYER || m.data.get(6)!=124)
+                throw new IllegalStateException("prayer sync: rite="+m.rite()+" incense="+m.data.get(1)+" balance="+m.data.get(6));
             photo(mc,"prayer.png");
             mc.gameMode.handleInventoryButtonClick(m.containerId,3);
         }
@@ -1089,14 +1121,19 @@ public final class ClientPreview {
                 var start=chunk.getStartForStructure(holder.value());
                 if (start==null || !start.isValid()) throw new IllegalStateException("no valid structure start");
                 var bounds=start.getPieces().getFirst().getBoundingBox();
-                int coffins=0,chests=0;
+                int coffins=0,chests=0,dings=0;
                 for (var pos:BlockPos.betweenClosed(bounds.minX(),bounds.minY(),bounds.minZ(),bounds.maxX(),bounds.maxY(),bounds.maxZ())) {
                     var block=w.getBlockState(pos);
+                    if (block.is(Rites.DARK_ALTAR.get()) && block.getValue(OfferingTable.PART)==1) {
+                        var entrance=block.getValue(OfferingTable.FACE);
+                        checkDingFront(w,pos.relative(entrance,2),ROUND.get(),entrance,"mortuary");
+                        dings++;
+                    }
                     if (block.getBlock() instanceof CoffinBlock && block.getBlock()!=CoffinBlock.ROYAL.get() && !block.getValue(CoffinBlock.HEAD)
                             && w.getBlockEntity(pos) instanceof Coffin c && !c.empty()) coffins++;
                     if (block.is(Blocks.CHEST)) chests++;
                 }
-                if (coffins!=4 || chests!=1) throw new IllegalStateException("incomplete mortuary "+coffins+" / "+chests);
+                if (coffins!=4 || chests!=1 || dings!=1) throw new IllegalStateException("incomplete mortuary "+coffins+" / "+chests+" / "+dings);
                 System.out.println("FOLKLORE_NATURAL_OK seed="+w.getSeed()+" at="+bounds+" coffins="+coffins+" chests="+chests);
                 base=bounds.getCenter().atY(bounds.minY());
                 var rot=start.getPieces().getFirst().getRotation();
@@ -1109,6 +1146,7 @@ public final class ClientPreview {
             var start=base.offset(-14,0,-10);
             if (!template.placeInWorld(w,start,start,new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings(),w.random,2))
                 throw new IllegalStateException("mortuary template");
+            checkDingFront(w,base.above(2),ROUND.get(),Direction.SOUTH,"pond_rear");
             var chest=(net.minecraft.world.level.block.entity.ChestBlockEntity)w.getBlockEntity(base.offset(10,2,10));
             chest.unpackLootTable(p);
             if (!chest.hasAnyOf(java.util.Set.of(Revelation.TOME.get())) || !chest.hasAnyOf(java.util.Set.of(Fuzhou.COIN.get())))

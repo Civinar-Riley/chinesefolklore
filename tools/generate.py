@@ -276,24 +276,15 @@ for (n,boxes),label,q in zip(STONE.items(),'斜屋瓦 檐口瓦 飞檐 正脊 �
     else:cut(n,q,'bluestone' if 'base' in n else 'roof_tiles')
 
 # Ore loot has an exact +1 per Fortune level, with Silk Touch taking precedence.
+from cinnabar import minerals
+minerals()
 for n,zh in [('cinnabar_ore','朱砂矿石'),('deepslate_cinnabar_ore','深层朱砂矿石'),('cinnabar_cluster','朱砂晶簇')]:
     block(n,zh)
     if n.endswith('cluster'):
-        pieces=[]
-        for x,z,w,h in [(5,6,5,10),(2,3,4,6),(10,4,3,8),(9,10,4,5),(4,11,3,4)]:
-            pieces.extend([box((x,0,z,x+w,h-1,z+w),'tex',[0,0,16,16]),box((x+.6,h-1,z+.6,x+w-.6,h,z+w-.6),'tip')])
-        solid(n,B+'crystal',pieces,tip=B+'crystal_tip')
         state(n,{'facing='+d:ref(n,i*90,90) for i,d in enumerate(DIR)}|{'facing=up':ref(n),'facing=down':ref(n,0,180)})
         drops(n,entry(n,silk),entry('cinnabar',functions=[count(2,4)]))
     else:
-        pieces=[box((0,0,0,16,16,16))]
-        for d in DIR+['up','down']:pieces[0]['faces'][d]['cullface']=d
-        for bounds in [(3,8,-.6,6,10,0),(7,13,16,9,15,16.6),(-.6,7,4,0,10,6),(16,4,8,16.6,6,10),(4,16,6,7,16.8,9),(11,-.45,4,13,0,6)]:
-            a=list(bounds)
-            for k in range(3):
-                if a[k]==16 and a[k+3]==16:a[k+3]=16.55
-            pieces.append(box(a,'ore',[0,0,16,16]))
-        solid(n,B+n,pieces,ore=B+'crystal');state(n)
+        state(n)
         options=[entry(n,silk)]
         for level in [3,2,1]:
             condition={'condition':'minecraft:match_tool','predicate':{'predicates':{'minecraft:enchantments':[{'enchantments':'minecraft:fortune','levels':{'min':level}}]}}}
@@ -314,11 +305,8 @@ tags['item','c:crops/rice']=[mid(rice)];tags['item','c:seeds/rice']=[mid(rice)]
 block('incense','香','Incense',None);icon('incense')
 mix('incense',4,'minecraft:paper',stick,stick)
 drops('incense',entry('incense',prop('incense',burning='0')))
-for lit in [False,True]:
-    pieces=[]
-    for x,z in [(6,8),(8,7),(10,8)]:
-        pieces.extend([box((x-.3,0,z-.3,x+.3,3,z+.3),'foot'),box((x-.3,3,z-.3,x+.3,9,z+.3)),box((x-.3,9,z-.3,x+.3,9.6,z+.3),'tip')])
-    solid('incense'+('_lit' if lit else ''),B+'sandalwood',pieces,foot=B+'lacquer',tip=B+('ember' if lit else 'sandalwood'))
+from incense import incense, offering
+incense()
 state('incense',parts=[{'when':{'burning':'0'},'apply':ref('incense')},{'when':{'burning':'1|2|3|4'},'apply':ref('incense_lit')}])
 for cap,n,zh in [(3,'round_bronze_ding','三足圆鼎'),(4,'square_bronze_ding','四足方鼎')]:
     block(n,zh);moss='minecraft:mossy_cobblestone';copper='minecraft:copper_block'
@@ -351,15 +339,15 @@ for cap,n,zh in [(3,'round_bronze_ding','三足圆鼎'),(4,'square_bronze_ding',
         pieces.append(box((x,15,5,x+1.5,16,11),'rim'))
     solid(n,B+'bronze',pieces,mask=B+'taotie',rim=B+'bronze_rim')
     solid(n+'_ash',B+'ash',ash)
-    parts=[{'apply':ref(n)},{'when':{'ash_layer':'true'},'apply':ref(n+'_ash')}]
+    # Model north is the two-foot side. Rotate the whole stack, including the lit tips.
+    layers=[({},n),({'ash_layer':'true'},n+'_ash')]
     for j in range(1,cap+1):
-        x=8+2*(j-(cap+1)/2);z=7.5+j%2
         s=n+'_'+str(j)
-        solid(s,B+'sandalwood',[box((x-.28,8,z-.28,x+.28,12,z+.28),'foot'),box((x-.28,12,z-.28,x+.28,19,z+.28))],foot=B+'lacquer')
-        solid(s+'_fire',B+'ember',[box((x-.36,19,z-.36,x+.36,19.8,z+.36),uv=[0,0,16,16])])
+        offering(s,8+2*(j-(cap+1)/2),7.5+j%2)
         values='|'.join(map(str,range(j,5)))
-        parts.extend([{'when':{'sticks':values},'apply':ref(s)},{'when':{'burning':values},'apply':ref(s+'_fire')}])
-    state(n,parts=parts)
+        layers.extend([({'sticks':values},s),({'burning':values},s+'_fire')])
+    state(n,parts=[dict(when=dict(when,facing=direction),apply=ref(key,i*90))
+                   for i,direction in enumerate(DIR) for when,key in layers])
 
 # Datapack features use a single chunk origin, with per-biome placement filters.
 def provider(n):return {'type':'minecraft:simple_state_provider','state':{'Name':namespaced(n)}}
@@ -459,22 +447,25 @@ for suffix in ['','_blessed']:
     obj=dict(loader='neoforge:separate_transforms',base=base,perspectives=dict(gui={'parent':'minecraft:item/generated','textures':{'layer0':I+key}}))
     if not suffix: obj['overrides']=[dict(predicate={mid('blessed'):1},model=I+'escort_bell_blessed')]
     write(A/'models/item'/key,obj)
+import brocade, carved_furniture
+brocade.altar_silk()
 for wood,cnwood in [('peach','桃木'),('dark_oak','深色橡木')]:
+    brocade.timber(wood)
     planks=(wood if wood=='peach' else 'minecraft:dark_oak')+'_planks'
     tex=(B if wood=='peach' else 'minecraft:block/')+wood+'_planks'
     for altar in [False,True]:
         n=wood+('_altar' if altar else '_long_table');block(n,cnwood+('供桌' if altar else '长案'),tool='axe')
         if altar: mix(n,1,wood+'_long_table',planks,planks,'minecraft:red_carpet')
         else: shaped(n,1,'xxx/xxx/s s',planks,'minecraft:stick')
+        if altar:
+            carved_furniture.altar_model(wood)
+            continue
         variants={}
         for i in range(3):
             parts=[box([0,12,0,16,14,16]),box([0,9,1,16,12,15],'trim'),box([0,10,0.8,16,11,15.2],'gold')]
-            if altar: parts.extend([box([0,14,0,16,14.2,16],'red'),box([0,6,0,16,14,.6],'red'),box([0,6,-.1,16,7,.7],'gold'),
-                                    box([6,8,-.2,10,12,0],'gold'),box([7,9,-.3,9,11,0],'red')])
-            if i!=1 or not altar:
-                x=11 if i==2 else 2
-                for z in [2,11]:parts.extend([box([x,0,z,x+3,12,z+3]),box([x-.2,1,z-.2,x+3.2,2,z+3.2],'gold')])
-                parts.append(box([x+.5,3,3,x+2.5,5,13],'trim'))
+            x=11 if i==2 else 2
+            for z in [2,11]:parts.extend([box([x,0,z,x+3,12,z+3]),box([x-.2,1,z-.2,x+3.2,2,z+3.2],'gold')])
+            parts.append(box([x+.5,3,3,x+2.5,5,13],'trim'))
             name=n+'_'+str(i)
             solid(name,tex,parts,trim=B+'altar_wood',gold=B+'bell_gilt',red=B+'altar_red')
             for j,d in enumerate(DIR): variants[f'facing={d},part={i}']=ref(name,j*90)

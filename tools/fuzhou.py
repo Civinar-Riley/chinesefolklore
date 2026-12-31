@@ -17,23 +17,11 @@ def artwork(T):
                 if a:
                     k=rng.randint(-amount,amount)
                     im.putpixel((x,y),(r+k,g+k,b+k,a))
-    for n in ['talisman_paper','sealing_talisman','explosive_talisman']:
-        im,d=canvas()
-        d.rectangle((9,1,22,30),'#9b531f'); d.rectangle((10,2,21,29),'#f6bf3c')
-        d.rectangle((11,2,20,28),'#ffdc5f'); d.line((11,2,20,2),'#fff2a1')
-        if n != 'talisman_paper':
-            ink='#aa2315'; d.line((11,4,20,4),ink); d.line((12,26,19,26),ink)
-            if n == 'sealing_talisman':
-                d.line([(11,8),(13,6),(16,8),(18,6),(20,8)],ink)
-                d.line([(11,10),(20,10),(19,12)],ink); d.line([(13,9),(13,14),(18,14)],ink)
-                d.line((11,16,20,16),ink); d.line([(16,10),(16,24),(14,22)],ink)
-                d.line([(12,20),(16,17),(19,20),(12,20)],ink); d.line((12,22,11,23),ink); d.line((19,22,20,23),ink)
-            else:
-                d.line((11,7,20,7),ink); d.line((13,6,13,9),ink);d.line((18,6,18,9),ink)
-                d.polygon([(15,10),(12,15),(16,15),(13,19),(20,12),(17,12),(19,10)],ink)
-                d.line([(11,17),(15,21),(19,17)],ink); d.line([(11,24),(16,20),(20,24)],ink)
-            d.rectangle((14,27,17,28),ink)
-        speckle(im,6); im.save(T/'item'/f'{n}.png')
+    from talisman_art import icon, desk
+    for name,key in [('talisman_paper','paper'),('sealing_talisman','sealing'),('explosive_talisman','explosive')]:
+        icon(key).save(T/'item'/f'{name}.png')
+    # Keep the seeded animal skin and table interface byte-stable.
+    for _ in range(3*14*30):rng.randint(-6,6)
     for n,liquid,light in [('black_dog_blood','#65172a','#be3740'),('chicken_blood','#bb2916','#fc6333'),('spirit_ink','#241d31','#684262')]:
         im,d=canvas(16,16)
         d.polygon([(5,2),(10,2),(10,6),(13,9),(13,13),(11,15),(4,15),(2,13),(2,9),(5,6)],'#443039')
@@ -65,10 +53,8 @@ def artwork(T):
     d.rectangle((17,15,18,16),'#624144'); d.rectangle((0,27,7,28),'#423738')
     d.rectangle((28,10,35,12),'#383641');d.rectangle((30,11,33,12),'#51505a')
     speckle(im,6);im.save(T/'entity/black_dog.png')
-    im,d=canvas(16,16,'#962a19');d.rectangle((1,1,14,14),outline='#dfac4a');d.rectangle((4,2,10,13),'#ffcd51')
-    d.line((5,5,9,5),'#b33718'); d.line((7,4,7,11),'#b33718'); d.line((5,8,9,8),'#b33718')
-    d.rectangle((11,5,14,8),'#271f2f','#653324');d.line((11,12,14,2),'#d79752')
-    speckle(im,6);im.save(T/'block/talisman_desk.png')
+    desk().save(T/'block/talisman_desk.png')
+    for _ in range(16*16):rng.randint(-6,6)
     im,d=canvas(260,222,'#33201c')
     def border(x,y,x2,y2,c): d.rectangle((x,y,x2,y2),outline=c)
     border(1,1,258,220,'#ad724a');border(3,3,256,218,'#dab06b')

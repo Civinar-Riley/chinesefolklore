@@ -1,0 +1,92 @@
+{
+  "version": "0.6.0",
+  "tag": "v0.6.0",
+  "file": "chinesefolklore-1.21.1neoforge-20261231-9.jar",
+  "bytes": 4028000,
+  "sha256": "d4ceaed8bedc796d5df53757d41cfccd8fcc228ef0db3ec8067c41b45348fd2c",
+  "changed_entries_from_tested_build8": [
+    "META-INF/neoforge.mods.toml"
+  ],
+  "source_package_sha256": "95268831fe791df2f016136781a99f6e4d614c7dd76a173a65f6ddfd1fba951b",
+  "input_files": 2828,
+  "all_checks": {
+    "prod": {
+      "exit_code": 0
+    },
+    "game": {
+      "exit_code": 0
+    },
+    "zh": {
+      "exit_code": 0
+    },
+    "en": {
+      "exit_code": 0
+    },
+    "upgrade-seed": {
+      "exit_code": 0
+    },
+    "upgrade-upgrade": {
+      "exit_code": 0
+    },
+    "upgrade-restart": {
+      "exit_code": 0
+    },
+    "upgrade-cooled": {
+      "exit_code": 0
+    }
+  },
+  "game_tests": 680,
+  "models_per_language": {
+    "states": 5550,
+    "items": 289,
+    "ding_states": 108
+  },
+  "upgrade_old_deadline": 12089,
+  "upgrade_new_deadline": 12346,
+  "environment_note": "The first upgrade launch stopped at the Minecraft low-disk confirmation before entering the world. After deleting only private duplicate cache files in this task directory, upgrade/restart/cooled passed on the same seed save. Initial logs preserved.",
+  "file_hashes": {
+    "release-inputs.sha256": "09ba208be57df8456e11f1acb7a75b729778edfc68eabc9090f9a8f1f2c1bf07",
+    "deps.sha256": "997b28d88932074f2a98aa07eb7bf3f0e2642d707cbf5004dc2b221301ae5180",
+    "toolchain.sha256": "853fd885f03b073751253b23d65b21da58ebc90d44252228050d612d4a139862",
+    "cached-artifacts-before.sha256": "5096bcc4335f42a01b6661f849d6a85a81f1251a8e5e558f973e4f65c2ff6690",
+    "cache-repack.json": "f62a88918b6d5413041cc5cd1a2f6374ddcf4baef3443a845b9fef712c47bd6f",
+    "source-origin.txt": "920cbf39c9f5def8e268f1ade7321eba0f0d74b085a2cdcc3b4acbb36cd82304",
+    "verify.sh": "8f90db90155c4cb8b3368e65bc19566cfd2bb245d2e22f479a4de96bb676703d",
+    "upgrade.sh": "1ab166743f5f4e91561c1cce76cc3c5bb2b91cdd90b2f22af6f2d375eff75a58",
+    "verify.run": "b7af832fd2a4df212a64cc9eeda303ed3f43efeaa83ed8076baa403da7868702",
+    "upgrade.run": "56a9bd666a6ae1162fb8a4787ac100ab664a1aae4d2b2e42b45710e64256ad17",
+    "gradle-home/init.d/paths.gradle": "8c0b7670f419fc2d2b6cf39b7add6feb7866d5549d671740c4ada367a11beb7a",
+    "result/release.json": "ef31d26be4b1ccbf9eb2d4ceb7bd825493860b1f1b28685dd144730a10f6f18f",
+    "result/chinesefolklore-1.21.1neoforge-20261231-9.jar.sha256": "a03430ddf4eb09f8d43517da9aafb6b792d614be73c4a4d6812ecf91ba1b4ada",
+    "initial-upgrade-upgrade.log": "dbec47979f9979de4f69a5e3652d963b680b73064306e9f02adaf8cbf2c17869",
+    "initial-upgrade-upgrade.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "initial-upgrade.run": "9da593cdca69c9bc9144a6557dfc4832fbc210ea389f6682a9792da65b6746f2",
+    "bootstrap-prod.log": "36f3ab0c5cc21cf7db2cba642a3584bff15ae3baaad8292a0cf1377ec744b29d",
+    "bootstrap-verify.run": "83908452d20abd601029aea3447e9b4eeb8362253cb3f1aa541372f7000a28ac",
+    "prod.log": "eb67fe27abf468bc7db0f51a12c5b8b9b224980eaad4e262930f309d2d12e47a",
+    "prod.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "game.log": "ce22f3d95cd19189eb6b2c3b283cb4581bd64e46ff20db14041afe52427beb80",
+    "game.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "zh.log": "cc9b855f8495f1b7eb27079d3b63c00c95dc51188a8a5b5a5b4a043e7fe07764",
+    "zh.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "en.log": "6ed8f7a6191a162c08c32ae7e9c0854cb40504bc5de9d273ea4293a7e3a596c7",
+    "en.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "upgrade-seed.log": "8fe6cd5d0fe8227144054660f796796c3ae0fffb42218d8f2dd5309e6f675c13",
+    "upgrade-seed.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "upgrade-upgrade.log": "890a0dc759f3f91a03fde09ce0ee805219d35e4cdadcec3a94b5ead3b2dd5a50",
+    "upgrade-upgrade.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "upgrade-restart.log": "17217b73e8ffb15da5fde24cd1c6734ceed6effe2685a835542d1b0dbffd8f44",
+    "upgrade-restart.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "upgrade-cooled.log": "f732a724f38700b8bc6a811c61b85956f9530e283e73261e3d8a242db7a58cec",
+    "upgrade-cooled.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "tools/ding_upgrade/build/worlds/formal060/seed.ok": "a81182e9ac19ea908393c0219e457934f0d4d47c1055f916cc63df29fc9c5a3b",
+    "tools/ding_upgrade/build/worlds/formal060/upgrade.ok": "34d128f5b3dede622e107438fbefabdf0519ebab21ac7b6f2075f974d09ce524",
+    "tools/ding_upgrade/build/worlds/formal060/restart.ok": "34d128f5b3dede622e107438fbefabdf0519ebab21ac7b6f2075f974d09ce524",
+    "tools/ding_upgrade/build/worlds/formal060/cooled.ok": "34d128f5b3dede622e107438fbefabdf0519ebab21ac7b6f2075f974d09ce524"
+  },
+  "evidence_archive": {
+    "path": "测试记录/0.6.0/验收记录.zip",
+    "bytes": 242767,
+    "sha256": "df807ed8d374f524da84ebe0bb104999ce61121c11c5e0f71bd2c807573f05ff"
+  }
+}

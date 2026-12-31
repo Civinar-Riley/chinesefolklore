@@ -75,7 +75,7 @@ final class WeaponRackPreview {
             case 280->click(mc,-4,1,0,3,MAIN_HAND);
             case 305->run(mc,p->{check(p.getMainHandItem().isEmpty() && rack(p,-4,0,0).items.get(3).is(Items.BOW) && p.serverLevel().getBlockEntity(base.offset(-4,1,0))==null,"upper half packet or duplicate inventory");System.out.println("FOLKLORE_WEAPON_RACK_PACKETS_OK insert=components retrieve=once offhand=wall upper=one_inventory");view(p,5.8,1.6,9,147,11);});
             case 345->photo(mc,"weapon_racks_court.png");
-            case 365->{mc.options.hideGui=false;vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("weapon_racks"),0);}
+            case 365->{mc.getToasts().clear();mc.options.hideGui=false;vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("weapon_racks"),0);}
             case 395->{check(mc.screen!=null && mc.screen.getClass().getSimpleName().equals("GuiBookEntry"),"rack guide");photo(mc,"weapon_racks_book.png");vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("weapon_racks"),2);}
             case 425->{check(mc.screen!=null && mc.screen.getClass().getSimpleName().equals("GuiBookEntry"),"rack recipes");photo(mc,"weapon_racks_recipes.png");System.out.println("FOLKLORE_WEAPON_RACK_CLIENT_OK models=6 guide=5 packets=verified");mc.stop();}
         }

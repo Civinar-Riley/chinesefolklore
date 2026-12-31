@@ -62,9 +62,23 @@ final class LightsPreview {
         int states=0;
         for (var lamp : BeamLanternTests.lanterns()) for (var state : lamp.getStateDefinition().getPossibleStates()) {
             var flat=state.setValue(PeachLantern.SUPPORT,PeachLantern.Mount.UP);
-            int body=mc.getBlockRenderer().getBlockModel(flat).getQuads(flat,null,mc.level.random).size();
-            int quads=mc.getBlockRenderer().getBlockModel(state).getQuads(state,null,mc.level.random).size();
-            require(body>=24 && body<=60 && quads==body+(state==flat?0:12),"missing or duplicate bracket "+state);
+            var body=mc.getBlockRenderer().getBlockModel(flat).getQuads(flat,null,mc.level.random);
+            var quads=mc.getBlockRenderer().getBlockModel(state).getQuads(state,null,mc.level.random);
+            if (state.is(Nian.LANTERN.get())) {
+                // The sculpted lantern has four reliefs in addition to the frame and tassels.
+                var face=id("block/nian_lantern_"+(PeachLantern.isLit(state)?"on":"off"));
+                var sides=EnumSet.noneOf(Direction.class);
+                int panels=0;
+                for (var quad : quads) if (quad.getSprite().contents().name().equals(face)) {
+                    sides.add(quad.getDirection());
+                    panels++;
+                }
+                require(body.size()==180 && panels==4 && sides.equals(EnumSet.of(Direction.NORTH,Direction.EAST,
+                        Direction.SOUTH,Direction.WEST)),"incomplete Nian lantern "+state+" panels="+panels+" sides="+sides);
+            } else {
+                require(body.size()>=24 && body.size()<=60,"unexpected lantern body "+state+" faces="+body.size());
+            }
+            require(quads.size()-body.size()==(state==flat?0:12),"missing or duplicate bracket "+state);
             states++;
         }
         require(states==168,"lantern states "+states);

@@ -89,7 +89,7 @@ def temple():
     for dx in (-2,2):
         put(15+dx,2,6,'ritual_candle',lit=True,candles=3)
         put(15+dx,2,9,'rush_cushion')
-    put(15,2,8,'square_bronze_ding',dict(id=M+'incense',Version=1,Ash=1,Count=0),ash_layer=True)
+    put(15,2,8,'square_bronze_ding',dict(id=M+'incense',Version=1,Ash=1,Count=0),ash_layer=True,facing='south')
     for dx in (-6,6):
         put(15+dx,2,7,'talisman_table')
         for x in (-1,0,1):
@@ -179,10 +179,9 @@ def items():
             p.rectangle((8,2,12,10),'#ffefbb'); p.line((10,3,10,8),'#a54026')
             for y in (3,6,9): p.line((1,y,4,y),'#ffda79')
         elif not effect:
-            p.rectangle((4,0,11,15),'#864320'); p.rectangle((5,1,10,14),'#ffe770')
-            p.line((5,3,8,2,10,3,7,5,10,5,6,10,9,9,7,13),'#a82913')
-            p.line((5,8,10,8),'#982218')
-        for x,y in ([(2,6),(4,10),(1,13)] if effect else [(0,7),(10,11)]):
+            from talisman_art import icon
+            im=icon('swift')
+        for x,y in ([(2,6),(4,10),(1,13)] if effect else [(0,7),(10,11)] if name=='swift_tome' else []):
             n=x+(8 if effect else 3)
             p.line((x,y,n,y,n+2,y-2,n+1,y-3,n,y-2),'#8befe2'); p.line((x+1,y+1,n,y+1),'#258b89')
         im.save(A/('textures/mob_effect' if effect else 'textures/item')/f'{name}.png')

@@ -1,13 +1,17 @@
 {
   "multipart": [
     {
+      "when": {
+        "facing": "north"
+      },
       "apply": {
         "model": "chinese_folklore:block/round_bronze_ding"
       }
     },
     {
       "when": {
-        "ash_layer": "true"
+        "ash_layer": "true",
+        "facing": "north"
       },
       "apply": {
         "model": "chinese_folklore:block/round_bronze_ding_ash"
@@ -15,7 +19,8 @@
     },
     {
       "when": {
-        "sticks": "1|2|3|4"
+        "sticks": "1|2|3|4",
+        "facing": "north"
       },
       "apply": {
         "model": "chinese_folklore:block/round_bronze_ding_1"
@@ -23,7 +28,8 @@
     },
     {
       "when": {
-        "burning": "1|2|3|4"
+        "burning": "1|2|3|4",
+        "facing": "north"
       },
       "apply": {
         "model": "chinese_folklore:block/round_bronze_ding_1_fire"
@@ -31,7 +37,8 @@
     },
     {
       "when": {
-        "sticks": "2|3|4"
+        "sticks": "2|3|4",
+        "facing": "north"
       },
       "apply": {
         "model": "chinese_folklore:block/round_bronze_ding_2"
@@ -39,7 +46,8 @@
     },
     {
       "when": {
-        "burning": "2|3|4"
+        "burning": "2|3|4",
+        "facing": "north"
       },
       "apply": {
         "model": "chinese_folklore:block/round_bronze_ding_2_fire"
@@ -47,7 +55,8 @@
     },
     {
       "when": {
-        "sticks": "3|4"
+        "sticks": "3|4",
+        "facing": "north"
       },
       "apply": {
         "model": "chinese_folklore:block/round_bronze_ding_3"
@@ -55,10 +64,248 @@
     },
     {
       "when": {
-        "burning": "3|4"
+        "burning": "3|4",
+        "facing": "north"
       },
       "apply": {
         "model": "chinese_folklore:block/round_bronze_ding_3_fire"
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "ash_layer": "true",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_ash",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sticks": "1|2|3|4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "burning": "1|2|3|4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_1_fire",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sticks": "2|3|4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "burning": "2|3|4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_2_fire",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "sticks": "3|4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "burning": "3|4",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_3_fire",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "ash_layer": "true",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_ash",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "sticks": "1|2|3|4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "burning": "1|2|3|4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_1_fire",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "sticks": "2|3|4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "burning": "2|3|4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_2_fire",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "sticks": "3|4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "burning": "3|4",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_3_fire",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "ash_layer": "true",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_ash",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "sticks": "1|2|3|4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "burning": "1|2|3|4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_1_fire",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "sticks": "2|3|4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "burning": "2|3|4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_2_fire",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "sticks": "3|4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "burning": "3|4",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/round_bronze_ding_3_fire",
+        "y": 270
       }
     }
   ]

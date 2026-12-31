@@ -1,18 +1,13 @@
 """Six readable fragments and the last three traceable patterns."""
 from PIL import Image, ImageDraw
 from mortuary import A, D, M, V, read, write
+from talisman_art import icon
 
 
 DESIGNS=[('reveal','显形','Revelation','#388496'), ('ward','镇宅','House Ward','#b63e25'),
          ('swift','神行','Swift Steps','#319372'), ('cleanse','驱邪','Cleansing','#b1792c'),
          ('guard','护身','Protection','#435b9c'), ('thunder','雷击','Thunder','#783676')]
-GLYPHS={
-    'cleanse': [[5,2,7,3,8,1,9,3,10,2],[8,2,8,6,5,8],[8,6,10,8],[5,4,10,4],
-                [6,8,9,8,8,10,8,13],[6,10,5,11,6,12],[10,10,9,11,10,12],[6,13,10,13]],
-    'guard': [[5,3,8,1,10,3],[8,1,8,4],[5,4,10,4,10,9,8,12,5,9,5,4],
-              [6,6,9,6],[6,8,9,8],[8,5,8,10],[7,13,9,13]],
-    'thunder': [[5,2,10,2],[8,1,8,5],[5,5,5,4,10,4,10,5],[5,6,10,6,10,9,5,9,5,6],
-                [8,6,8,9,6,11,9,11,7,14],[6,8,9,8]]}
+ADVANCED = ('cleanse','guard','thunder')
 
 
 def item(name, image):
@@ -22,12 +17,8 @@ def item(name, image):
 
 def art():
     for key,zh,en,band in DESIGNS:
-        if key in GLYPHS:
-            im=Image.new('RGBA',(16,16)); pen=ImageDraw.Draw(im)
-            pen.rectangle((4,0,11,15),'#9d511b'); pen.rectangle((5,1,10,14),'#ffe477')
-            for line in GLYPHS[key]: pen.line(line,'#b52313')
-            pen.line((5,14,6,14),'#d58127'); pen.point((10,14),'#c03b1b')
-            item(key+'_talisman',im)
+        if key in ADVANCED:
+            item(key+'_talisman',icon(key))
             material={'cleanse':M+'glutinous_rice','guard':V+'iron_nugget','thunder':V+'copper_ingot'}[key]
             write(D/f'recipe/{key}_talisman.json',dict(type=M+'fuzhou_crafting',catalyst=dict(item=material),result=dict(id=M+key+'_talisman')))
         im=Image.new('RGBA',(16,16)); p=ImageDraw.Draw(im)
@@ -65,7 +56,7 @@ def guide():
         'taoist.scrolls':('右键阅读解锁图样。学过的残卷可送给他人。','Read to learn a pattern. Spare scrolls can be shared.')}
     for key,zh,en,band in DESIGNS:
         names['item.'+key+'_scroll']=(('高级' if key=='thunder' else '')+'符箓残卷·'+zh,en+' Scroll')
-        if key in GLYPHS: names['item.'+key+'_talisman']=(zh+'符',en+' Talisman')
+        if key in ADVANCED: names['item.'+key+'_talisman']=(zh+'符',en+' Talisman')
     for i,locale in enumerate(('zh_cn','en_us')):
         path=A/f'lang/{locale}.json'; lang=read(path)
         for k,v in names.items(): lang[k.replace('.','.chinese_folklore.',1)]=v[i]

@@ -5,6 +5,7 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.gametest.framework.*;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
@@ -62,6 +63,74 @@ public class FolkloreTests {
                     .filter(r -> r.value().matches(in,h.getLevel())).map(r -> r.value().assemble(in,h.getLevel().registryAccess())).toList();
             int total = results.stream().mapToInt(ItemStack::getCount).sum();
             h.assertTrue(material.equals("roof_tiles") ? results.size()==10 && total==19 : results.size()==5 && total==8, material+" -> "+results);
+        }
+        h.succeed();
+    }
+    @GameTest(template = "empty") public static void dingTemplates(GameTestHelper h) {
+        var manager = h.getLevel().getStructureManager();
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        var sites = List.of("earth_shrine/wayside", "taoist_temple/courtyard", "mortuary/west", "mortuary/west_rear",
+                "mortuary/pond", "mortuary/pond_rear", "mortuary/gallery", "mortuary/gallery_rear");
+        for (var site : sites) {
+            var template = manager.get(id(site)).orElseThrow();
+            boolean shrine = site.startsWith("earth_shrine/"), temple = site.startsWith("taoist_temple/");
+            var altar = shrine ? Shrine.TABLET.get() : temple ? Rites.PEACH_ALTAR.get() : Rites.DARK_ALTAR.get();
+            var center = template.filterBlocks(P, settings, altar).stream()
+                    .filter(b -> shrine || b.state().getValue(OfferingTable.PART) == 1).findFirst().orElseThrow();
+            var entrance = center.state().getValue(shrine ? Shrine.FACE : OfferingTable.FACE);
+            var dings = template.filterBlocks(P, settings, temple ? SQUARE.get() : ROUND.get());
+            h.assertTrue(dings.size() == 1, "one ding in " + site);
+            var ding = dings.getFirst();
+            var expected = shrine ? center.pos().relative(entrance).below() : center.pos().relative(entrance, 2);
+            h.assertTrue(ding.pos().equals(expected) && ding.state().getValue(IncenseBlock.Ding.FACING) == entrance,
+                    "ding must face the entrance in " + site);
+            h.assertTrue(ding.state().getValue(IncenseBlock.ASH_LAYER) == (temple || shrine), "initial ash in " + site);
+        }
+        h.succeed();
+    }
+    @GameTest(template = "empty") public static void dingPlacement(GameTestHelper h) {
+        var world = h.getLevel();
+        var player = h.makeMockPlayer(GameType.SURVIVAL);
+        var pos = h.absolutePos(P);
+        var facing = IncenseBlock.Ding.FACING;
+        h.setBlock(P.below(), Blocks.STONE);
+        var hit = new BlockHitResult(pos.getBottomCenter(), Direction.UP, pos.below(), false);
+        h.assertTrue(!INCENSE.get().defaultBlockState().hasProperty(facing), "loose incense has no facing");
+        for (var block : List.of(ROUND.get(), SQUARE.get())) {
+            var filled = block.defaultBlockState().setValue(IncenseBlock.STICKS, 2)
+                    .setValue(IncenseBlock.BURNING, 1).setValue(IncenseBlock.ASH_LAYER, true);
+            var legacy = NbtUtils.writeBlockState(filled);
+            legacy.getCompound("Properties").remove("facing");
+            h.assertTrue(NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), legacy) == filled,
+                    "legacy ding should keep incense and use its original north orientation");
+            for (var look : Direction.Plane.HORIZONTAL) {
+                player.setYRot(look.toYRot());
+                var stack = new ItemStack(block);
+                player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+                var ctx = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, stack, hit);
+                h.assertTrue(((BlockItem) stack.getItem()).place(ctx).consumesAction(), "placement failed " + look);
+                var state = world.getBlockState(pos);
+                var front = look.getOpposite();
+                h.assertTrue(state.is(block) && state.getValue(facing) == front, "wrong front " + look);
+                var shape = state.getShape(world, pos).toAabbs();
+                for (var d : Direction.Plane.HORIZONTAL) {
+                    boolean ear = shape.stream().anyMatch(a -> a.contains(.5 + .375 * d.getStepX(), .9, .5 + .375 * d.getStepZ()));
+                    h.assertTrue(ear == (d.getAxis() != look.getAxis()), "ear outline " + look + " / " + d);
+                }
+                for (var rotation : Rotation.values())
+                    h.assertTrue(state.rotate(rotation).getValue(facing) == rotation.rotate(front), "rotation " + rotation);
+                for (var mirror : Mirror.values())
+                    h.assertTrue(state.mirror(mirror).getValue(facing) == mirror.mirror(front), "mirror " + mirror);
+                IncenseEntity burner = h.getBlockEntity(P);
+                burner.addAsh();
+                burner.insert();
+                h.assertTrue(burner.ignite(world) && h.getBlockState(P).getValue(facing) == front, "lighting changed facing");
+                var lit = h.getBlockState(P);
+                h.assertTrue(NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), NbtUtils.writeBlockState(lit)) == lit,
+                        "burning ding failed to round-trip " + look);
+                h.assertTrue(burner.spend(world, 1) && h.getBlockState(P).getValue(facing) == front, "spending changed facing");
+                h.setBlock(P, Blocks.AIR);
+            }
         }
         h.succeed();
     }

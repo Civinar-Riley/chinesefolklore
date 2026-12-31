@@ -1,59 +1,18 @@
 """Two independent native sleeping positions under a static, three-colour canopy."""
-from copy import deepcopy
-from PIL import Image, ImageDraw
 from mortuary import A,D,M,V,write
-from relics import part
+from brocade import fabrics
+from carved_furniture import bed_model
 from wildlife import tag,shapeless,localize
 from furniture import WOODS
 
 B=M+'block/'
 COLORS=[('red','红幔','Red', 'red'),('blue','蓝幔','Blue','blue'),('plain','素幔','Plain','white')]
 
-def geometry():
-    pieces=[]
-    def add(a,b,t='wood'):pieces.append(part(a,b,t))
-    add([1,3,1],[31,7,47]);add([2,7,2],[30,10,46],'cloth')
-    for x in [3,17]:add([x,10,4],[x+12,12,12],'pillow')
-    for x in [1,29]:
-        for z in [1,45]:add([x,0,z],[x+2,48,z+2])
-    for x in [0,30]:add([x,44,0],[x+2,48,48],'carving')
-    for z in [0,46]:add([2,44,z],[30,48,z+2],'carving')
-    for x in [1.2,29.8]:
-        for z in [3,37]:add([x,14,z],[x+1,44,z+8],'cloth')
-    add([2,13,1.5],[30,44,2.5],'cloth');add([3,38,45.5],[29,44,46.5],'cloth')
-    add([2,10,1],[30,24,3],'carving')
-    return pieces
-
-def textures():
-    for color,_,_,_ in COLORS:
-        base,light,dark={'red':('#972e35','#d0a455','#69232d'),'blue':('#304967','#c0ad79','#21354e'),'plain':('#d9cfb6','#aa8b52','#b5aa90')}[color]
-        im=Image.new('RGB',(16,16),base);d=ImageDraw.Draw(im)
-        for x in [2,6,10,14]:d.line((x,0,x,15),fill=dark)
-        d.rectangle((0,12,15,14),fill=light);d.line((0,11,15,11),fill=dark)
-        for x in [1,9]:d.rectangle((x,3,x+4,7),outline=light);d.rectangle((x+1,4,x+3,6),outline=base)
-        im.save(A/f'textures/block/canopy_{color}.png')
-    im=Image.new('RGB',(16,16),'#e5dbc4');d=ImageDraw.Draw(im);d.rectangle((1,1,14,14),outline='#b3a283');d.line((3,4,12,4),fill='#d4c7aa');im.save(A/'textures/block/canopy_pillow.png')
-
 def models():
+    fabrics()
     for wood,_,_ in WOODS:
         for color,_,_,_ in COLORS:
-            name=f'{wood}_{color}_canopy_bed';pieces=geometry();variants={}
-            textures=dict(wood=B+wood+'_timber',carving=B+wood+'_carving',cloth=B+'canopy_'+color,pillow=B+'canopy_pillow',particle=B+wood+'_timber')
-            for cell in range(18):
-                low=[cell%2*16,cell//6*16,32-cell//2%3*16];elements=[]
-                for original in pieces:
-                    if any(original['to'][axis]<=lo or original['from'][axis]>=lo+16 for axis,lo in enumerate(low)):continue
-                    e=deepcopy(original)
-                    for axis,lo in enumerate(low):e['from'][axis]=max(lo,e['from'][axis])-lo;e['to'][axis]=min(lo+16,e['to'][axis])-lo
-                    elements.append(e)
-                write(A/f'models/block/{name}_{cell}.json',dict(parent=V+'block/block',textures=textures,elements=elements))
-                for i,d in enumerate(['north','east','south','west']):variants[f'facing={d},part={cell}']=dict(model=B+name+'_'+str(cell),**({'y':i*90} if i else {}))
-            write(A/f'blockstates/{name}.json',dict(variants=variants))
-            # Vanilla element coordinates must stay in [-16,32], including in the inventory.
-            for e in pieces:
-                for key in ['from','to']:e[key]=[v*.5 for v in e[key]]
-            write(A/f'models/block/{name}_inventory.json',dict(parent=V+'block/block',textures=textures,elements=pieces,display=dict(gui=dict(rotation=[22,218,0],translation=[0,-2,-2],scale=[.72]*3),ground=dict(translation=[0,2,0],scale=[.3]*3),fixed=dict(scale=[.6]*3))))
-            write(A/f'models/item/{name}.json',dict(parent=B+name+'_inventory'))
+            bed_model(wood,color)
 
 def resources():
     names=[];labels={}
@@ -74,5 +33,5 @@ def resources():
         for color,_,_,_ in COLORS:pages.append(dict(type='patchouli:crafting',recipe=M+f'peach_{color}_canopy_bed',recipe2=M+f'dark_oak_{color}_canopy_bed',text=['两张同色床、对应羊毛三块与木板四块，无序合成。素色款使用白床和白羊毛。','Craft two matching beds, three matching wool and four planks in any order. Plain curtains use white beds and white wool.'][i]))
         write(A/f'patchouli_books/minsu_zhiguai/{locale}/entries/canopy_beds.json',dict(name=['中式架子床','Canopy Beds'][i],category=M+'basics',icon=M+'dark_oak_red_canopy_bed',sortnum=31,pages=pages))
 
-def generate():textures();models();resources()
+def generate():models();resources()
 if __name__=='__main__':generate()

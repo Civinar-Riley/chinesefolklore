@@ -1,7 +1,7 @@
 """Render the shipped firecracker and gong models as a small catalog plate."""
 from PIL import Image,ImageDraw
-from preview import render,ROOT
-from spring_paper import font
+from preview import render,ROOT,VERSION
+from courtyard_preview import font
 
 
 def generate():
@@ -14,13 +14,13 @@ def generate():
     for i,(model,title,desc) in enumerate(items):
         center=204+i*344
         if i:d.line((center-172,183,center-172,560),fill='#d4cbb7')
-        art=render(model,25 if i<3 else 9,36 if i<3 else 15)
+        art=render(model,25 if i<3 else 9,36 if i<3 else 15,size=(265,250),detail=45)
         ratio=min(265/art.width,250/art.height);art=art.resize((round(art.width*ratio),round(art.height*ratio)),Image.Resampling.LANCZOS)
         im.paste(art,(center-art.width//2,338-art.height//2),art)
         d.text((center,520),title,font=font(29),fill='#293d37',anchor='mm')
         d.text((center,565),desc,font=font(18),fill='#7d6b4e',anchor='mm')
     d.line((54,630,1386,630),fill='#394b42',width=2)
-    d.text((54,665),'CHINESE FOLKLORE  /  0.6.0-alpha.4',font=font(19),fill='#7d6b4e')
+    d.text((54,665),'CHINESE FOLKLORE  /  ' + VERSION,font=font(19),fill='#7d6b4e')
     d.text((1386,665),'按实际方块模型与贴图绘制，各件独立缩放',font=font(18),fill='#7d6b4e',anchor='ra')
     folder=ROOT/'预览图';folder.mkdir(exist_ok=True);im.save(folder/'87-爆竹与铜锣模型.webp',lossless=True)
 

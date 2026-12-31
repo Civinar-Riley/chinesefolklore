@@ -50,28 +50,8 @@ def recipes():
 
 
 def textures():
-    rng=random.Random(723)
-    for i,base in enumerate([(91,51,30),(31,25,31),(146,36,26),(64,24,30),(174,107,64),(229,174,65),(104,40,29),(210,35,25)]):
-        pic=Image.new('RGB',(16,16))
-        for y in range(16):
-            light=rng.randrange(-8,10)
-            for x in range(16):
-                if rng.random()<.18: light=rng.randrange(-8,10)
-                shade=light+rng.randrange(-5,5)+(12 if y%6==1 else -10 if y%6==0 else 0)
-                pic.putpixel((x,y),tuple(max(0,min(255,c+shade)) for c in base))
-        pic.save(A/f'textures/block/coffin_{i}.png')
-    for torn in (False,True):
-        pic=Image.new('RGBA',(8,16),'#e7a531' if torn else '#ffdf65'); pen=ImageDraw.Draw(pic)
-        pen.rectangle((1,1,6,14),outline='#b82c17'); pen.line((2,4,4,2,5,4,3,6,5,8,2,9,4,11,3,13),fill='#9f170e')
-        if torn: pen.polygon([(0,10),(3,13),(4,10),(7,9),(7,15),(0,15)],fill=(0,0,0,0))
-        pic.resize((16,16),Image.Resampling.NEAREST).save(A/f'textures/block/coffin_seal{int(torn)+1}.png')
-    pic=Image.new('RGBA',(16,16)); pen=ImageDraw.Draw(pic)
-    gold='#f8c65b'
-    for line in [[(8,1),(7,7),(3,13)],[(4,3),(12,3)],[(5,5),(11,5)],[(2,7),(13,7)],
-                 [(5,9),(13,9)],[(10,8),(10,14),(8,14)],[(6,11),(7,12)]]:
-        pen.line(line,gold)
-    pic.save(A/'textures/block/coffin_shou.png')
-
+    import casket_art
+    casket_art.textures()
 
 def box(a,b,tex,top=False):
     face=dict(texture='#'+tex)
@@ -80,44 +60,14 @@ def box(a,b,tex,top=False):
 
 
 def models():
-    names=['wood','ebony','red','ward','silk','gold','rim','cord']
-    textures={k:M+f'block/coffin_{i}' for i,k in enumerate(names)}
+    from casket_art import coffin
     for i,name in enumerate(COFFINS):
         parts=[]
-        mats=dict(textures,body=textures[names[i]],particle=textures[names[i]],shou=M+'block/coffin_shou')
-        whole=[]
+        coffin(i,name)
         for head in (True,False):
-            margin=1 if head else 2
-            m=margin
-            side='gold' if i else 'rim'
-            end=0 if head else 14
-            shell=[box([m,0,0],[16-m,2,16],'body'),box([m,2,end],[16-m,10,end+2],'body'),
-                   box([m+1,2,1 if head else 0],[15-m,3,16 if head else 15],'silk')]
-            if head: shell.append(box([4,3,2],[12,4,6],'rim'))
-            for x in (m,14-m):
-                shell.extend([box([x,2,0],[x+2,10,16],'body'),box([x-.15,8,0],[x+2.15,8.6,16],side),
-                              box([x-.2,2,0],[x+2.2,2.6,16],side)])
-                for z in [3,12]: shell.append(box([x-.3,4,z],[x+2.3,6,z+1],side))
             for opened in (True,False):
-                elems=shell.copy()
-                if not opened:
-                    elems += [box([m-.7,10,0],[16.7-m,11,16],side),box([m-.4,11,0],[16.4-m,13,16],'body'),
-                              box([m+1,13,0],[15-m,14,16],'body')]
-                    if i:
-                        for x in [m+1,14.5-m]: elems.append(box([x,14,0],[x+.5,14.18,16],'gold'))
-                        z=1 if head else 14
-                        elems.append(box([m+1,14,z],[15-m,14.2,z+.6],'gold'))
-                    if i==2 and not head: elems.append(box([3,14.1,1],[13,14.3,12],'shou',True))
-                    if i==3:
-                        for z in [4,12]:
-                            elems.append(box([m-.8,10,z],[16.8-m,14.45,z+1],'cord'))
-                            for x in [m,15-m]: elems.append(box([x,13,z],[x+1,14.8,z+1],'gold'))
-                    for e in elems:
-                        delta=-8 if head else 8
-                        whole.append({**e, **{k:[*e[k][:2],e[k][2]+delta] for k in ['from','to']}})
                 suffix=('head' if head else 'foot')+('_open' if opened else '')
                 model=f'{name}_{suffix}'
-                write(A/'models/block'/f'{model}.json',dict(parent='block/block',render_type='minecraft:cutout',textures=mats,elements=elems),True)
                 for d,face in enumerate(['north','east','south','west']):
                     for upright in (False,True):
                         cond=dict(head=str(head).lower(),open=str(opened).lower(),facing=face,upright=str(upright).lower())
@@ -127,8 +77,6 @@ def models():
                             for seal in (1,2):
                                 parts.append(dict(when=dict(cond,seal=str(seal)),apply=dict(model=M+f'block/coffin_seal{seal}',**rot)))
         write(A/'blockstates'/f'{name}.json',dict(multipart=parts))
-        write(A/'models/item'/f'{name}.json',dict(parent='block/block',render_type='minecraft:cutout',textures=mats,elements=whole,
-              display={'gui':dict(rotation=[32,40,0],translation=[0,0,0],scale=[.42]*3),'ground':dict(scale=[.25]*3)}),True)
     for seal in (1,2):
         write(A/f'models/block/coffin_seal{seal}.json',dict(render_type='minecraft:cutout',textures={'paper':M+f'block/coffin_seal{seal}'},
               elements=[box([5,14.48,3],[11,14.6,15],'paper',True)]))
@@ -175,19 +123,7 @@ def exploration():
         data['block.chinese_folklore.chained_coffin']=ct
         data['fuzhou.chinese_folklore.chained']=tip
         write(path,data)
-    # The fixed boss encounter has no obtainable item or regular coffin inventory.
-    state=read(A/'blockstates/warded_coffin.json')
-    for part in state['multipart']:
-        part['apply']['model']=part['apply']['model'].replace('warded_coffin','chained_coffin')
-    write(A/'blockstates/chained_coffin.json',state)
-    for side in ['head','foot']:
-        model=read(A/f'models/block/warded_coffin_{side}.json')
-        model['textures']['iron']='minecraft:block/iron_block'
-        for z in [2,9]:
-            for x in range(1,15,2):
-                model['elements'].append(box([x,13.8,z],[x+2,15.1 if x%4==1 else 14.8,z+1.35],'iron'))
-        for suffix in ['','_open']:
-            write(A/f'models/block/chained_coffin_{side}{suffix}.json',model,True)
+    # The chained encounter's shell, locks and three paper layers are built by king.chained().
     for name in ['revelation_tome','revelation_talisman']:
         im=Image.new('RGBA',(16,16)); p=ImageDraw.Draw(im)
         if name.endswith('tome'):
@@ -196,9 +132,8 @@ def exploration():
             p.rectangle((8,2,12,10),'#f9d381');p.line((10,3,10,8),'#7c231b')
             for y in (3,6,9): p.line((1,y,4,y),'#e2b77b')
         else:
-            p.rectangle((4,0,11,15),'#7d4019');p.rectangle((5,1,10,14),'#ffed87')
-            p.line((5,3,8,2,10,3,8,4,8,12,6,11),'#b32e15')
-            p.polygon([(5,7),(8,5),(10,7),(8,9)],'#aa301b');p.point((8,7),'#fffacd')
+            from talisman_art import icon
+            im=icon('revelation')
         im.save(A/f'textures/item/{name}.png')
         write(A/f'models/item/{name}.json',dict(parent=V+'item/generated',textures=dict(layer0=M+'item/'+name)))
     write(D/'recipe/revelation_talisman.json',dict(type=M+'fuzhou_crafting',catalyst=dict(item=V+'glowstone_dust'),result=dict(id=M+'revelation_talisman')))
@@ -387,7 +322,7 @@ class Court:
                 put(c+dx,4,3,V+'chain')
         self.hall(c,10,7,4,main=True)
         for dx in [-1,0,1]: put(c+dx,2,8,'dark_oak_altar',facing='south',part=1-dx)
-        put(c,2,10,'round_bronze_ding')
+        put(c,2,10,'round_bronze_ding',facing='south')
         for dx in [-2,2]: put(c+dx,2,9,'ritual_candle',lit=True,candles=2)
         for dx in [-5,5]:
             self.coffin(c+dx,8,1 if dx<0 else 2,48000,True)
@@ -446,7 +381,7 @@ def structures():
     write(A/'blockstates/old_paper.json',dict(variants={'facing='+face:dict(model=M+'block/old_paper',y=90*i)
           for i,face in enumerate(['north','east','south','west'])}))
     write(A/'models/block/old_paper.json',dict(render_type='minecraft:cutout',textures=dict(particle=M+'block/coffin_seal2'),
-          elements=[box([5,1,15.6],[11,15,16],'particle')]))
+          elements=[{'from':[5,1,15.6],'to':[11,15,16],'faces':{'north':dict(texture='#particle',uv=[0,0,16,16])}}]))
     for locale,name in [('zh_cn','残破旧符'),('en_us','Torn Seal')]:
         path=A/'lang'/f'{locale}.json'; lang=read(path); lang['block.chinese_folklore.old_paper']=name; write(path,lang)
 

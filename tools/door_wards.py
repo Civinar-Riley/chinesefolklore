@@ -1,63 +1,20 @@
 """Door god paintings, a two-piece kit and the door-mounted ward guide."""
-from PIL import Image,ImageDraw
+from door_paintings import painting, icons
 from mortuary import A,D,M,V,write
 from wildlife import T,localize,shapeless
 
 
-def painting(dark=False):
-    im=Image.new('RGBA',(64,144),'#a42a31');d=ImageDraw.Draw(im)
-    for y in range(3,141,7):
-        for x in range(3,61,7):d.line((x,y,x+3,y+3,x,y+6),fill='#b83a3c')
-    d.rectangle((1,1,62,142),outline='#e6b964',width=2)
-    d.rectangle((5,5,58,138),outline='#d39243')
-    # Cloud scrolls frame a helmet, scale armour, robe, boots and the paired weapons.
-    for x in [9,46]:
-        for y in [11,120]:d.line((x,y,x+7,y,x+7,y+5,x+2,y+5,x+2,y+2),fill='#edc771',width=2)
-    gold='#dab45e';light='#f6d888';edge='#5a4839';red='#8f3439';blue='#315e61' if dark else '#416178'
-    d.polygon([(21,26),(17,19),(20,12),(26,20),(32,8),(38,20),(43,13),(47,20),(42,28)],fill=gold,outline=edge)
-    d.rectangle((20,24,44,31),fill=gold,outline=edge)
-    d.rectangle((30,14,34,24),fill=light);d.rectangle((30,20,34,24),fill='#c84e3e')
-    d.polygon([(20,31),(22,45),(27,51),(38,51),(43,43),(44,31)],fill='#714f42' if dark else '#efc297',outline=edge)
-    d.line((23,35,29,34),fill='#2b3030',width=2);d.line((35,34,41,35),fill='#2b3030',width=2)
-    d.point((27,37),fill='#171e22');d.point((37,37),fill='#171e22')
-    d.line((32,36,31,42,34,42),fill='#bf8a66' if not dark else '#9b7055')
-    d.polygon([(23,44),(29,43),(32,45),(36,43),(42,44),(38,52),(35,65),(31,69),(28,61),(26,51)],fill='#283032')
-    if not dark:d.polygon([(28,46),(31,47),(33,46),(35,49),(32,57),(30,55)],fill='#caa382')
-    d.polygon([(18,51),(9,58),(7,77),(16,87),(18,111),(44,111),(47,87),(56,76),(54,57),(43,51),(37,58),(27,58)],fill=blue,outline=edge)
-    d.polygon([(18,54),(25,60),(23,70),(12,71),(11,61)],fill=gold,outline=edge)
-    d.polygon([(44,54),(38,60),(41,70),(53,71),(52,60)],fill=gold,outline=edge)
-    d.polygon([(25,57),(31,66),(38,57),(43,81),(36,95),(24,91),(20,78)],fill=gold,outline=edge)
-    for y in range(69,89,5):
-        for x in range(24,42,6):d.arc((x-3,y-3,x+3,y+3),0,180,fill='#866b3f',width=1)
-    d.ellipse((27,70,37,80),fill=blue,outline=light);d.rectangle((30,72,34,77),fill=light)
-    d.rectangle((17,91,47,96),fill=gold,outline=edge);d.rectangle((29,90,36,97),fill=light,outline=edge)
-    d.polygon([(19,97),(30,98),(27,122),(13,120)],fill=red,outline=gold)
-    d.polygon([(35,98),(45,97),(51,120),(36,123)],fill=red,outline=gold)
-    d.polygon([(28,98),(36,98),(39,120),(23,120)],fill=blue,outline=gold)
-    d.line((19,103,16,115,24,113),fill=light);d.line((42,103,46,115,38,114),fill=light)
-    d.rectangle((19,121,27,131),fill='#34383c',outline=gold);d.rectangle((36,121,44,131),fill='#34383c',outline=gold)
-    d.rectangle((14,130,27,134),fill='#2a3134');d.rectangle((36,130,49,134),fill='#2a3134')
-    for x,offset in [(12,0),(51,7)]:
-        d.line((x,37+offset,x,105+offset),fill='#473e33',width=4)
-        d.line((x-1,37+offset,x-1,104+offset),fill=light,width=1)
-        if dark:
-            for y in range(38+offset,68+offset,6):d.rectangle((x-3,y,x+2,y+2),fill=gold,outline=edge)
-        else:
-            d.rectangle((x-3,37+offset,x+3,62+offset),fill=gold,outline=edge);d.line((x-1,40+offset,x-1,58+offset),fill=light)
-        d.rectangle((x-4,75,x+3,83),fill='#af8061' if dark else '#efbf93',outline=edge)
-        d.rectangle((x-4,70,x+3,74),fill=gold,outline=edge)
-    # The two figures lean toward the centre when placed side by side.
-    return im.transpose(Image.Transpose.FLIP_LEFT_RIGHT) if dark else im
-
-
 def generate():
     (T/'block').mkdir(parents=True,exist_ok=True)
+    (T/'item').mkdir(parents=True,exist_ok=True)
+    pair=[]
     for name,dark in [('door_god_qin',False),('door_god_yuchi',True)]:
-        painting(dark).save(T/f'block/{name}.png')
-        write(A/f'models/item/{name}.json',dict(parent=V+'item/generated',textures=dict(layer0=M+'block/'+name)))
-    kit=Image.new('RGBA',(64,64));kit.alpha_composite(painting().resize((22,50),Image.Resampling.NEAREST),(8,7));kit.alpha_composite(painting(True).resize((22,50),Image.Resampling.NEAREST),(34,7))
-    kit.save(T/'item/door_god_set.png')
-    write(A/'models/item/door_god_set.json',dict(parent=V+'item/generated',textures=dict(layer0=M+'item/door_god_set')))
+        panel = painting(dark)
+        panel.save(T/f'block/{name}.png')
+        pair.append(panel)
+    for name, panels in [('door_god_qin', pair[:1]), ('door_god_yuchi', pair[1:]), ('door_god_set', pair)]:
+        icons(panels).save(T/f'item/{name}.png')
+        write(A/f'models/item/{name}.json',dict(parent=V+'item/generated',textures=dict(layer0=M+'item/'+name)))
     shapeless('door_god_set',1,[V+'paper']*4+[V+'red_dye',V+'gold_nugget'])
     localize({'item.door_god_set':('门神画套件','Door God Painting Set'),'item.door_god_qin':('门神画·秦琼','Door God: Qin Qiong'),'item.door_god_yuchi':('门神画·尉迟恭','Door God: Yuchi Gong')})
     localize({'doors.'+key:(zh,en) for key,zh,en in [

@@ -1,0 +1,68 @@
+0.6.0 formal release; all final checks passed
+
+[prod] exit=0
+BUILD SUCCESSFUL in 3s
+
+[game] exit=0
+[11:44:18] [Server thread/INFO] [minecraft/GameTestServer]: All 680 required tests passed :)
+[11:44:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 35s
+
+[zh] exit=0
+FOLKLORE_MODELS_OK states=5550 items=289
+FOLKLORE_DING_QUADS_OK states=108 ears=left_right near_feet=2 tips=matched ash=matched
+FOLKLORE_COLLECTION_OK ding_packets=2 lit=7 bed_parts=54 charms=8 blades=5 nian=idle+roar mask=equipped trophies=3+3 inventory=54
+[11:45:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 1m 12s
+
+[en] exit=0
+FOLKLORE_MODELS_OK states=5550 items=289
+FOLKLORE_DING_QUADS_OK states=108 ears=left_right near_feet=2 tips=matched ash=matched
+FOLKLORE_COLLECTION_OK ding_packets=2 lit=7 bed_parts=54 charms=8 blades=5 nian=idle+roar mask=equipped trophies=3+3 inventory=54
+[11:46:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 1m 11s
+
+[upgrade-seed] exit=0
+DING_VISIT stage=seed loadTicks=5 activeTicks=20
+DING_DISTANT stage=seed tick=114 spent=false
+DING_UNLOADED stage=seed tick=154
+DING_SERVER stage=seed tick=154 vessels=94 oldEnd=12089 newEnd=0 moment=LEGACY stored=17
+DING_CLIENT stage=seed moment=LEGACY synced=96
+DING_OK seed save=ding_fixture
+[11:47:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 31s
+
+[upgrade-upgrade] exit=0
+DING_SERVER stage=upgrade tick=346 vessels=94 oldEnd=12089 newEnd=0 moment=LEGACY stored=17
+DING_SERVER stage=upgrade tick=346 vessels=102 oldEnd=12089 newEnd=12346 moment=BOTH stored=17
+DING_CLIENT stage=upgrade moment=BOTH synced=104
+DING_OK upgrade save=ding_fixture
+[11:53:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 31s
+
+[upgrade-restart] exit=0
+DING_SERVER stage=restart tick=438 vessels=102 oldEnd=12089 newEnd=12346 moment=BOTH stored=17
+DING_CLIENT stage=restart moment=BOTH synced=104
+DING_SERVER stage=restart tick=12088 vessels=102 oldEnd=12089 newEnd=12346 moment=BOTH stored=17
+DING_SERVER stage=restart tick=12089 vessels=102 oldEnd=12089 newEnd=12346 moment=SECOND stored=17
+DING_CLIENT stage=restart moment=SECOND synced=104
+DING_SERVER stage=restart tick=12345 vessels=102 oldEnd=12089 newEnd=12346 moment=SECOND stored=17
+DING_SERVER stage=restart tick=12346 vessels=102 oldEnd=12089 newEnd=12346 moment=SPENT stored=17
+DING_VISIT stage=restart loadTicks=3 activeTicks=20
+DING_DISTANT stage=restart tick=12369 spent=true
+DING_UNLOADED stage=restart tick=12409
+DING_SERVER stage=restart tick=12409 vessels=102 oldEnd=12089 newEnd=12346 moment=SPENT stored=17
+DING_CLIENT stage=restart moment=SPENT synced=104
+DING_OK restart save=ding_fixture
+[11:53:41] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 34s
+
+[upgrade-cooled] exit=0
+DING_VISIT stage=cooled loadTicks=1 activeTicks=20
+DING_DISTANT stage=cooled tick=12527 spent=true
+DING_UNLOADED stage=cooled tick=12567
+DING_SERVER stage=cooled tick=12567 vessels=102 oldEnd=12089 newEnd=12346 moment=SPENT stored=17
+DING_CLIENT stage=cooled moment=SPENT synced=104
+DING_OK cooled save=ding_fixture
+[11:54:09] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 27s

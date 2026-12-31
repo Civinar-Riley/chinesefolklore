@@ -402,35 +402,7 @@ def carving_band(base):
     return im
 
 
-def ore(deep):
-    # Broken, faceted inclusions. Keep the stone matrix visible between the veins.
-    im=field('49484e' if deep else '85817c',149 if deep else 78,18,2 if deep else 1)
-    rng=Random(81)
-    streaks(im,rng,120,6 if deep else 3,13)
-    d=ImageDraw.Draw(im)
-    for x,y,w,h in [(3,6,6,5),(9,4,4,3),(15,8,3,4),(19,16,7,5),(26,14,3,3),
-                    (9,22,6,6),(7,18,3,3),(23,26,3,2),(3,27,4,3),(24,3,4,4)]:
-        d.polygon([(x-1,y+1),(x+2,y-1),(x+w,y),(x+w,y+h-1),(x+w-2,y+h+1),(x,y+h)],'#522a2b' if deep else '#663c39')
-        d.polygon([(x,y+1),(x+2,y),(x+w-1,y),(x+w-1,y+h-2),(x+1,y+h-1)],'#b42622')
-        d.line([(x,y+2),(x+2,y),(x+w-2,y)],'#f44825',2)
-        d.line((x+1,y+1,x+2,y),'#ffa254');d.point((x+w-2,y+h-1),'#8e1c1c')
-    return im
-
-
-def desk():
-    im=grain('7d3826',302); d=ImageDraw.Draw(im)
-    d.rectangle((0,0,31,31),outline='#502e25');d.rectangle((1,1,30,30),outline='#bc7a38')
-    d.rectangle((4,3,19,29),fill='#542b20');d.rectangle((5,3,19,28),fill='#e2a13f')
-    d.rectangle((6,4,18,27),fill='#f6c555',outline='#ffdb72')
-    for y in [6,10,14]:d.line((8,y,16,y),'#b02c1c')
-    d.line([(9,7),(12,9),(15,7),(12,9),(12,17),(9,20),(15,20),(10,24),(14,24)],'#aa301e',2)
-    d.line((17,24,17,26),'#da5522');d.line((15,26,17,26),'#da5522')
-    d.rounded_rectangle((21,4,28,12),2,fill='#24262a',outline='#565050')
-    d.ellipse((22,5,27,9),fill='#101c22');d.line((23,6,25,6),'#596267')
-    for x in [22,26]:
-        d.line((x,13,x,26),'#391e1c',2);d.line((x,14,x,23),'#e1a255');d.point((x,23),'#e9bb6f')
-        d.line((x,24,x,26),'#ae6744' if x==22 else '#edddbd');d.point((x,27),'#1f2226')
-    return im
+from talisman_art import desk
 
 
 def generate(root=ASSETS):
@@ -462,7 +434,11 @@ def generate(root=ASSETS):
         save(wood+'_carving',carving_band(base))
     save('roof_tiles',roof());save('tile_lips',eave_face())
     save('altar_wood',grain('522921',41,6));save('altar_red',field('93251f',135,10,3))
-    save('cinnabar_ore',ore(False));save('deepslate_cinnabar_ore',ore(True));save('talisman_desk',desk())
+    from cinnabar import ore
+    for deep in (False,True):
+        for index in range(3):
+            save(('deepslate_' if deep else '')+'cinnabar_ore'+(f'_{index+1}' if index else ''),ore(deep,index))
+    save('talisman_desk',desk())
 
 
 if __name__=='__main__':

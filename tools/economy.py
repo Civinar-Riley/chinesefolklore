@@ -66,15 +66,8 @@ def textures():
                 offset = rng.randrange(-12,13) + (9 if (x+y)%4 == 0 else 0)
                 tex.putpixel((x,y),tuple(v+offset for v in color))
         tex.save(A/'textures/block'/('mint_'+name+'.png'))
-    for lit in [False,True]:
-        tex = Image.new('RGB',(16,16),'#2a1b20')
-        d = ImageDraw.Draw(tex)
-        for x in range(16):
-            h = rng.choice([6,9,12,14,7])
-            for y in range(16):
-                c = ['#3b2020','#8a2415','#e75014','#ff9f22','#ffe980'][min(4,max(0,(h+y-11)//4))] if lit else rng.choice(['#211d24','#28232c','#2f262d'])
-                d.point((x,y),c)
-        tex.save(A/'textures/block'/(('mint_fire' if lit else 'mint_dark')+'.png'))
+    from foundry import mint_tiles
+    mint_tiles()
     for name, pattern, palette in [
         ('mantou', ['      oooo      ','    oowwwwoo    ','   owwwwwwwho   ','  owwwwwwwwwho  ',' owwwwwwwwwwhho ',' owwwwwwwwwwhho ','owwwwwwwwwwhhhbo','owwwwwwwwhhhhbbo','ohhhhhhhhhhhbbbo',' obbbbbbbbbbbao ','  ooaaaaaaaaoo  ','    oooooooo    '],
          dict(o='6d4434',w='fff7dc',h='f5d69a',b='e4ae70',a='ae7044')),
@@ -95,28 +88,15 @@ def textures():
 def models():
     tex = {n:M+'block/mint_'+n for n in ('copper','gold','shadow','ash','cloth','silk','teal')}
     tex.update(particle=M+'block/blue_bricks',brick=M+'block/blue_bricks')
-    # An inset firebox, a stepped copper rim and the square eye of a cash coin on top.
-    parts = [box([0,0,0],[16,2,16],'ash'),box([.5,2,.5],[15.5,13,15.5],'brick'),
-             box([0,13,0],[16,14,16],'copper'),box([.5,14,.5],[15.5,15,15.5],'ash'),
-             box([3,3,.25],[13,9,.5],'fire'), box([2,2,0],[14,3,.5],'gold'),
-             box([2,9,0],[14,10,.5],'gold'),box([3,10,0],[13,11,.5],'copper'),
-             box([5,11,0],[11,12,.5],'teal'),box([6,15,6],[10,15.125,10],'shadow')]
-    for x in (2,13): parts.append(box([x,3,0],[x+1,9,.5],'copper'))
-    for x in (4,7.5,11): parts.append(box([x,3,.05],[x+1,6,.25],'shadow'))
-    for x in (0,14):
-        for z in (0,14):
-            parts.append(box([x,2,z],[x+2,13,z+2],'copper'))
-            parts.append(box([x-.025,10,z-.025],[x+2.025,11,z+2.025],'gold'))
-    for a,b in [(3,5),(11,13)]:
-        parts.append(box([a,15,5],[b,16,11],'copper'))
-        parts.append(box([5,15,a],[11,16,b],'gold'))
-    for a,b in [(5,6),(10,11)]:
-        parts.append(box([a,15,5],[b,16,11],'gold'))
-        parts.append(box([6,15,a],[10,16,b],'copper'))
+    from foundry import mint
+    from craft import model as block_model
+    parts = mint()
+    furnace={k:M+'block/mint_'+k for k in ('alloy','brick','cast','band','cash','patina')}
+    furnace['meander']=M+'block/garden_meander'
     variants={}
     for lit in (False,True):
         name='coin_mint'+('_lit' if lit else '')
-        model = dict(parent=V+'block/block',textures=dict(tex,fire=M+'block/mint_'+('fire' if lit else 'dark')),elements=parts)
+        model = block_model(parts,dict(furnace,fire=M+'block/mint_'+('fire' if lit else 'dark')),'brick')
         write(A/'models/block'/f'{name}.json',model)
         for i,facing in enumerate(['north','east','south','west']):
             variants[f'facing={facing},lit={str(lit).lower()}']=dict(model=M+'block/'+name,y=i*90)

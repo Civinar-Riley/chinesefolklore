@@ -5,12 +5,14 @@ from mortuary import A,D,M,V,read,write
 from wildlife import T,localize,shapeless,recipe,tag
 from household_lights import box,model
 from king import save_sound
+import cracker_art
 B=M+'block/'
 NAMES=['ground_firecracker','small_firecrackers','firecracker_string']
 
 
 def artwork():
-    for name,color in [('cracker_red',(184,35,43)),('cracker_gold',(226,170,65)),('cracker_cap',(223,203,150)),('cracker_fuse',(66,54,46))]:
+    cracker_art.artwork()
+    for name,color in [('cracker_red',(184,35,43)),('cracker_gold',(226,170,65))]:
         im=Image.new('RGB',(16,16),color);d=ImageDraw.Draw(im)
         for y in range(16):
             for x in range(16):
@@ -25,39 +27,11 @@ def artwork():
     for angle in range(0,360,30):
         x=32+27*math.cos(math.radians(angle));y=32+27*math.sin(math.radians(angle));d.ellipse((x-1,y-1,x+1,y+1),fill='#f1d898')
     d.arc((11,11,53,53),200,325,fill='#edcc88',width=2);im.save(T/'block/bronze_gong_face.png')
-    for kind in range(3):
-        im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im)
-        if kind==0:
-            d.line((17,8,20,4,24,4),fill='#746c51',width=2)
-            d.polygon([(9,11),(19,7),(25,22),(15,27)],fill='#771b2c',outline='#e0ad54')
-            d.polygon([(10,12),(18,9),(23,21),(15,25)],fill='#ce3642')
-            d.line((10,15,20,11),fill='#efc973',width=2);d.line((14,23,23,20),fill='#efc973',width=2)
-        else:
-            d.line((16,2,16,29),fill='#d9af58',width=2)
-            for i in range(4 if kind==1 else 7):
-                y=4+i*(6 if kind==1 else 3);x=6 if i%2==0 else 18
-                d.rectangle((x,y,x+8,y+6),fill='#b52736',outline='#751a26');d.line((x,y+1,x+7,y+1),fill='#edc16d');d.line((x,y+5,x+7,y+5),fill='#e6b460')
-                d.line((x+4,y+2,16,y),fill='#d6aa51')
-        im.save(T/f'item/{["firecracker","small_firecrackers","firecracker_string"][kind]}.png')
-
-
-def shell(x,y,z,width=2,length=5):
-    return [box([x,y,z,x+width,y+width,z+length],'red'),box([x,y,z,x+width,y+width,z+.5],'gold'),box([x,y,z+length-.5,x+width,y+width,z+length],'gold')]
 
 
 def models():
-    textures=dict(frame=B+'cracker_fuse',red=B+'cracker_red',gold=B+'cracker_gold',paper=B+'cracker_cap',fuse=B+'cracker_fuse')
+    cracker_art.models(NAMES)
     for kind,name in enumerate(NAMES):
-        if kind==0:parts=shell(6,0,5,3,6)+[box([7,.8,2,7.7,1.5,5],'fuse')]
-        else:
-            parts=[box([7.6,0,1,8.4,.7,15],'gold')]
-            for i in range(4 if kind==1 else 8):
-                z=2+i*(3 if kind==1 else 1.5)
-                for x in [3,9]:parts+=shell(x,0 if kind==1 else (i%2)*1.2,z,2.6,2)
-            parts+=[box([7.7,.5,0,8.3,1.1,2],'fuse')]
-        model(name,parts,textures)
-        # Lit state adds an ember without a full-screen flash or a new entity.
-        model(name+'_lit',parts+[box([7.4,.5,0,8.6,1.7,1.2],'gold')],textures)
         write(A/f'blockstates/{name}.json',dict(variants={f'facing={f},lit={str(lit).lower()}':dict(model=B+name+('_lit' if lit else ''),**({'y':i*90} if i else {})) for i,f in enumerate(['north','east','south','west']) for lit in [False,True]}))
         item='firecracker' if kind==0 else name
         write(A/f'models/item/{item}.json',dict(parent=V+'item/generated',textures=dict(layer0=M+'item/'+item)))

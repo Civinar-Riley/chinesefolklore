@@ -1,0 +1,201 @@
+{
+  "source_directory": "/run/user/1000/folklore-ding-upgrade-ZzptGcOS",
+  "session": "f",
+  "stages": [
+    "seed",
+    "upgrade",
+    "restart",
+    "cooled"
+  ],
+  "old_deadline": 12091,
+  "new_deadline": 12348,
+  "files": {
+    "run.sh": {
+      "bytes": 1876,
+      "sha256": "b5ae1edb7eb6e267a69ad43b61e292a0f8fbd150716d3e9fdb34823b8827df2c"
+    },
+    "test.sha256": {
+      "bytes": 601,
+      "sha256": "ef45ba7ebcf671b0470ab4fd0ca722edec2f98e3b30e3a02872833419aa19443"
+    },
+    "versions.sha256": {
+      "bytes": 234,
+      "sha256": "d7f47da62b7eadc2bc19fd4dea0bb704263a7049e4491c2c76fa8305e4a81067"
+    },
+    "deps.sha256": {
+      "bytes": 314,
+      "sha256": "997b28d88932074f2a98aa07eb7bf3f0e2642d707cbf5004dc2b221301ae5180"
+    },
+    "f.run": {
+      "bytes": 2959,
+      "sha256": "e25becde428c7db7043c603e6d0dfe6300ccb8932a0e7b6498096ff0c582d969"
+    },
+    "tools/ding_upgrade/src/main/java/com/civinar/upgrade/DingScene.java": {
+      "bytes": 2148,
+      "sha256": "f4b6a5cec444a78a2ec9ff77a479890c87b4a7eb59665871deca889c8498e5e2"
+    },
+    "tools/ding_upgrade/src/main/java/com/civinar/upgrade/DingUpgrade.java": {
+      "bytes": 19642,
+      "sha256": "cd8ed0116056cefbc8c64961cf1f141812f60be88a8d9611410566ee49a8afba"
+    },
+    "tools/ding_upgrade/src/main/resources/META-INF/neoforge.mods.toml": {
+      "bytes": 275,
+      "sha256": "5fbb5511cc507abf0f687552ccc4c4435949398ab72d9ee521d0e143b1443e35"
+    },
+    "tools/ding_upgrade/build.gradle": {
+      "bytes": 2095,
+      "sha256": "7e17dd4f314bd8650b5455fe3fcba1fe2e02a208c10ff36504594ef69c4c5ca7"
+    },
+    "tools/ding_upgrade/settings.gradle": {
+      "bytes": 172,
+      "sha256": "fc295d1283e66f7dcd94b3bf444ce6fc39777cbe4260138ff533c19cee2fe42d"
+    },
+    "f-seed.log": {
+      "bytes": 67406,
+      "sha256": "a5a01a9250b19e62ffa5fb2ecc270c1a6ba5d4b4fd76c67a0e529a3c1775e220"
+    },
+    "f-seed.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "f-seed.inputs": {
+      "bytes": 764,
+      "sha256": "7c1d9d06e5f2b9ff9dad35735c90cc4cdc8c1bd1547e37cf0b9d5171c9dfa277"
+    },
+    "tools/ding_upgrade/build/worlds/f/seed.ok": {
+      "bytes": 5,
+      "sha256": "04529e7d46fe7afd180bfb3a33717360d1dcaa11f863fb8e47a5acf9db693262"
+    },
+    "f-upgrade.log": {
+      "bytes": 67189,
+      "sha256": "17b50307cdcfc913e825fb855981e936ddad9d62ee401d73984e7f305002ea15"
+    },
+    "f-upgrade.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "f-upgrade.inputs": {
+      "bytes": 764,
+      "sha256": "91cb1bb2f6da83093b656259c7db3156918451c2756a35d89c48effcefaca561"
+    },
+    "tools/ding_upgrade/build/worlds/f/upgrade.ok": {
+      "bytes": 5,
+      "sha256": "015e81eddfab44be16ac53a8653feab50859b4c5508a915679e33c271d2b54df"
+    },
+    "f-restart.log": {
+      "bytes": 68399,
+      "sha256": "fae819eaf0d79b271cfcd93146d3cb563a85cd559faac2872a2bb57ee225fd15"
+    },
+    "f-restart.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "f-restart.inputs": {
+      "bytes": 764,
+      "sha256": "91cb1bb2f6da83093b656259c7db3156918451c2756a35d89c48effcefaca561"
+    },
+    "tools/ding_upgrade/build/worlds/f/restart.ok": {
+      "bytes": 5,
+      "sha256": "015e81eddfab44be16ac53a8653feab50859b4c5508a915679e33c271d2b54df"
+    },
+    "f-cooled.log": {
+      "bytes": 67146,
+      "sha256": "afcb1bdf5909549920dacb273bd423c73e65842a5b56af9935b7b7d6f7b20667"
+    },
+    "f-cooled.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "f-cooled.inputs": {
+      "bytes": 764,
+      "sha256": "91cb1bb2f6da83093b656259c7db3156918451c2756a35d89c48effcefaca561"
+    },
+    "tools/ding_upgrade/build/worlds/f/cooled.ok": {
+      "bytes": 5,
+      "sha256": "015e81eddfab44be16ac53a8653feab50859b4c5508a915679e33c271d2b54df"
+    },
+    "tools/ding_upgrade/build/worlds/f/BOTH.png": {
+      "bytes": 454982,
+      "sha256": "55fd78c653cce0a5d167c9dde6c2f6a814f934ef390d8e5d8662ec59ceabc01d"
+    },
+    "tools/ding_upgrade/build/worlds/f/SECOND.png": {
+      "bytes": 450510,
+      "sha256": "b1ac0e685b4adb215adb0cd9cb33419dec6dd7417a85a1e7569b23607adf95a4"
+    },
+    "tools/ding_upgrade/build/worlds/f/SPENT.png": {
+      "bytes": 446840,
+      "sha256": "93b5c9120adeb019260d16f4493cb9bff07a8f58296dd4d0727a17fb02ffd12d"
+    },
+    "tools/ding_upgrade/build/worlds/f/options.txt": {
+      "bytes": 184,
+      "sha256": "95b19c8bbe4647e62a3169bab9867a3e6ad31b1236bef610c89ac92c1d261767"
+    }
+  },
+  "verification": {
+    "all_stages_exit_code": 0,
+    "all_stages_saved_and_stopped": true,
+    "local_release_input_files_matched": 2822,
+    "local_test_sources_equal_remote": true,
+    "old_jar_sha256": "4d5cfb028783b17d3213ddc1f3c5dd2a37de3558ab6a94ca734d466daa58ed00",
+    "new_jar_sha256": "b66c2a7f532d7198d08308147537a58c57374400b97dbf425ea6e3bf990436dd"
+  },
+  "retrieved_archive": {
+    "path": "build/redesign/ding-upgrade-f.tgz",
+    "bytes": 1390682,
+    "sha256": "9bb9e7c2268e83d196cdcee8bb08649d6f9a8c8ea75f034bcfb492f237621ae0"
+  },
+  "portable_logs": {
+    "path": "测试记录/双鼎升级/日志与输入.zip",
+    "bytes": 48184,
+    "sha256": "2436d4315ddf498a0d2d96fca8397c28e747469500f40dfc8c359372de09d175",
+    "files": [
+      "run.sh",
+      "f.run",
+      "test.sha256",
+      "versions.sha256",
+      "deps.sha256",
+      "f-evidence.json",
+      "f-seed.log",
+      "f-seed.exit",
+      "f-seed.inputs",
+      "tools/ding_upgrade/build/worlds/f/seed.ok",
+      "f-upgrade.log",
+      "f-upgrade.exit",
+      "f-upgrade.inputs",
+      "tools/ding_upgrade/build/worlds/f/upgrade.ok",
+      "f-restart.log",
+      "f-restart.exit",
+      "f-restart.inputs",
+      "tools/ding_upgrade/build/worlds/f/restart.ok",
+      "f-cooled.log",
+      "f-cooled.exit",
+      "f-cooled.inputs",
+      "tools/ding_upgrade/build/worlds/f/cooled.ok"
+    ]
+  },
+  "preview": {
+    "path": "预览图/218-旧鼎续香分批燃尽.webp",
+    "bytes": 917812,
+    "sha256": "83ea1766caaeb5fdd2e1244a5f369e1caf191563a625ca8b9c5c3470bf3bdc28",
+    "size": [
+      1080,
+      2449
+    ],
+    "source_images": [
+      "tools/ding_upgrade/build/worlds/f/BOTH.png",
+      "tools/ding_upgrade/build/worlds/f/SECOND.png",
+      "tools/ding_upgrade/build/worlds/f/SPENT.png"
+    ],
+    "source_crop": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "panel_size": [
+      1080,
+      675
+    ],
+    "operation": "Uncropped real client screenshots resized, stacked in chronological order, with captions outside the image area."
+  }
+}

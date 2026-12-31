@@ -183,13 +183,8 @@ def chained():
         path=A/f'models/block/chained_coffin_{side}.json'
         model=read(A/f'models/block/warded_coffin_{side}.json')
         write(path,model,True)
-        iron=[]
-        for z in [2,11]:
-            for x in range(1,15,2):
-                high=x%4==1
-                iron.append(box([x,14,z],[x+2,15.2 if high else 14.8,z+1.2],'iron' if high else 'dark'))
-        if side=='head':iron.append(box([6.5,14,10],[9.5,15.45,13],'lock'))
-        write(A/f'models/block/chained_coffin_{side}_open.json',dict(textures=dict(iron=V+'block/iron_block',dark=V+'block/iron_bars',lock=M+'block/coffin_5'),elements=iron),True)
+        from casket_art import chains
+        chains(side=='head')
     for i,x in enumerate([8,4,12]):
         name=f'king_seal_{i}'
         write(A/f'models/block/{name}.json',dict(render_type='minecraft:cutout',textures=dict(paper=M+'block/coffin_seal1'),

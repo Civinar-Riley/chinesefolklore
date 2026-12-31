@@ -18,7 +18,7 @@ def generate():
     d.text((1578,81),'民俗器物  /  16',font=font(22),fill=grey,anchor='rm')
     d.line((62,145,1578,145),fill=rule,width=2)
     def draw(name,x,bottom,width,height,angle,pitch=19):
-        art=preview.render(name,angle,pitch)
+        art=preview.render(name,angle,pitch,size=(width,height),detail=42)
         scale=min(width/art.width,height/art.height)
         art=art.resize((round(art.width*scale),round(art.height*scale)),Image.Resampling.LANCZOS)
         im.paste(art,(x-art.width//2,bottom-art.height),art)
@@ -38,7 +38,7 @@ def generate():
     d.text((1204,855),'石桌',font=font(27),fill=dark,anchor='mm')
     d.text((1462,855),'石凳',font=font(27),fill=dark,anchor='mm')
     d.line((62,935,1578,935),fill=rule,width=2)
-    d.text((62,982),'CHINESE FOLKLORE   /   0.6.0-alpha.16',font=font(18),fill=grey,anchor='lm')
+    d.text((62,982),'CHINESE FOLKLORE   /   ' + preview.VERSION,font=font(18),fill=grey,anchor='lm')
     d.text((1578,982),'按游戏内模型与贴图绘制',font=font(19),fill=grey,anchor='rm')
     folder=preview.ROOT/'预览图';folder.mkdir(exist_ok=True)
     im.save(folder/'156-庭院石作模型.webp',lossless=True)

@@ -68,31 +68,13 @@ def textures():
     for x in (3,28): d.line((x,0,x,31),PINE,width=2)
     save('roll',im)
 
-    # Raised bosses flank a central seal. Narrow bands use a continuous meander.
-    im,d = grain('bell','#966336',32,11)
-    for x in (0, 10, 20, 30): d.rectangle((x,0,x+1,31), AGED)
-    for y in (0, 29):
-        d.rectangle((0,y,31,y+2),BRASS); d.line((0,y,31,y),GOLD)
-    for x in (2,6,22,26):
-        for y in (5,12,19,25):
-            d.rectangle((x,y,x+3,y+3),AGED);d.rectangle((x,y,x+2,y+2),BRASS);d.point((x,y),GOLD)
-    d.rectangle((11,4,20,27),PINE,outline=GOLD)
-    d.line([(15,6),(15,10),(13,10),(13,14),(18,14),(18,18),(13,18),(13,22),(16,22),(16,25)],GOLD,width=2)
-    d.point((18,9),CREAM);save('bell',im)
-    im,d = grain('meander',PINE,32)
-    for x in range(0,32,8):
-        d.line([(x,25),(x,7),(x+6,7),(x+6,25),(x+3,25),(x+3,14)],BRASS,width=2)
-    for y in (1,30):d.line((0,y,31,y),GOLD,width=2)
-    save('meander',im)
+    import foundry
+    foundry.bells()
     im,d = grain('cloud',PATINA,32)
     for y in (0,30):d.line((0,y,31,y),GOLD,width=2)
     for x,y in [(2,12),(10,6),(18,15)]:
         d.line([(x,y+8),(x+10,y+8),(x+10,y),(x+3,y),(x+3,y+4),(x+6,y+4)],'#efc478',width=2)
     save('cloud',im)
-    im,d = grain('slip','#f0e4b6',16)
-    d.rectangle((0,0,15,15),outline=RUST); d.rectangle((5,2,10,4),RED)
-    d.polygon([(1,11),(6,6),(11,11)],PATINA);d.polygon([(7,12),(12,8),(15,12)],PINE)
-    d.line((2,13,13,13),PATINA);save('slip',im)
 
     im,d = grain('carving','#a34922',32,10)
     for x in (1,20):
@@ -137,28 +119,9 @@ def geometry(name, active=False, stage=0, table=False):
             add((0,14,6.5),(16,15,9.5),'straw','roll')
             add((0,0,7),(16,1,9),'aged')
             for x in (1,14.25):add((x,0,6.85),(x+.75,1.4,9.15),'jade')
-    elif name == BELL:
-        add((6,15,7),(10,16,9),'aged')
-        for x in (6,9):add((x,13,7),(x+1,15,9),'edge')
-        add((5,12,5),(11,13,11),'brass')
-        add((4,11,4),(12,12,12),'edge')
-        add((3.5,5,3.5),(12.5,11,12.5),'brass',side='bell')
-        add((3,3.5,3),(13,5,13),'jade',side='meander')
-        add((2,2.5,2),(14,3.5,14),'edge')
-        add((3,2.25,3),(13,2.5,13),'black')
-        x = 9.5 if active else 8
-        add((x-.5,1.25,7.5),(x+.5,2.25,8.5),'cord')
-        add((x-1, .25,7),(x+1,1.25,9),'brass')
-    elif name == CHIME:
-        add((7.5,12,7.5),(8.5,16,8.5),'cord')
-        add((6.5,11.5,6.5),(9.5,13,9.5),'edge')
-        add((5.5,9,5.5),(10.5,11.5,10.5),'jade',side='cloud')
-        add((4.5,8,4.5),(11.5,9,11.5),'edge')
-        add((5.25,7.75,5.25),(10.75,8,10.75),'black')
-        x = 9 if active else 8
-        add((x-.25,4.75,7.75),(x+.25,7.75,8.25),'red')
-        add((x-.75,6.2,7.25),(x+.75,7.45,8.75),'brass')
-        add((x-1.25,.5,7.75),(x+1.25,5.25,8.25),'red','slip')
+    elif name in (BELL, CHIME):
+        import foundry
+        return foundry.bell(active) if name==BELL else foundry.chime(active)
     elif name == FISH:
         add((2.5,0,2.5),(13.5,1.75,13.5),'red',side='pad')
         add((4,1.75,4),(12,2.5,12),'aged')
@@ -176,9 +139,14 @@ def geometry(name, active=False, stage=0, table=False):
         add((4,6.5,4),(12,6.625,12),'ash' if stage==3 else 'soot')
         for x in (1.75,12.5): add((x,4,6.5),(x+1.75,5.75,9.5),'brass')
         if stage in (1,2):
-            add((7.65,6.625,7.65),(8.35,9,8.35),'red')
-            add((7.65,9,7.65),(8.35,14.5,8.35),'straw')
-            add((7.6,14.5,7.6),(8.4,15,8.4),'ember' if stage==2 else 'aged')
+            from incense import sticks, ember
+            stick=sticks(8,8,6.625,9,14.45)
+            if stage==2:stick+=ember(8,8,14.45)
+            for e in stick:
+                for k in ('from','to'):
+                    if table:e[k][1]-=2
+                for f in e['faces'].values():f['texture']='#stick_'+f['texture'][1:]
+            parts.extend(stick)
     return parts
 
 
@@ -201,9 +169,10 @@ def models():
                     if index: suffix += '_rolled' if name==BLIND else '_struck'
                 parts = geometry(name, bool(index), index, table)
                 keys = sorted({f['texture'][1:] for p in parts for f in p['faces'].values()})
-                tex = {k:B+'garden_'+k for k in keys}
-                tex['particle'] = B+'garden_'+{BLIND:'straw', BELL:'brass', FISH:'teak', CHIME:'jade', CENSER:'jade'}[name]
-                write(A/f'models/block/{name}{suffix}.json',dict(parent=V+'block/block', textures=tex, elements=parts))
+                from incense import MATERIAL
+                tex = {k:MATERIAL[k[6:]] if k.startswith('stick_') else B+'garden_'+k for k in keys}
+                tex['particle'] = B+'garden_'+{BLIND:'straw', BELL:'bronze', FISH:'teak', CHIME:'glaze', CENSER:'jade'}[name]
+                write(A/f'models/block/{name}{suffix}.json',dict(parent=V+'block/block', textures=tex, elements=parts),name in (BELL,CHIME))
                 for i,facing in enumerate(('north','east','south','west')):
                     variants[','.join(['facing='+facing,*attrs])] = dict(model=B+name+suffix, y=90*i)
         if name in (BLIND, BELL, CHIME):

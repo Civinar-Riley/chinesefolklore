@@ -9,6 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -18,24 +19,51 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
 
-final class IncenseBlock extends Block implements EntityBlock {
+class IncenseBlock extends Block implements EntityBlock {
     static final IntegerProperty STICKS = IntegerProperty.create("sticks", 0, 4);
     static final IntegerProperty BURNING = IntegerProperty.create("burning", 0, 4);
     static final BooleanProperty ASH_LAYER = BooleanProperty.create("ash_layer");
     final int capacity;
-    private final VoxelShape outline;
+    private static final VoxelShape INCENSE_SHAPE = box(5, 0, 5, 11, 10, 11);
 
     IncenseBlock(int capacity) {
         super((capacity == 0 ? Properties.of().strength(0).noCollission().sound(SoundType.BAMBOO) :
                 Properties.ofFullCopy(Blocks.COPPER_BLOCK).strength(3.5f)).noOcclusion().pushReaction(PushReaction.BLOCK));
         this.capacity = capacity;
         registerDefaultState(defaultBlockState().setValue(STICKS, capacity == 0 ? 1 : 0).setValue(BURNING, 0).setValue(ASH_LAYER, false));
-        outline = capacity == 0 ? box(5, 0, 5, 11, 10, 11) : Shapes.or(box(1, 4, 1, 15, 12, 15),
-                box(2, 0, 2, 14, 4, 14), box(1, 12, 5, 3, 16, 11), box(13, 12, 5, 15, 16, 11));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(STICKS, BURNING, ASH_LAYER); }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new IncenseEntity(pos, state); }
-    @Override protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) { return outline; }
+    @Override protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext c) { return INCENSE_SHAPE; }
+
+    /** Local north is the side with two feet. Only the vessels have a facing. */
+    static final class Ding extends IncenseBlock {
+        static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+        private static final VoxelShape BODY = Shapes.or(box(1, 4, 1, 15, 12, 15), box(2, 0, 2, 14, 4, 14));
+        private static final VoxelShape NS = Shapes.or(BODY, box(1, 12, 5, 3, 16, 11), box(13, 12, 5, 15, 16, 11));
+        private static final VoxelShape EW = Shapes.or(BODY, box(5, 12, 1, 11, 16, 3), box(5, 12, 13, 11, 16, 15));
+
+        Ding(int capacity) {
+            super(capacity);
+            registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+        }
+        @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
+            super.createBlockStateDefinition(b);
+            b.add(FACING);
+        }
+        @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+            return defaultBlockState().setValue(FACING, ctx.getHorizontalDirection().getOpposite());
+        }
+        @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext c) {
+            return state.getValue(FACING).getAxis() == Direction.Axis.Z ? NS : EW;
+        }
+        @Override protected BlockState rotate(BlockState state, Rotation rotation) {
+            return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+        }
+        @Override protected BlockState mirror(BlockState state, Mirror mirror) {
+            return state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
+        }
+    }
     @Override protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return capacity > 0 || level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
     }

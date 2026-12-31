@@ -14,7 +14,7 @@ def generate():
         d.text((x,y),value,font=font(size),fill=color,anchor=anchor)
 
     def draw(model,x,y,width,height,yaw,pitch,hook=False):
-        art = preview.render(model,yaw,pitch,extra_layers=['garden_hook'] if hook else [])
+        art = preview.render(model,yaw,pitch,extra_layers=['garden_hook'] if hook else [],size=(width,height),detail=38)
         scale = min(width/art.width,height/art.height)
         art = art.resize((round(art.width*scale),round(art.height*scale)),Image.Resampling.LANCZOS)
         sheet.paste(art,(x-art.width//2,y-art.height//2),art)
@@ -39,7 +39,7 @@ def generate():
     label(1339,835,'桌面香炉',29)
     label(879,880,'空手或持木棍轻敲',20,grey)
     label(1339,880,'一炷香燃尽后可取灰',20,grey)
-    label(62,982,'CHINESE FOLKLORE   /   0.6.0-alpha.18',18,grey,'lm')
+    label(62,982,'CHINESE FOLKLORE   /   ' + preview.VERSION,18,grey,'lm')
     label(1578,982,'按游戏内模型与贴图绘制',19,grey,'rm')
     folder=preview.ROOT/'预览图'
     folder.mkdir(exist_ok=True)

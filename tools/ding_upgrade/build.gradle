@@ -1,0 +1,60 @@
+// Isolated from the main source set. Load one real release JAR on each launch.
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+def stage = providers.gradleProperty('stage').getOrElse('')
+def session = providers.gradleProperty('session').getOrElse('')
+def target = file(providers.gradleProperty('candidate').getOrElse(''))
+def runtimeMods = file(providers.gradleProperty('runtimeMods').getOrElse('../../libs'))
+if (!(stage in ['seed', 'upgrade', 'restart', 'cooled']) || !(session ==~ /[A-Za-z0-9_-]+/) ||
+        !target.isFile() || !target.name.endsWith('.jar')) {
+    throw new GradleException('Specify -Pstage=seed|upgrade|restart|cooled -Psession=NAME -Pcandidate=/path/to/mod.jar')
+}
+def runDir = file("build/worlds/$session")
+neoForge {
+    version = '21.1.268'
+    mods { ding_upgrade { sourceSet sourceSets.main } }
+    runs {
+        client {
+            client()
+            gameDirectory = runDir
+            systemProperty 'ding.stage', stage
+            programArguments.addAll '--width', '1440', '--height', '900'
+        }
+    }
+}
+dependencies {
+    runtimeOnly files(target)
+    ['geckolib-neoforge-1.21.1-4.9.6.jar', 'curios-neoforge-9.5.1+1.21.1.jar',
+     'Patchouli-1.21.1-93-NEOFORGE.jar'].each { name ->
+        def jarFile = new File(runtimeMods, name)
+        if (!jarFile.isFile()) throw new GradleException("Missing $jarFile")
+        runtimeOnly files(jarFile)
+    }
+}
+tasks.named('runClient').configure {
+    doFirst {
+        runDir.mkdirs()
+        if (stage == 'seed') {
+            if (new File(runDir, 'saves').exists()) throw new GradleException('Choose a new -Psession for each test')
+            new File(runDir, 'options.txt').text = '''version:3955
+onboardAccessibility:false
+tutorialStep:none
+lang:zh_cn
+renderDistance:5
+simulationDistance:5
+mipmapLevels:2
+maxFps:40
+enableVsync:false
+pauseOnLostFocus:false
+guiScale:2
+'''
+        }
+    }
+    doLast {
+        if (!new File(runDir, stage + '.ok').isFile()) throw new GradleException("Incomplete stage $stage")
+    }
+}

@@ -2,7 +2,7 @@
 from PIL import Image,ImageDraw
 import numpy as np
 import preview
-from spring_paper import font
+from courtyard_preview import font
 
 
 def quad(points,uv,texture):
@@ -36,11 +36,11 @@ def generate():
     for i,(name,desc) in enumerate(items):
         cx=204+i*344
         if i:d.line((cx-172,180,cx-172,725),fill='#d4cbb7')
-        art=preview.render('doorward_'+str(i),-18,9)
+        art=preview.render('doorward_'+str(i),-18,9,size=(245,430),detail=23)
         ratio=min(245/art.width,430/art.height);art=art.resize((round(art.width*ratio),round(art.height*ratio)),Image.Resampling.LANCZOS)
         im.paste(art,(cx-art.width//2,426-art.height//2),art)
         d.text((cx,682),name,font=font(28),fill='#293d37',anchor='mm');d.text((cx,725),desc,font=font(18),fill='#7d6b4e',anchor='mm')
-    d.line((54,790,1386,790),fill='#394b42',width=2);d.text((54,831),'CHINESE FOLKLORE  /  0.6.0-alpha.5',font=font(19),fill='#7d6b4e')
+    d.line((54,790,1386,790),fill='#394b42',width=2);d.text((54,831),'CHINESE FOLKLORE  /  ' + preview.VERSION,font=font(19),fill='#7d6b4e')
     d.text((1386,831),'按实际桃木门与贴饰几何、贴图绘制',font=font(18),fill='#7d6b4e',anchor='ra')
     folder=preview.ROOT/'预览图';folder.mkdir(exist_ok=True);im.save(folder/'92-门庭贴饰模型.webp',lossless=True)
     preview.faces=original

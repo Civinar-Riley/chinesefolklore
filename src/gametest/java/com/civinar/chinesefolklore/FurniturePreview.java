@@ -51,7 +51,6 @@ final class FurniturePreview {
     private static void shift(Minecraft mc,boolean value) {
         mc.player.setShiftKeyDown(value);mc.player.connection.send(new ServerboundPlayerCommandPacket(mc.player,value?ServerboundPlayerCommandPacket.Action.PRESS_SHIFT_KEY:ServerboundPlayerCommandPacket.Action.RELEASE_SHIFT_KEY));
     }
-    private static void leave(Minecraft mc) {shift(mc,true);mc.player.connection.send(new ServerboundPlayerInputPacket(0,0,false,true));}
     static void tick(Minecraft mc) throws Exception {
         if(failure!=null)throw new IllegalStateException("Furniture preview failed",failure);if(pending)return;int n=++ticks;
         switch(n) {
@@ -69,13 +68,13 @@ final class FurniturePreview {
             case 315->{var pos=base.offset(-3,0,3);click(mc,pos,Vec3.atBottomCenterOf(pos).add(0,.5,0));}
             case 345->{check(mc.player.getVehicle() instanceof Seating.Seat,"client bench tracking");run(mc,p->check(p.getVehicle() instanceof Seating.Seat && p.getVehicle().blockPosition().equals(base.offset(-3,0,3)),"bench packet"));mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);mc.player.setYRot(0);mc.player.setXRot(15);}
             case 375->photo(mc,"furniture_seated.png");
-            case 390->leave(mc);
-            case 425->{shift(mc,false);check(!mc.player.isPassenger(),"client bench dismount");run(mc,p->{check(!p.isPassenger(),"server bench dismount input");view(p,-3,.02,2.8,180,2);});mc.options.setCameraType(CameraType.FIRST_PERSON);}
+            case 390->mc.options.keyShift.setDown(true);
+            case 425->{mc.options.keyShift.setDown(false);check(!mc.player.isPassenger(),"client bench dismount");run(mc,p->{check(!p.isPassenger(),"server bench dismount input");view(p,-3,.02,2.8,180,2);});mc.options.setCameraType(CameraType.FIRST_PERSON);}
             case 455->{var pos=base.offset(-3,1,0);click(mc,pos,pos.getCenter());}
             case 485->{check(mc.player.getVehicle() instanceof Seating.Seat,"client chair tracking");run(mc,p->check(p.getVehicle() instanceof Seating.Seat && p.getVehicle().blockPosition().equals(base.offset(-3,0,0)),"chair upper packet"));}
-            case 505->leave(mc);
-            case 535->{shift(mc,false);run(mc,p->{check(!p.isPassenger(),"chair dismount");check(p.serverLevel().getEntitiesOfClass(Seating.Seat.class,new AABB(base).inflate(10)).isEmpty(),"empty seats left behind");System.out.println("FOLKLORE_FURNITURE_SEATS_OK bench=tracked chair_upper=one_place dismount=input cleanup=empty");});}
-            case 550->{mc.options.hideGui=false;vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("furniture"),0);}
+            case 505->mc.options.keyShift.setDown(true);
+            case 535->{mc.options.keyShift.setDown(false);check(!mc.player.isPassenger(),"client chair dismount");run(mc,p->{check(!p.isPassenger(),"chair dismount");check(p.serverLevel().getEntitiesOfClass(Seating.Seat.class,new AABB(base).inflate(10)).isEmpty(),"empty seats left behind");System.out.println("FOLKLORE_FURNITURE_SEATS_OK bench=tracked chair_upper=one_place dismount=input cleanup=empty");});}
+            case 550->{mc.getToasts().clear();mc.options.hideGui=false;vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("furniture"),0);}
             case 580->{check(mc.screen!=null && mc.screen.getClass().getSimpleName().equals("GuiBookEntry"),"furniture guide");photo(mc,"furniture_book.png");vazkii.patchouli.api.PatchouliAPI.get().openBookEntry(Handbook.BOOK,id("furniture"),2);}
             case 610->{check(mc.screen!=null && mc.screen.getClass().getSimpleName().equals("GuiBookEntry"),"furniture recipes");photo(mc,"furniture_recipes.png");System.out.println("FOLKLORE_FURNITURE_CLIENT_OK models=6 guide=5 packets=verified");mc.stop();}
         }

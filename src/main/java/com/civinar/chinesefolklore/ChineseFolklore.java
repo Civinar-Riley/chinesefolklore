@@ -94,8 +94,8 @@ public final class ChineseFolklore {
     static final DeferredBlock<CeilingHangingSignBlock> HANGING = BLOCKS.register("peach_hanging_sign", () -> new CeilingHangingSignBlock(PEACH_WOOD, Properties.ofFullCopy(Blocks.CHERRY_HANGING_SIGN)));
     static final DeferredBlock<WallHangingSignBlock> WALL_HANGING = BLOCKS.register("peach_wall_hanging_sign", () -> new WallHangingSignBlock(PEACH_WOOD, Properties.ofFullCopy(Blocks.CHERRY_WALL_HANGING_SIGN).lootFrom(HANGING)));
     static final DeferredBlock<IncenseBlock> INCENSE = BLOCKS.register("incense", () -> new IncenseBlock(0));
-    static final DeferredBlock<IncenseBlock> ROUND = block("round_bronze_ding", () -> new IncenseBlock(3));
-    static final DeferredBlock<IncenseBlock> SQUARE = block("square_bronze_ding", () -> new IncenseBlock(4));
+    static final DeferredBlock<IncenseBlock> ROUND = block("round_bronze_ding", () -> new IncenseBlock.Ding(3));
+    static final DeferredBlock<IncenseBlock> SQUARE = block("square_bronze_ding", () -> new IncenseBlock.Ding(4));
     static final Supplier<BlockEntityType<IncenseEntity>> BURNER = ENTITIES.register("incense", () ->
             BlockEntityType.Builder.of(IncenseEntity::new, INCENSE.get(), ROUND.get(), SQUARE.get()).build(null));
 

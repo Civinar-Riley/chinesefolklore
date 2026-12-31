@@ -34,14 +34,14 @@ def generate():
         lit = name+'_on' if name=='nian_lantern' else name
         for key,layer,angle,pitch,cy in [(lit,'garden_hook',16,9,351),
                                          (name+'_off','peach_lantern_mount',116,19,788)]:
-            art = preview.render(key,angle,pitch,extra_layers=(layer,))
+            art = preview.render(key,angle,pitch,extra_layers=(layer,),size=(206,240),detail=29)
             scale = min(206/art.width,240/art.height)
             art = art.resize(tuple(round(n*scale) for n in art.size),Image.Resampling.LANCZOS)
             sheet.paste(art,(x-art.width//2,cy-art.height//2),art)
         label(x,505,preview.NAMES['block.chinese_folklore.'+name],26)
         label(x,547,f'亮度  {light}',20,grey)
 
-    label(60,1010,'CHINESE FOLKLORE   /   0.6.0-alpha.21',18,grey,'lm')
+    label(60,1010,'CHINESE FOLKLORE   /   ' + preview.VERSION,18,grey,'lm')
     label(1796,1010,'按游戏内模型与贴图绘制',19,grey,'rm')
     folder = preview.ROOT/'预览图'
     folder.mkdir(exist_ok=True)

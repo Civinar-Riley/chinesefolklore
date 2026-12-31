@@ -4,13 +4,15 @@ import math
 from mortuary import A,D,M,V,read,write
 from relics import part
 from wildlife import tag
+import whisk
 
 def textures():
-    for name,color in [('wood',(105,55,35)),('silk',(229,225,207)),('gold',(195,147,65)),('red',(137,35,31))]:
+    whisk.textures()
+    for name,color in [('wood',(105,55,35)),('gold',(195,147,65)),('red',(137,35,31))]:
         im=Image.new('RGB',(16,16),color);p=ImageDraw.Draw(im)
         for x in range(16):
             for y in range(16):
-                n=((x*13+y*3)%9-4) if name!='silk' else ((x%3)*12-12)
+                n=(x*13+y*3)%9-4
                 p.point((x,y),tuple(max(0,min(255,c+n)) for c in color))
         im.save(A/f'textures/item/field_{name}.png')
     im=Image.new('RGB',(64,64),'#533329');p=ImageDraw.Draw(im)
@@ -28,39 +30,29 @@ def textures():
     p.line((32,23,32,41),fill='#8d7562');p.line((23,32,41,32),fill='#8d7562')
     p.polygon([(32,21),(28,35),(32,32),(36,35)],fill='#b72c27');p.polygon([(32,43),(28,29),(32,32),(36,29)],fill='#465459');p.ellipse((30,30,34,34),fill='#f1cf75')
     im.save(A/'textures/item/field_dial.png')
-    for name in ['taoist_whisk','luopan']:
-        icon=Image.new('RGBA',(48,48));d=ImageDraw.Draw(icon)
-        if name=='luopan':icon.alpha_composite(im.convert('RGBA').resize((43,43),Image.Resampling.NEAREST),(2,3))
-        else:
-            d.line((12,40,30,19),fill='#342520',width=5);d.line((12,40,30,19),fill='#a36942',width=3)
-            d.ellipse((25,12,36,23),fill='#be944e',outline='#4a3425',width=2)
-            for i in range(12):
-                x=27+i%5;y=17+i//5
-                d.line([(x,y),(37+i%5,24+i//3),(34+i%9,38+i%5)],fill=['#eee9d5','#c5bca9','#fff7df'][i%3],width=2)
-            d.line((11,40,8,45),fill='#a32825',width=2)
-        icon.save(A/f'textures/item/{name}.png')
+    icon=Image.new('RGBA',(48,48))
+    icon.alpha_composite(im.convert('RGBA').resize((43,43),Image.Resampling.NEAREST),(2,3))
+    icon.save(A/'textures/item/luopan.png')
 
 def models():
     tex={k:M+'item/field_'+k for k in ['wood','silk','gold','red','dial']};tex['particle']=tex['wood']
-    whisk=[part([7.2,-2,7.2],[8.8,13,8.8],'wood'),part([6.8,11.5,6.8],[9.2,14,9.2],'gold'),part([7.4,-3.5,7.4],[8.6,-2,8.6],'red')]
-    for i in range(9):
-        x=6.2+(i%3)*1.15;z=6.5+(i//3)*1.1;bottom=1.2+(i%4)*.5
-        whisk.append(part([x,13,z],[x+.8,17,z+.65],'silk'))
-        whisk.append(part([x+.9,8,z+.25],[x+1.65,13,z+.9],'silk'))
-        whisk.append(part([x+1.6,bottom,z+.55],[x+2.3,8,z+1.15],'silk'))
+    hair={k:M+'item/field_'+k for k in ['bamboo','red','cuff','nephrite',*whisk.FIBRES]}
+    hair['particle']=hair['bamboo']
     dial=[]
     for lo,hi,inset in [(1,3,4),(3,5,2),(5,11,1),(11,13,2),(13,15,4)]:
         dial.append(part([inset,lo,6.8],[16-inset,hi,9.2],'wood','dial','wood',[inset,16-hi,16-inset,16-lo]))
     dial.extend([part([6.8,14,7.35],[9.2,16,8.65],'gold'),part([7.2,-1.7,7.6],[8.8,1,8.4],'red')])
-    for name,parts in [('taoist_whisk',whisk),('luopan',dial)]:
+    for name,parts in [('taoist_whisk',whisk.geometry()),('luopan',dial)]:
         def transform(rotation,translation,scale):return dict(rotation=rotation,translation=translation,scale=[scale]*3)
         display=dict(ground=transform([0,0,0],[0,3,0],.4),fixed=transform([0,0,0],[0,0,0],1),head=transform([0,180,0],[0,12,0],.7))
         for hand in ['righthand','lefthand']:
             display['firstperson_'+hand]=transform([0,150,-12],[0,3.3,-2.6],.72) if name=='taoist_whisk' else transform([-27,160,0],[0,4.5,-3],.8)
             display['thirdperson_'+hand]=transform([0,90,30],[0,1.5,2],.85) if name=='taoist_whisk' else transform([65,0,0],[0,1,0],.7)
-        base=dict(parent=V+'block/block',render_type=V+'cutout',textures=tex,elements=parts,display=display)
+        base=dict(parent=V+'block/block',render_type=V+'cutout',textures=hair if name=='taoist_whisk' else tex,elements=parts,display=display)
         write(A/f'models/block/field_{name}.json',base)
-        write(A/f'models/item/{name}.json',{'loader':'neoforge:separate_transforms','base':base,'perspectives':{'gui':dict(parent=V+'item/generated',textures=dict(layer0=M+'item/'+name))}})
+        model={'loader':'neoforge:separate_transforms','base':base,'perspectives':{'gui':dict(parent=V+'item/generated',textures=dict(layer0=M+'item/'+name))}}
+        if name=='taoist_whisk':model['gui_light']='front'
+        write(A/f'models/item/{name}.json',model)
 
 def data():
     tag('item','swords',['taoist_whisk'])

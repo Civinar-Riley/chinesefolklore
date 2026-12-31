@@ -24,26 +24,22 @@ def geometry(kind):
             for z in [4,10]:add([x,0,z],[x+2,6.5,z+2])
             add([x,1.5,4],[x+2,2.5,12],'carving')
         for z in [4.5,10]:add([3,2,z],[29,3,z+1.5])
-    else:
-        add([1,6.5,1],[15,8,14]);add([2,5,2],[14,6.5,13],'carving')
-        for x in [2,12]:
-            for z in [2,11]:add([x,0,z],[x+2,6.5,z+2])
-            add([x,2,3],[x+2,3,12]);add([x,8,3],[x+1.5,12,4.5]);add([x-1,11,2],[x+2,12.5,14],'carving')
-        for x in [1.5,12.5]:add([x,8,12],[x+2,27,14.5])
-        add([1,26,11.5],[15,28.5,15],'carving');add([3.5,13,12.5],[12.5,15,14])
-        add([4,15,12.7],[12,25,13.7],'carving');add([5,16,12.4],[11,24,12.9]);add([6,19,12.1],[10,21,12.5],'carving')
     return pieces
 
 def models():
     for wood,_,_ in WOODS:
         textures=dict(wood=B+wood+'_timber',carving=B+wood+'_carving',particle=B+wood+'_timber')
         for kind,_,_ in KINDS:
+            if kind=='armchair':
+                from carved_furniture import chair_model
+                chair_model(wood)
+                continue
             name=wood+'_'+kind;parts=geometry(kind);variants={}
             def model(elements,inventory=False):
                 result=dict(parent=V+'block/block',textures=textures,elements=elements)
                 if inventory:
-                    scale={'square_table':.7,'bench':.47,'armchair':.44}[kind]
-                    result['display']=dict(gui=dict(rotation=[25,225,0],translation=[-3.5 if kind=='bench' else 0,-3 if kind=='armchair' else 0,0],scale=[scale]*3),ground=dict(translation=[0,3,0],scale=[.23]*3),fixed=dict(scale=[.45]*3))
+                    scale={'square_table':.7,'bench':.47}[kind]
+                    result['display']=dict(gui=dict(rotation=[25,225,0],translation=[-3.5 if kind=='bench' else 0,0,0],scale=[scale]*3),ground=dict(translation=[0,3,0],scale=[.23]*3),fixed=dict(scale=[.45]*3))
                 return result
             for section in ([0] if kind=='square_table' else [0,1]):
                 elements=[];axis=0 if kind=='bench' else 1;low=section*16;high=low+16

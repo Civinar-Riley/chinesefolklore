@@ -644,60 +644,13 @@ def nail():
 
 
 def sword_icon(level):
-    colors = WOOD | BRASS | CORD
-    colors.update(e=WOOD['8'] if level < 2 else BRASS['d'],
-                  f=WOOD['4'] if level < 2 else BRASS['c'],
-                  m=WOOD['7'] if level < 2 else BRASS['c'],
-                  x=colors['r'] if not level else colors['s'],
-                  y=WOOD['3'] if not level else colors['t'])
-    return sprite('''
-        .............000
-        ............0ee0
-        ...........0e7f0
-        ..........0e7x40
-        .........0e7y4f0
-        ........0e7x4f0.
-        ...0...0e7x4f0..
-        ...00.0e7y4f0...
-        ...070e7x4f0....
-        ...047mx4f0.....
-        ....047m400.....
-        ...0s043770.....
-        ..0s2100000.....
-        .0m30...........
-        rt00............
-        srr.............
-    ''', colors)
+    from ritual_blades import icon
+    return icon(level)
 
 
 def blade(level):
-    # Retain the relief, constellation and script across all three states.
-    # The same longitudinal facets continue through the stepped tip's UVs.
-    im = Image.new('RGBA', (16, 64))
-    for i in range(4):
-        im.paste(board('345'), (0, i*16))
-    p = ImageDraw.Draw(im)
-    for x, tone in zip((0, 1, 2, 3, 7, 8, 13, 14, 15), '027574561'):
-        p.line((x, 0, x, 63), WOOD[tone])
-    rune = CORD['s'] if level else '#86312c'
-    shadow = CORD['r'] if level else WOOD['2']
-    stars = [(10, 4), (4, 12), (11, 20)]
-    p.line(stars, shadow, 2)
-    for x, y in stars:
-        p.ellipse((x-2, y-2, x+2, y+2), '#74121d')
-        p.rectangle((x-1, y-1, x+1, y+1), rune)
-        p.point((x, y), BRASS['d'] if level else WOOD['5'])
-    for line in [[(3, 26), (12, 26)], [(5, 30), (10, 30)], [(8, 25), (8, 50), (5, 54)],
-                 [(4, 35), (11, 32), (11, 41), (4, 41), (4, 38), (6, 38)],
-                 [(11, 46), (13, 51), (11, 55)], [(3, 47), (3, 54), (5, 58), (10, 58)]]:
-        p.line([(x+1, y+1) for x, y in line], shadow, 2)
-        p.line(line, rune)
-    if level == 2:
-        for x in (2, 13):
-            p.line((x, 0, x, 63), BRASS['c'])
-            for y in (3, 12, 21, 29, 39, 49, 60):
-                p.line((x, y, 4 if x == 2 else 11, y+1), BRASS['d'])
-    return im
+    from ritual_blades import blade as engraved_blade
+    return engraved_blade(level)
 
 
 def save(t, name, im):
