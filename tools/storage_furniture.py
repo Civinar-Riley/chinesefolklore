@@ -4,6 +4,7 @@ from mortuary import A,D,M,V,write
 from relics import part
 from wildlife import tag,shapeless,localize
 from furniture import WOODS
+from inventory_display import fitted_gui
 import peachwood
 
 B=M+'block/'
@@ -61,7 +62,7 @@ def models():
             write(A/f'blockstates/{name}.json',dict(variants=variants))
             for e in pieces:
                 if e['faces']['north']['texture']=='#drawer':e['faces']['north']['uv']=[0,0,16,16]
-            write(A/f'models/block/{name}_inventory.json',dict(parent=V+'block/block',textures=tex,elements=pieces,display=dict(gui=dict(rotation=[20,210,0],translation=[-4,-3,0],scale=[.42]*3),ground=dict(translation=[0,3,0],scale=[.22]*3),fixed=dict(scale=[.4]*3))))
+            write(A/f'models/block/{name}_inventory.json',dict(parent=V+'block/block',textures=tex,elements=pieces,display=dict(gui=fitted_gui(pieces,[20,210,0],.42),ground=dict(translation=[0,3,0],scale=[.22]*3),fixed=dict(scale=[.4]*3))))
             write(A/f'models/item/{name}.json',dict(parent=B+name+'_inventory'))
 
 def resources():

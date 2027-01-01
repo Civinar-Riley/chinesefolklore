@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw
 from mortuary import A,D,M,V,write
 from relics import part
 from wildlife import tag,shapeless,localize
+from inventory_display import fitted_gui
 
 B=M+'block/'
 KINDS=[('horizontal','横式刀剑架','Horizontal Sword Rack'),('upright','立式兵器架','Upright Weapon Rack'),('wall','壁挂刀剑架','Wall Sword Rack')]
@@ -45,7 +46,8 @@ def models():
                 result=dict(parent=V+'block/block',textures=tex,elements=elements)
                 if inventory:
                     size=.42 if kind=='upright' else .75
-                    result['display']=dict(gui=dict(rotation=[25,225,0],translation=[0,-3 if kind=='upright' else 0,0],scale=[size]*3),
+                    gui=fitted_gui(elements,[25,225,0],size) if kind=='wall' else dict(rotation=[25,225,0],translation=[0,-3 if kind=='upright' else 0,0],scale=[size]*3)
+                    result['display']=dict(gui=gui,
                         ground=dict(translation=[0,3,0],scale=[.25]*3),fixed=dict(scale=[.5]*3),thirdperson_righthand=dict(rotation=[75,45,0],translation=[0,2.5,0],scale=[.35]*3))
                 return result
             variants={}

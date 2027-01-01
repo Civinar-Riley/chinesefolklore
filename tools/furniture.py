@@ -3,6 +3,7 @@ from copy import deepcopy
 from mortuary import A,D,M,V,write
 from relics import part
 from wildlife import tag,shapeless,localize
+from inventory_display import fitted_gui
 
 B=M+'block/'
 KINDS=[('square_table','方桌','Square Table'),('bench','长凳','Bench'),('armchair','太师椅','Armchair')]
@@ -39,7 +40,8 @@ def models():
                 result=dict(parent=V+'block/block',textures=textures,elements=elements)
                 if inventory:
                     scale={'square_table':.7,'bench':.47}[kind]
-                    result['display']=dict(gui=dict(rotation=[25,225,0],translation=[-3.5 if kind=='bench' else 0,0,0],scale=[scale]*3),ground=dict(translation=[0,3,0],scale=[.23]*3),fixed=dict(scale=[.45]*3))
+                    gui=fitted_gui(elements,[25,225,0],scale) if kind=='bench' else dict(rotation=[25,225,0],translation=[0,0,0],scale=[scale]*3)
+                    result['display']=dict(gui=gui,ground=dict(translation=[0,3,0],scale=[.23]*3),fixed=dict(scale=[.45]*3))
                 return result
             for section in ([0] if kind=='square_table' else [0,1]):
                 elements=[];axis=0 if kind=='bench' else 1;low=section*16;high=low+16

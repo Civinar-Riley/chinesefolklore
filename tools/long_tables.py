@@ -4,6 +4,7 @@ import json
 from mortuary import A,D,M,V,write
 from relics import part
 from furniture import WOODS
+from inventory_display import fitted_gui
 
 B=M+'block/'
 
@@ -35,7 +36,7 @@ def models():
                 variants[f'facing={d},part={section}']=dict(model=B+name+'_'+str(section),**({'y':i*90} if i else {}))
         write(A/f'blockstates/{name}.json',dict(variants=variants))
         write(A/f'models/block/{name}_inventory.json',dict(parent=V+'block/block',textures=tex,elements=pieces,display=dict(
-            gui=dict(rotation=[25,225,0],translation=[-4,0,0],scale=[.46]*3),
+            gui=fitted_gui(pieces,[25,225,0],.46),
             ground=dict(translation=[-2,3,0],scale=[.23]*3),fixed=dict(translation=[-3,0,0],scale=[.4]*3))))
         write(A/f'models/item/{name}.json',dict(parent=B+name+'_inventory'))
 
