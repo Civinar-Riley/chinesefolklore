@@ -31,6 +31,7 @@ neoForge {
                 if (project.hasProperty('screens')) systemProperty 'folklore.screens', 'true'
                 if (project.hasProperty('longTables')) systemProperty 'folklore.longTables', 'true'
                 if (project.hasProperty('wallDecor')) systemProperty 'folklore.wallDecor', 'true'
+                if (project.hasProperty('taijiMural')) systemProperty 'folklore.taijiMural', 'true'
                 if (project.hasProperty('courtyard')) systemProperty 'folklore.courtyard', 'true'
                 if (project.hasProperty('pottery')) systemProperty 'folklore.pottery', 'true'
                 if (project.hasProperty('gardenDecor')) systemProperty 'folklore.gardenDecor', 'true'

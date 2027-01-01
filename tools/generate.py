@@ -604,3 +604,6 @@ festive_hangings.generate()
 import surfaces, joinery
 surfaces.generate(A)
 joinery.generate(A,ROOT)
+
+import taiji_mural
+taiji_mural.generate()

@@ -184,6 +184,7 @@ public final class ChineseFolklore {
         GhostFestival.register();
         Charm.register();
         BLOCKS.register("temple_panel",TemplePanel::new);
+        TaijiMural.register();
         BLOCKS.register("old_paper",OldPaper::new);
         EscortBell.SOUNDS.register(bus);
         woodwork();

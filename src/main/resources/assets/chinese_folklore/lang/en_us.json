@@ -781,5 +781,10 @@
   "block.chinese_folklore.memorial_tablet": "Memorial Tablet",
   "block.chinese_folklore.chinese_knot": "Chinese Knot",
   "block.chinese_folklore.red_silk": "Red Silk",
-  "block.chinese_folklore.hanging_streamers": "Hanging Streamers"
+  "block.chinese_folklore.hanging_streamers": "Hanging Streamers",
+  "block.chinese_folklore.taiji_mural": "Grand Taiji Mural",
+  "mural.chinese_folklore.placement": "Full 3×3×1 wall; clicked cell is bottom centre, facing you",
+  "mural.chinese_folklore.recovery": "Break any section to recover one complete mural",
+  "advancement.chinese_folklore.taiji_at_home": "Taiji at Home",
+  "advancement.chinese_folklore.taiji_at_home_desc": "Place a complete Grand Taiji Mural"
 }

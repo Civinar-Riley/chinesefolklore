@@ -1,0 +1,18 @@
+{
+  "name": "Grand Taiji Mural",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:taiji_mural",
+  "sortnum": 35,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "The temple mural at home",
+      "text": "Original temple artwork: 3 wide, 3 high, 1 deep.$(br2)Click the bottom centre; the art faces you. Leave one cell on each side and two above. All nine cells must be clear of blocks, fluids and mobs. Failed placement keeps the item.$(br2)Break any part to recover one mural. Creative breaking drops nothing. Place it to earn Taiji at Home."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:taiji_mural",
+      "text": "Six dark oak planks, one black dye, one white dye and one gold nugget. Find Grand Taiji Mural in the creative inventory, or pick a block from the original temple mural."
+    }
+  ]
+}

@@ -781,5 +781,10 @@
   "block.chinese_folklore.memorial_tablet": "普通牌位",
   "block.chinese_folklore.chinese_knot": "中国结",
   "block.chinese_folklore.red_silk": "红绸",
-  "block.chinese_folklore.hanging_streamers": "悬挂彩带"
+  "block.chinese_folklore.hanging_streamers": "悬挂彩带",
+  "block.chinese_folklore.taiji_mural": "太极壁画",
+  "mural.chinese_folklore.placement": "完整 3×3×1 壁画；点击位置为底边中央，正面朝向你",
+  "mural.chinese_folklore.recovery": "拆除任意一格，整幅回收一件",
+  "advancement.chinese_folklore.taiji_at_home": "太极入室",
+  "advancement.chinese_folklore.taiji_at_home_desc": "亲手摆下一整幅太极壁画"
 }

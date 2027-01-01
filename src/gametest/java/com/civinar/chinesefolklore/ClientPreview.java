@@ -45,6 +45,7 @@ public final class ClientPreview {
     private static final boolean SCREENS = Boolean.getBoolean("folklore.screens");
     private static final boolean LONG_TABLES = Boolean.getBoolean("folklore.longTables");
     private static final boolean WALL_DECOR = Boolean.getBoolean("folklore.wallDecor");
+    private static final boolean TAIJI_MURAL = Boolean.getBoolean("folklore.taijiMural");
     private static final boolean COURTYARD = Boolean.getBoolean("folklore.courtyard");
     private static final boolean POTTERY = Boolean.getBoolean("folklore.pottery");
     private static final boolean GARDEN_DECOR = Boolean.getBoolean("folklore.gardenDecor");
@@ -243,6 +244,7 @@ public final class ClientPreview {
         if (SCREENS && (ticks>=12 || mc.screen==null)) {ticks++;FoldingScreenPreview.tick(mc);return;}
         if (LONG_TABLES && (ticks>=12 || mc.screen==null)) {ticks++;LongTablePreview.tick(mc);return;}
         if (WALL_DECOR && (ticks>=12 || mc.screen==null)) {ticks++;WallDecorPreview.tick(mc);return;}
+        if (TAIJI_MURAL && (ticks>=12 || mc.screen==null)) {ticks++;TaijiMuralPreview.tick(mc);return;}
         if (COURTYARD && (ticks>=12 || mc.screen==null)) {ticks++;CourtyardPreview.tick(mc);return;}
         if (POTTERY && (ticks>=12 || mc.screen==null)) {ticks++;PotteryPreview.tick(mc);return;}
         if (GARDEN_DECOR && (ticks>=12 || mc.screen==null)) {ticks++;GardenDecorPreview.tick(mc);return;}

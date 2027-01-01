@@ -1,0 +1,18 @@
+{
+  "name": "太极壁画",
+  "category": "chinese_folklore:basics",
+  "icon": "chinese_folklore:taiji_mural",
+  "sortnum": 35,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "把道观壁画带回家",
+      "text": "道观同款原幅图案，宽三格、高三格、厚一格。$(br2)面对壁画正面，点击地面或墙面放置。点击位置为底边中央，左右各留一格、上方留两格。九格内有方块、液体或实体挡住时，不放置、不扣物品。$(br2)拆任意一格只回收一件整幅；创造模式拆除不掉落。首次成功放置解锁「太极入室」。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "chinese_folklore:taiji_mural",
+      "text": "六块深色橡木木板、黑白染料各一份、金粒一颗。可在创造物品栏搜索「太极壁画」，对道观原壁画按选取方块键也能拿到。"
+    }
+  ]
+}
