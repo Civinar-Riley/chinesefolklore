@@ -237,6 +237,7 @@ public final class ClientPreview {
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
+        if (Boolean.getBoolean("folklore.workstations") && (ticks>=12 || mc.screen==null)) {ticks++;WorkstationPreview.tick(mc);return;}
         if (Boolean.getBoolean("folklore.architecture") && (ticks>=12 || mc.screen==null)) {ticks++;ArchitecturePreview.tick(mc);return;}
         if (COLLECTION && (ticks>=12 || mc.screen==null)) {ticks++;CollectionPreview.tick(mc);return;}
         if (WEAPON_RACKS && (ticks>=12 || mc.screen==null)) {ticks++;WeaponRackPreview.tick(mc);return;}

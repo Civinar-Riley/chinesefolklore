@@ -38,6 +38,7 @@ neoForge {
                 if (project.hasProperty('candleStand')) systemProperty 'folklore.candleStand', 'true'
                 if (project.hasProperty('surfaces')) systemProperty 'folklore.surfaces', 'true'
                 if (project.hasProperty('architecture')) systemProperty 'folklore.architecture', 'true'
+                if (project.hasProperty('workstations')) systemProperty 'folklore.workstations', 'true'
                 if (project.hasProperty('hangings')) systemProperty 'folklore.hangings', 'true'
                 if (project.hasProperty('fieldTools')) systemProperty 'folklore.fieldTools', 'true'
                 if (project.hasProperty('spring')) systemProperty 'folklore.spring', 'true'

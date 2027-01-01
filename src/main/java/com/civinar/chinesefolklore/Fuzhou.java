@@ -19,10 +19,13 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.event.entity.*;
@@ -85,7 +88,10 @@ final class Fuzhou {
     static Component msg(String key, Object... args) { return Component.translatable("fuzhou." + ID + "." + key, args); }
 
     static class Table extends Block {
-        Table() { super(Properties.ofFullCopy(Blocks.STONE_BRICKS)); }
+        Table() { super(Properties.ofFullCopy(Blocks.STONE_BRICKS).noOcclusion()); }
+        @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+            return WorkstationShapes.TABLE;
+        }
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (player instanceof ServerPlayer p) {
                 p.openMenu(new SimpleMenuProvider((n, inventory, user) ->

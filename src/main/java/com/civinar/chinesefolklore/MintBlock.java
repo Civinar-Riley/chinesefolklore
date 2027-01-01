@@ -6,16 +6,22 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.*;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 final class MintBlock extends Block implements EntityBlock {
     MintBlock() {
-        super(Properties.ofFullCopy(Blocks.FURNACE).lightLevel(s -> s.getValue(LIT) ? 13 : 0));
+        super(Properties.ofFullCopy(Blocks.FURNACE).noOcclusion().lightLevel(s -> s.getValue(LIT) ? 13 : 0));
         registerDefaultState(defaultBlockState().setValue(HORIZONTAL_FACING, Direction.NORTH).setValue(LIT, false));
+    }
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return WorkstationShapes.mint(state.getValue(HORIZONTAL_FACING));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(HORIZONTAL_FACING, LIT);
