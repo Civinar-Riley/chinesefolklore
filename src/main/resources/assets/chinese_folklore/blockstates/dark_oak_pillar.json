@@ -1,19 +1,74 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "chinese_folklore:block/dark_oak_pillar"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_pillar"
+      }
     },
-    "facing=east": {
-      "model": "chinese_folklore:block/dark_oak_pillar",
-      "y": 90
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_pillar",
+        "y": 90
+      }
     },
-    "facing=south": {
-      "model": "chinese_folklore:block/dark_oak_pillar",
-      "y": 180
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_pillar",
+        "y": 180
+      }
     },
-    "facing=west": {
-      "model": "chinese_folklore:block/dark_oak_pillar",
-      "y": 270
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_pillar",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_joint_arm"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_joint_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_joint_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_joint_arm",
+        "y": 270
+      }
     }
-  }
+  ]
 }

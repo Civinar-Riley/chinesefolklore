@@ -198,6 +198,22 @@
       "apply": {
         "model": "chinese_folklore:block/dark_oak_beam_cross"
       }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_beam_up_joint"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/dark_oak_beam_down_joint"
+      }
     }
   ]
 }

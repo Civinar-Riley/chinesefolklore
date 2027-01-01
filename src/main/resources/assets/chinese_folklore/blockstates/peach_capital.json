@@ -1,19 +1,74 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "chinese_folklore:block/peach_capital"
+  "multipart": [
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_capital"
+      }
     },
-    "facing=east": {
-      "model": "chinese_folklore:block/peach_capital",
-      "y": 90
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_capital",
+        "y": 90
+      }
     },
-    "facing=south": {
-      "model": "chinese_folklore:block/peach_capital",
-      "y": 180
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_capital",
+        "y": 180
+      }
     },
-    "facing=west": {
-      "model": "chinese_folklore:block/peach_capital",
-      "y": 270
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_capital",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_joint_arm"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_joint_arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_joint_arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "chinese_folklore:block/peach_joint_arm",
+        "y": 270
+      }
     }
-  }
+  ]
 }

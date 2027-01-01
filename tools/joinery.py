@@ -16,7 +16,15 @@ def ref(name, turns=0):
 
 
 def box(coords, texture, faces=FACES):
-    return {'from':coords[:3], 'to':coords[3:], 'faces':{f:{'texture':'#'+texture} for f in faces}}
+    out={'from':coords[:3], 'to':coords[3:], 'faces':{f:{'texture':'#'+texture} for f in faces}}
+    if coords[1]<0 or coords[4]>16:
+        # Atlas sprites do not wrap: default UVs above y=16 sample neighbouring
+        # textures. Keep each vertical strip inside the roof tile sprite.
+        x,y,z,X,Y,Z=coords
+        assert Y-y<=16, 'Split taller pieces before assigning atlas UVs'
+        for side,(a,b) in dict(north=(16-X,16-x),south=(x,X),west=(z,Z),east=(16-Z,16-z)).items():
+            if side in out['faces']:out['faces'][side]['uv']=[a,0,b,Y-y]
+    return out
 
 
 def model(root, name, textures, elements, cutout=False):
@@ -47,6 +55,9 @@ def course(root, name, kind, layers, wood):
             arms={1:5,2:10,4:5,8:10}.get(bits,bits)
             suffix,turns=layouts[arms]
             parts.append(dict(when=when,apply=ref(name+suffix,turns)))
+    if wood:
+        for side in ('up','down'):
+            parts.append(dict(when={side:'true'},apply=ref(wood+'_beam_'+side+'_joint')))
     write(root/f'blockstates/{name}.json',dict(multipart=parts))
     for mask,suffix in [(10,''),(3,'_corner'),(7,'_tee'),(15,'_cross')]:
         elements=[]
@@ -86,6 +97,12 @@ def course(root, name, kind, layers, wood):
 
 def architectural_parts(root):
     for wood in ('peach', *FINISHES):
+        textures=dict(body=wood+'_beam_side',fret=wood+'_carving',particle=wood+'_timber')
+        tenon=[box((4,5,0,12,11,8),'body'),box((3,3,0,13,5,8),'body'),box((3,11,0,13,13,8),'body')]
+        for side in ('east','west'):tenon[0]['faces'][side]['texture']='#fret'
+        model(root,wood+'_joint_arm',textures,tenon)
+        for side,y,top in [('down',0,4),('up',12,16)]:
+            model(root,wood+'_beam_'+side+'_joint',textures,[box((4,y,4,12,top,12),'body')])
         for kind,layers in TIMBER.items():
             name=wood+'_'+kind
             if kind in ('beam','carved_beam'):
@@ -101,12 +118,17 @@ def architectural_parts(root):
                         part['faces'][side].update(texture='#ornament',uv=[0,5,16,11])
                 pieces.append(part)
             model(root,name,dict(tex=wood+'_timber',particle=wood+'_timber',ornament=wood+'_carving'),pieces)
+            if kind in ('pillar','capital','dougong'):
+                variants=[dict(when=dict(facing=side),apply=ref(name,i)) for i,side in enumerate(SIDES)]
+                variants.extend(dict(when={side:'true'},apply=ref(wood+'_joint_arm',i)) for i,side in enumerate(SIDES))
+                write(root/f'blockstates/{name}.json',dict(multipart=variants))
     for kind,layers in STONE.items():
         if kind in ('wall_cap','ridge','courtyard_wall'):
             course(root,kind,kind,layers,None)
-        elif kind in ('sloping_tile','eave_tile','upturned_eave','tile_end'):
+        else:
             pieces=[]
-            textures=dict(tex='roof_tiles',particle='roof_tiles')
+            surface='bluestone' if kind in ('square_base','round_base') else 'roof_tiles'
+            textures=dict(tex=surface,particle=surface)
             for i,bounds in enumerate(layers):
                 part=box(bounds,'tex')
                 if kind in ('sloping_tile','eave_tile','upturned_eave') and bounds[0]==0 and bounds[3]==16:

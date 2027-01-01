@@ -2,20 +2,83 @@
   "parent": "minecraft:block/block",
   "textures": {
     "tex": "chinese_folklore:block/roof_tiles",
-    "particle": "chinese_folklore:block/roof_tiles",
-    "brick": "chinese_folklore:block/blue_bricks"
+    "particle": "chinese_folklore:block/roof_tiles"
   },
   "elements": [
     {
       "from": [
         3,
         0,
-        2
+        0
       ],
       "to": [
         13,
         4,
-        14
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tex"
+        },
+        "east": {
+          "texture": "#tex"
+        },
+        "south": {
+          "texture": "#tex"
+        },
+        "west": {
+          "texture": "#tex"
+        },
+        "up": {
+          "texture": "#tex"
+        },
+        "down": {
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        3,
+        0
+      ],
+      "to": [
+        11,
+        8,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tex"
+        },
+        "east": {
+          "texture": "#tex"
+        },
+        "south": {
+          "texture": "#tex"
+        },
+        "west": {
+          "texture": "#tex"
+        },
+        "up": {
+          "texture": "#tex"
+        },
+        "down": {
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        8,
+        0
+      ],
+      "to": [
+        10,
+        10,
+        4
       ],
       "faces": {
         "north": {

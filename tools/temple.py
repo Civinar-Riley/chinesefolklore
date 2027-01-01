@@ -1,6 +1,7 @@
 """A vermilion temple, two resident priests and the art for the travel charm."""
 from PIL import Image, ImageDraw
 from mortuary import A, D, M, V, Court, read, write, box
+from parts import connect_structure
 
 
 def temple():
@@ -55,8 +56,11 @@ def temple():
                     pillar=abs(dx) in (2,rx) or (rx>6 and abs(dx)==5)
                     put(x,eave-1,z,'vermilion_dougong' if pillar else 'vermilion_carved_beam',facing=side)
                     if pillar:
-                        put(x,1,z,'round_base')
-                        for y in range(2,eave-1):
+                        # The courtyard floor is y=1. Bases stand on it, rather
+                        # than replacing it and leaving the column in a pit.
+                        put(x,1,z,'polished_bluestone')
+                        put(x,2,z,'round_base')
+                        for y in range(3,eave-1):
                             put(x,y,z,'vermilion_pillar',facing=side)
                     elif abs(dx) in (1,rx-1) and (dz>0 or gate):
                         put(x,eave-2,z,'peach_lantern',support='up',manual=True)
@@ -116,6 +120,7 @@ def temple():
             put(x,2,z,V+'azalea' if z%2 else V+'flowering_azalea')
     def priest(x,z,role):
         return dict(blockPos=[x,2,z],pos=[x+.5,2.,z+.5],nbt=dict(id=M+role+'_taoist',TempleResident=1,PersistenceRequired=1))
+    connect_structure(c.blocks)
     c.save('courtyard','taoist_temple',entities=[priest(18,8,'elder'),priest(14,19,'young')])
     name='taoist_temple'
     entry=dict(element_type=V+'single_pool_element',location=M+name+'/courtyard',projection='rigid',processors=V+'empty')

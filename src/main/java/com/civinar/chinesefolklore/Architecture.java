@@ -10,14 +10,17 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.shapes.*;
 
 /** Baked geometry and collision use the same coordinates in sixteenths of a block. */
-final class Architecture extends Block {
+class Architecture extends Block {
     private static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    private final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
+    protected final Map<Direction, VoxelShape> shapes = new EnumMap<>(Direction.class);
+    final String part;
 
-    private static Block piece(String part, Block prototype, int[][] boxes) {
+    private static Block piece(String part, String timber, Block prototype, int[][] boxes) {
         return switch (part) {
-            case "courtyard_wall", "wall_cap", "ridge", "beam", "carved_beam" -> new JoinedRun(prototype,boxes);
-            default -> new Architecture(prototype,boxes);
+            case "beam", "carved_beam" -> new TimberBeam(part,timber,prototype,boxes);
+            case "pillar", "capital", "dougong" -> new TimberSupport(part,timber,prototype,boxes);
+            case "courtyard_wall", "wall_cap", "ridge" -> new JoinedRun(part,null,prototype,boxes);
+            default -> new Architecture(part,prototype,boxes);
         };
     }
 
@@ -25,13 +28,14 @@ final class Architecture extends Block {
         BuildingParts.BOXES.forEach((part, boxes) -> {
             if (BuildingParts.TIMBER.contains(part)) {
                 for (String material : List.of("peach", "dark_oak", "vermilion")) {
-                    ChineseFolklore.block(material + "_" + part, () -> piece(part, Blocks.CHERRY_PLANKS, boxes));
+                    ChineseFolklore.block(material + "_" + part, () -> piece(part, material, Blocks.CHERRY_PLANKS, boxes));
                 }
-            } else ChineseFolklore.block(part, () -> piece(part, Blocks.STONE_BRICKS, boxes));
+            } else ChineseFolklore.block(part, () -> piece(part, null, Blocks.STONE_BRICKS, boxes));
         });
     }
-    Architecture(Block prototype, int[][] boxes) {
+    Architecture(String part, Block prototype, int[][] boxes) {
         super(Properties.ofFullCopy(prototype).noOcclusion());
+        this.part=part;
         registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             VoxelShape shape = Shapes.empty();

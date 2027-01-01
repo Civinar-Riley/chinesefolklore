@@ -2,8 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "tex": "chinese_folklore:block/bluestone",
-    "particle": "chinese_folklore:block/bluestone",
-    "brick": "chinese_folklore:block/blue_bricks"
+    "particle": "chinese_folklore:block/bluestone"
   },
   "elements": [
     {
@@ -80,6 +79,38 @@
         14,
         10,
         14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#tex"
+        },
+        "east": {
+          "texture": "#tex"
+        },
+        "south": {
+          "texture": "#tex"
+        },
+        "west": {
+          "texture": "#tex"
+        },
+        "up": {
+          "texture": "#tex"
+        },
+        "down": {
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        10,
+        3
+      ],
+      "to": [
+        13,
+        16,
+        13
       ],
       "faces": {
         "north": {

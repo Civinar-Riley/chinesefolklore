@@ -10,13 +10,15 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.*;
 
 /** Self-joining courses made of concentric layers. The original facing survives removal of the last neighbour. */
-final class JoinedRun extends Block {
+class JoinedRun extends Block {
     private static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
     private static final BooleanProperty[] LINKS = {NORTH, EAST, SOUTH, WEST};
-    private final VoxelShape[] shapes = new VoxelShape[16];
+    protected final VoxelShape[] shapes = new VoxelShape[16];
+    final String part, timber;
 
-    JoinedRun(Block material, int[][] profile) {
+    JoinedRun(String part, String timber, Block material, int[][] profile) {
         super(Properties.ofFullCopy(material).noOcclusion());
+        this.part=part;this.timber=timber;
         registerDefaultState(defaultBlockState().setValue(HORIZONTAL_FACING,Direction.NORTH)
                 .setValue(NORTH,false).setValue(EAST,false).setValue(SOUTH,false).setValue(WEST,false));
         for (int i=1;i<16;i++) {
@@ -31,6 +33,13 @@ final class JoinedRun extends Block {
             }
             shapes[i]=shape.optimize();
         }
+    }
+
+    private boolean connects(BlockState other, Direction side) {
+        if (other.is(this)) return true;
+        if (timber!=null && other.getBlock() instanceof TimberSupport post) return timber.equals(post.timber);
+        return part.equals("ridge") && other.getBlock() instanceof Architecture ornament
+                && ornament.part.equals("chiwen") && other.getValue(HORIZONTAL_FACING)==side.getOpposite();
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> b) {
@@ -61,7 +70,7 @@ final class JoinedRun extends Block {
         var world=context.getLevel();
         for (int i=0;i<4;i++) {
             var p=context.getClickedPos().relative(SIDES[i]);
-            if (world.hasChunkAt(p)) state=state.setValue(LINKS[i],world.getBlockState(p).is(this));
+            if (world.hasChunkAt(p)) state=state.setValue(LINKS[i],connects(world.getBlockState(p),SIDES[i]));
         }
         return state;
     }
@@ -69,7 +78,7 @@ final class JoinedRun extends Block {
     @Override protected BlockState updateShape(BlockState state, Direction side, BlockState neighbour, LevelAccessor level,
                                                 BlockPos pos, BlockPos other) {
         if (!side.getAxis().isHorizontal()) return state;
-        return state.setValue(link(side),neighbour.is(this));
+        return state.setValue(link(side),connects(neighbour,side));
     }
 
     @Override protected boolean skipRendering(BlockState state, BlockState adjacent, Direction face) {
