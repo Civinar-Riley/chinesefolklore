@@ -53,6 +53,9 @@
     "chinese_folklore:bronze_bell",
     "chinese_folklore:wind_chime",
     "chinese_folklore:table_censer",
-    "chinese_folklore:candle_stand"
+    "chinese_folklore:candle_stand",
+    "chinese_folklore:crypt_threshold",
+    "chinese_folklore:tomb_beast_reposed",
+    "chinese_folklore:tomb_beast_plundered"
   ]
 }

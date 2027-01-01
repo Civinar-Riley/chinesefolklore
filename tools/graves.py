@@ -78,7 +78,7 @@ def structures():
                     places=[(2,1,5)]
                 else:
                     places=[(x,1,court.depth-5) for x in (4,6,8,10)]
-                figures=court.paper_display(places,{4:2,5:1}.get(count))
+                figures=court.paper_display(places,None)
                 court.save(variant,name,height=6,entities=figures)
                 elem = dict(element_type=V+'single_pool_element',location=M+name+'/'+variant,
                             projection='rigid',processors=V+'empty')
@@ -190,6 +190,8 @@ def generate():
     models()
     recipes()
     guide()
+    from grave_events import generate as encounters
+    encounters()
 
 
 if __name__ == '__main__':

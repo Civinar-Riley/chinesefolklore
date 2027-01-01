@@ -181,7 +181,7 @@ def chained():
     parts=[]
     for side in ['head','foot']:
         path=A/f'models/block/chained_coffin_{side}.json'
-        model=read(A/f'models/block/warded_coffin_{side}.json')
+        model=read(A/f'models/block/warded_coffin_{side}_open.json')
         write(path,model,True)
         from casket_art import chains
         chains(side=='head')

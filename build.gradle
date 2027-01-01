@@ -15,6 +15,13 @@ def testing = providers.gradleProperty('gameTests').isPresent()
 if (testing) {
     sourceSets.main.java.srcDir('src/gametest/java')
     sourceSets.main.resources.srcDir('src/gametest/resources')
+    if (project.hasProperty('graveTestsOnly') || project.hasProperty('graveEvents')) {
+        def isolatedChecks = project.hasProperty('graveTestsOnly') ? ['GraveEventTests.java'] : ['GraveEventPreview.java', 'GraveEventPreviewBoot.java']
+        def checkRoot = file('src/gametest/java').toPath()
+        sourceSets.main.java.exclude { detail ->
+            !detail.isDirectory() && detail.file.toPath().startsWith(checkRoot) && !isolatedChecks.contains(detail.file.name)
+        }
+    }
 }
 neoForge {
     version = '21.1.268'
@@ -23,6 +30,11 @@ neoForge {
             client()
             if (testing) {
                 systemProperty 'folklore.preview', 'true'
+                if (project.hasProperty('xiuchun')) systemProperty 'folklore.xiuchun', 'true'
+                if (project.hasProperty('bellModel')) systemProperty 'folklore.bellModel', 'true'
+                if (project.hasProperty('coffinLid')) systemProperty 'folklore.coffinLid', 'true'
+                if (project.hasProperty('qingAI')) systemProperty 'folklore.qingAI', 'true'
+                if (project.hasProperty('peachLantern')) systemProperty 'folklore.peachLantern', 'true'
                 if (project.hasProperty('inventoryIcons')) systemProperty 'folklore.inventoryIcons', 'true'
                 if (project.hasProperty('collection')) systemProperty 'folklore.collection', 'true'
                 if (project.hasProperty('weaponRacks')) systemProperty 'folklore.weaponRacks', 'true'
@@ -59,7 +71,11 @@ neoForge {
                     systemProperty 'folklore.graves', 'true'
                     systemProperty 'folklore.graveSeed', project.findProperty('graveSeed') ?: '271230'
                 }
+                if (project.hasProperty('graveEvents')) systemProperty 'folklore.graveEvents', 'true'
+                if (project.hasProperty('graveReload')) systemProperty 'folklore.graveReload', project.property('graveReload')
                 if (project.hasProperty('temple')) systemProperty 'folklore.temple', 'true'
+                if (project.hasProperty('taoists')) systemProperty 'folklore.taoists', 'true'
+                if (project.hasProperty('entrancePlaques')) systemProperty 'folklore.entrancePlaques', 'true'
                 if (project.hasProperty('shrine')) systemProperty 'folklore.shrine', 'true'
                 if (project.hasProperty('economy')) systemProperty 'folklore.economy', 'true'
                 if (project.hasProperty('survey')) systemProperty 'folklore.survey', 'true'
@@ -73,7 +89,7 @@ neoForge {
         server { server(); programArgument '--nogui' }
         gameTestServer {
             type = 'gameTestServer'
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'chinese_folklore'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.hasProperty('coffinTestsOnly') ? 'chinese_folklore_coffin' : project.hasProperty('graveTestsOnly') ? 'chinese_folklore_graves' : 'chinese_folklore,chinese_folklore_graves,chinese_folklore_coffin'
         }
     }
     mods { chinese_folklore { sourceSet sourceSets.main } }

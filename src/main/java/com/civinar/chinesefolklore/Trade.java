@@ -3,6 +3,7 @@ package com.civinar.chinesefolklore;
 import static com.civinar.chinesefolklore.ChineseFolklore.*;
 import java.util.function.Supplier;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -114,6 +115,10 @@ enum Trade {
         if (this == EXCHANGE ? !take(p,Items.EMERALD,n) : !CoinPouch.pay(p,total(quoted,n,Garments.OFFICIAL.full(p)))) return false;
         stock.putInt(key,stock.getInt(key)+n);
         give(p,output.get(),count*n);
+        if (this!=EXCHANGE && !soldByElder() && p instanceof ServerPlayer server) {
+            var advancement=server.getServer().getAdvancements().get(id("taoist_friend"));
+            if (advancement!=null) server.getAdvancements().award(advancement,"trade");
+        }
         return true;
     }
     static void give(Player p, Item item, int n) {

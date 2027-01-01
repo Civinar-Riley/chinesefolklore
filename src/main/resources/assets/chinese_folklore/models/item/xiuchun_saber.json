@@ -1,1 +1,7804 @@
-{"loader": "neoforge:separate_transforms", "base": {"parent": "minecraft:block/block", "render_type": "minecraft:cutout", "textures": {"blade": "chinese_folklore:item/saber_blade", "grip": "chinese_folklore:item/saber_wrap", "brass": "chinese_folklore:item/saber_brass", "particle": "chinese_folklore:item/saber_brass"}, "elements": [{"from": [7.19, -0.63, 7.2], "to": [8.81, 5.48, 8.8], "faces": {"up": {"texture": "#grip", "uv": [0, 0, 16, 16]}, "down": {"texture": "#grip", "uv": [0, 0, 16, 16]}, "north": {"texture": "#grip", "uv": [0, 0, 16, 16]}, "south": {"texture": "#grip", "uv": [0, 0, 16, 16]}, "west": {"texture": "#grip", "uv": [0, 0, 16, 16]}, "east": {"texture": "#grip", "uv": [0, 0, 16, 16]}}}, {"from": [6.94, -1.38, 7.02], "to": [9.06, -0.43, 8.98], "faces": {"up": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "down": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "north": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "south": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "west": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "east": {"texture": "#brass", "uv": [0, 0, 16, 16]}}}, {"from": [5.45, 5.3, 6.6], "to": [10.55, 6.07, 9.4], "faces": {"up": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "down": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "north": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "south": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "west": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "east": {"texture": "#brass", "uv": [0, 0, 16, 16]}}}, {"from": [6.84, 6.07, 7.39], "to": [9.16, 7.2, 8.61], "faces": {"up": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "down": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "north": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "south": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "west": {"texture": "#brass", "uv": [0, 0, 16, 16]}, "east": {"texture": "#brass", "uv": [0, 0, 16, 16]}}}, {"from": [7, 7.2, 7.7], "to": [9, 16, 8.3], "faces": {"up": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "down": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "north": {"texture": "#blade", "uv": [0, 7.562, 16, 15.922]}, "south": {"texture": "#blade", "uv": [0, 7.562, 16, 15.922]}, "west": {"texture": "#blade", "uv": [1, 0, 2, 16]}, "east": {"texture": "#blade", "uv": [13, 0, 14, 16]}}}, {"from": [6.8, 16, 7.7], "to": [8.8, 19, 8.3], "faces": {"up": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "down": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "north": {"texture": "#blade", "uv": [0, 4.712, 16, 7.562]}, "south": {"texture": "#blade", "uv": [0, 4.712, 16, 7.562]}, "west": {"texture": "#blade", "uv": [1, 0, 2, 16]}, "east": {"texture": "#blade", "uv": [13, 0, 14, 16]}}}, {"from": [6.53, 19, 7.7], "to": [8.53, 20.5, 8.3], "faces": {"up": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "down": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "north": {"texture": "#blade", "uv": [0, 3.287, 16, 4.712]}, "south": {"texture": "#blade", "uv": [0, 3.287, 16, 4.712]}, "west": {"texture": "#blade", "uv": [1, 0, 2, 16]}, "east": {"texture": "#blade", "uv": [13, 0, 14, 16]}}}, {"from": [6.25, 20.5, 7.7], "to": [8.02, 21.6, 8.3], "faces": {"up": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "down": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "north": {"texture": "#blade", "uv": [0, 2.242, 16, 3.287]}, "south": {"texture": "#blade", "uv": [0, 2.242, 16, 3.287]}, "west": {"texture": "#blade", "uv": [1, 0, 2, 16]}, "east": {"texture": "#blade", "uv": [13, 0, 14, 16]}}}, {"from": [6, 21.6, 7.7], "to": [7.55, 22.5, 8.3], "faces": {"up": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "down": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "north": {"texture": "#blade", "uv": [0, 1.387, 16, 2.242]}, "south": {"texture": "#blade", "uv": [0, 1.387, 16, 2.242]}, "west": {"texture": "#blade", "uv": [1, 0, 2, 16]}, "east": {"texture": "#blade", "uv": [13, 0, 14, 16]}}}, {"from": [5.85, 22.5, 7.7], "to": [6.96, 23.2, 8.3], "faces": {"up": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "down": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "north": {"texture": "#blade", "uv": [0, 0.722, 16, 1.387]}, "south": {"texture": "#blade", "uv": [0, 0.722, 16, 1.387]}, "west": {"texture": "#blade", "uv": [1, 0, 2, 16]}, "east": {"texture": "#blade", "uv": [13, 0, 14, 16]}}}, {"from": [5.72, 23.2, 7.7], "to": [6.29, 23.96, 8.3], "faces": {"up": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "down": {"texture": "#blade", "uv": [0, 0, 16, 16]}, "north": {"texture": "#blade", "uv": [0, 0.0, 16, 0.722]}, "south": {"texture": "#blade", "uv": [0, 0.0, 16, 0.722]}, "west": {"texture": "#blade", "uv": [1, 0, 2, 16]}, "east": {"texture": "#blade", "uv": [13, 0, 14, 16]}}}], "display": {"ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.48, 0.48, 0.48]}, "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.96, 0.96, 0.96]}, "head": {"rotation": [0, 180, 0], "translation": [0, 12, 0], "scale": [0.8, 0.8, 0.8]}, "firstperson_righthand": {"rotation": [0, 151, -15], "translation": [-0.25, 6.65, -4.75], "scale": [0.56, 0.56, 0.56]}, "thirdperson_righthand": {"rotation": [0, 90, 60], "translation": [0, 2.25, 3.65], "scale": [0.86, 0.86, 0.86]}, "firstperson_lefthand": {"rotation": [0, 151, -15], "translation": [-0.25, 6.65, -4.75], "scale": [0.56, 0.56, 0.56]}, "thirdperson_lefthand": {"rotation": [0, 90, 60], "translation": [0, 2.25, 3.65], "scale": [0.86, 0.86, 0.86]}}}, "perspectives": {"gui": {"parent": "minecraft:item/generated", "textures": {"layer0": "chinese_folklore:item/xiuchun_saber"}}}}
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:block/block",
+    "render_type": "minecraft:cutout",
+    "textures": {
+      "blade": "chinese_folklore:item/saber_blade",
+      "grip": "chinese_folklore:item/saber_wrap",
+      "brass": "chinese_folklore:item/saber_brass",
+      "particle": "chinese_folklore:item/saber_brass"
+    },
+    "elements": [
+      {
+        "name": "Wrapped grip",
+        "from": [
+          7.1,
+          -8.3,
+          7.18
+        ],
+        "to": [
+          8.9,
+          0.55,
+          8.82
+        ],
+        "faces": {
+          "up": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Grip collar",
+        "from": [
+          6.97,
+          -0.05,
+          7.04
+        ],
+        "to": [
+          9.03,
+          0.95,
+          8.96
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Grip collar rim",
+        "from": [
+          6.84,
+          0.7,
+          6.95
+        ],
+        "to": [
+          9.16,
+          1.08,
+          9.05
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Pommel",
+        "from": [
+          6.82,
+          -9.48,
+          6.95
+        ],
+        "to": [
+          9.18,
+          -8.12,
+          9.05
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Pommel cap",
+        "from": [
+          7.02,
+          -9.91,
+          7.12
+        ],
+        "to": [
+          8.98,
+          -9.42,
+          8.88
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Pommel inset",
+        "from": [
+          7.42,
+          -9.25,
+          6.88
+        ],
+        "to": [
+          8.58,
+          -8.46,
+          9.12
+        ],
+        "faces": {
+          "up": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#grip",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Guard centre",
+        "from": [
+          5.1,
+          1.06,
+          6.75
+        ],
+        "to": [
+          10.9,
+          1.84,
+          9.25
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Guard outer left",
+        "from": [
+          4.54,
+          1.18,
+          7.1
+        ],
+        "to": [
+          5.14,
+          1.71,
+          8.9
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Guard outer right",
+        "from": [
+          10.86,
+          1.18,
+          7.1
+        ],
+        "to": [
+          11.46,
+          1.71,
+          8.9
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Guard lower rim",
+        "from": [
+          5.4,
+          0.91,
+          7.02
+        ],
+        "to": [
+          10.6,
+          1.07,
+          8.98
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Guard upper rim",
+        "from": [
+          5.4,
+          1.83,
+          7.02
+        ],
+        "to": [
+          10.6,
+          2.02,
+          8.98
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Blade collar",
+        "from": [
+          6.55,
+          1.86,
+          7.35
+        ],
+        "to": [
+          9.45,
+          3.55,
+          8.65
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Blade collar lip",
+        "from": [
+          6.46,
+          2.01,
+          7.29
+        ],
+        "to": [
+          9.54,
+          2.32,
+          8.71
+        ],
+        "faces": {
+          "up": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "south": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "west": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#brass",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 0",
+        "from": [
+          6.65,
+          3.5,
+          7.62
+        ],
+        "to": [
+          8.6488,
+          15.5,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              9.23467,
+              12.16,
+              16.0
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              9.23467,
+              12.16,
+              16.0
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 0",
+        "from": [
+          8.6488,
+          3.5,
+          7.85
+        ],
+        "to": [
+          9.28,
+          15.5,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              9.23467,
+              16,
+              16.0
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              9.23467,
+              16,
+              16.0
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 1",
+        "from": [
+          6.605,
+          15.5,
+          7.62
+        ],
+        "to": [
+          8.6038,
+          20.5,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              6.41579,
+              12.16,
+              9.23467
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              6.41579,
+              12.16,
+              9.23467
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 1",
+        "from": [
+          8.6038,
+          15.5,
+          7.85
+        ],
+        "to": [
+          9.235,
+          20.5,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              6.41579,
+              16,
+              9.23467
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              6.41579,
+              16,
+              9.23467
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 2",
+        "from": [
+          6.55,
+          20.5,
+          7.62
+        ],
+        "to": [
+          8.5488,
+          20.75,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              6.27484,
+              12.16,
+              6.41579
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              6.27484,
+              12.16,
+              6.41579
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 2",
+        "from": [
+          8.5488,
+          20.5,
+          7.85
+        ],
+        "to": [
+          9.18,
+          20.75,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              6.27484,
+              16,
+              6.41579
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              6.27484,
+              16,
+              6.41579
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 3",
+        "from": [
+          6.529999999999999,
+          20.75,
+          7.62
+        ],
+        "to": [
+          8.5288,
+          21.0,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              6.1339,
+              12.16,
+              6.27484
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              6.1339,
+              12.16,
+              6.27484
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 3",
+        "from": [
+          8.5288,
+          20.75,
+          7.85
+        ],
+        "to": [
+          9.16,
+          21.0,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              6.1339,
+              16,
+              6.27484
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              6.1339,
+              16,
+              6.27484
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 4",
+        "from": [
+          6.51,
+          21.0,
+          7.62
+        ],
+        "to": [
+          8.508799999999999,
+          21.25,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.99295,
+              12.16,
+              6.1339
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.99295,
+              12.16,
+              6.1339
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 4",
+        "from": [
+          8.508799999999999,
+          21.0,
+          7.85
+        ],
+        "to": [
+          9.139999999999999,
+          21.25,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.99295,
+              16,
+              6.1339
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.99295,
+              16,
+              6.1339
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 5",
+        "from": [
+          6.49,
+          21.25,
+          7.62
+        ],
+        "to": [
+          8.4888,
+          21.5,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.85201,
+              12.16,
+              5.99295
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.85201,
+              12.16,
+              5.99295
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 5",
+        "from": [
+          8.4888,
+          21.25,
+          7.85
+        ],
+        "to": [
+          9.12,
+          21.5,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.85201,
+              16,
+              5.99295
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.85201,
+              16,
+              5.99295
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 6",
+        "from": [
+          6.47,
+          21.5,
+          7.62
+        ],
+        "to": [
+          8.4688,
+          21.75,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.71106,
+              12.16,
+              5.85201
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.71106,
+              12.16,
+              5.85201
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 6",
+        "from": [
+          8.4688,
+          21.5,
+          7.85
+        ],
+        "to": [
+          9.1,
+          21.75,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.71106,
+              16,
+              5.85201
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.71106,
+              16,
+              5.85201
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 7",
+        "from": [
+          6.45,
+          21.75,
+          7.62
+        ],
+        "to": [
+          8.4488,
+          22.0,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.57012,
+              12.16,
+              5.71106
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.57012,
+              12.16,
+              5.71106
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 7",
+        "from": [
+          8.4488,
+          21.75,
+          7.85
+        ],
+        "to": [
+          9.08,
+          22.0,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.57012,
+              16,
+              5.71106
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.57012,
+              16,
+              5.71106
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 8",
+        "from": [
+          6.430000000000001,
+          22.0,
+          7.62
+        ],
+        "to": [
+          8.428799999999999,
+          22.25,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.42918,
+              12.16,
+              5.57012
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.42918,
+              12.16,
+              5.57012
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 8",
+        "from": [
+          8.428799999999999,
+          22.0,
+          7.85
+        ],
+        "to": [
+          9.059999999999999,
+          22.25,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.42918,
+              16,
+              5.57012
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.42918,
+              16,
+              5.57012
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 9",
+        "from": [
+          6.41,
+          22.25,
+          7.62
+        ],
+        "to": [
+          8.4088,
+          22.5,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.28823,
+              12.16,
+              5.42918
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.28823,
+              12.16,
+              5.42918
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 9",
+        "from": [
+          8.4088,
+          22.25,
+          7.85
+        ],
+        "to": [
+          9.04,
+          22.5,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.28823,
+              16,
+              5.42918
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.28823,
+              16,
+              5.42918
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 10",
+        "from": [
+          6.383333333333334,
+          22.5,
+          7.62
+        ],
+        "to": [
+          8.382133333333332,
+          22.75,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.14729,
+              12.16,
+              5.28823
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.14729,
+              12.16,
+              5.28823
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 10",
+        "from": [
+          8.382133333333332,
+          22.5,
+          7.85
+        ],
+        "to": [
+          9.013333333333332,
+          22.75,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.14729,
+              16,
+              5.28823
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.14729,
+              16,
+              5.28823
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 11",
+        "from": [
+          6.3500000000000005,
+          22.75,
+          7.62
+        ],
+        "to": [
+          8.3488,
+          23.0,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.00634,
+              12.16,
+              5.14729
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              5.00634,
+              12.16,
+              5.14729
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 11",
+        "from": [
+          8.3488,
+          22.75,
+          7.85
+        ],
+        "to": [
+          8.98,
+          23.0,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.00634,
+              16,
+              5.14729
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              5.00634,
+              16,
+              5.14729
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 12",
+        "from": [
+          6.316666666666667,
+          23.0,
+          7.62
+        ],
+        "to": [
+          8.315466666666666,
+          23.25,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.8654,
+              12.16,
+              5.00634
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.8654,
+              12.16,
+              5.00634
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 12",
+        "from": [
+          8.315466666666666,
+          23.0,
+          7.85
+        ],
+        "to": [
+          8.946666666666665,
+          23.25,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.8654,
+              16,
+              5.00634
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.8654,
+              16,
+              5.00634
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 13",
+        "from": [
+          6.283333333333333,
+          23.25,
+          7.62
+        ],
+        "to": [
+          8.282133333333332,
+          23.5,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.72445,
+              12.16,
+              4.8654
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.72445,
+              12.16,
+              4.8654
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 13",
+        "from": [
+          8.282133333333332,
+          23.25,
+          7.85
+        ],
+        "to": [
+          8.913333333333332,
+          23.5,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.72445,
+              16,
+              4.8654
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.72445,
+              16,
+              4.8654
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 14",
+        "from": [
+          6.25,
+          23.5,
+          7.62
+        ],
+        "to": [
+          8.2488,
+          23.75,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.58351,
+              12.16,
+              4.72445
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.58351,
+              12.16,
+              4.72445
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 14",
+        "from": [
+          8.2488,
+          23.5,
+          7.85
+        ],
+        "to": [
+          8.879999999999999,
+          23.75,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.58351,
+              16,
+              4.72445
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.58351,
+              16,
+              4.72445
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 15",
+        "from": [
+          6.216666666666667,
+          23.75,
+          7.62
+        ],
+        "to": [
+          8.215466666666668,
+          24.0,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.44257,
+              12.16,
+              4.58351
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.44257,
+              12.16,
+              4.58351
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 15",
+        "from": [
+          8.215466666666668,
+          23.75,
+          7.85
+        ],
+        "to": [
+          8.846666666666668,
+          24.0,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.44257,
+              16,
+              4.58351
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.44257,
+              16,
+              4.58351
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 16",
+        "from": [
+          6.176,
+          24.0,
+          7.62
+        ],
+        "to": [
+          8.17328,
+          24.26,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.29598,
+              12.16,
+              4.44257
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.29598,
+              12.16,
+              4.44257
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 16",
+        "from": [
+          8.17328,
+          24.0,
+          7.85
+        ],
+        "to": [
+          8.804,
+          24.26,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.29598,
+              16,
+              4.44257
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.29598,
+              16,
+              4.44257
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 17",
+        "from": [
+          6.128,
+          24.26,
+          7.62
+        ],
+        "to": [
+          8.122240000000001,
+          24.52,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.1494,
+              12.16,
+              4.29598
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.1494,
+              12.16,
+              4.29598
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 17",
+        "from": [
+          8.122240000000001,
+          24.26,
+          7.85
+        ],
+        "to": [
+          8.752,
+          24.52,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.1494,
+              16,
+              4.29598
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.1494,
+              16,
+              4.29598
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 18",
+        "from": [
+          6.08,
+          24.52,
+          7.62
+        ],
+        "to": [
+          8.0712,
+          24.78,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.00282,
+              12.16,
+              4.1494
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              4.00282,
+              12.16,
+              4.1494
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 18",
+        "from": [
+          8.0712,
+          24.52,
+          7.85
+        ],
+        "to": [
+          8.7,
+          24.78,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.00282,
+              16,
+              4.1494
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              4.00282,
+              16,
+              4.1494
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 19",
+        "from": [
+          6.032,
+          24.78,
+          7.62
+        ],
+        "to": [
+          8.02016,
+          25.04,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.85624,
+              12.16,
+              4.00282
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.85624,
+              12.16,
+              4.00282
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 19",
+        "from": [
+          8.02016,
+          24.78,
+          7.85
+        ],
+        "to": [
+          8.648,
+          25.04,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.85624,
+              16,
+              4.00282
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.85624,
+              16,
+              4.00282
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 20",
+        "from": [
+          5.984,
+          25.04,
+          7.62
+        ],
+        "to": [
+          7.96912,
+          25.3,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.70965,
+              12.16,
+              3.85624
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.70965,
+              12.16,
+              3.85624
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 20",
+        "from": [
+          7.96912,
+          25.04,
+          7.85
+        ],
+        "to": [
+          8.596,
+          25.3,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.70965,
+              16,
+              3.85624
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.70965,
+              16,
+              3.85624
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 21",
+        "from": [
+          5.933,
+          25.3,
+          7.62
+        ],
+        "to": [
+          7.912040000000001,
+          25.54,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.57435,
+              12.16,
+              3.70965
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.57435,
+              12.16,
+              3.70965
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 21",
+        "from": [
+          7.912040000000001,
+          25.3,
+          7.85
+        ],
+        "to": [
+          8.537,
+          25.54,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.57435,
+              16,
+              3.70965
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.57435,
+              16,
+              3.70965
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 22",
+        "from": [
+          5.8790000000000004,
+          25.54,
+          7.62
+        ],
+        "to": [
+          7.848920000000001,
+          25.78,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.43904,
+              12.16,
+              3.57435
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.43904,
+              12.16,
+              3.57435
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 22",
+        "from": [
+          7.848920000000001,
+          25.54,
+          7.85
+        ],
+        "to": [
+          8.471,
+          25.78,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.43904,
+              16,
+              3.57435
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.43904,
+              16,
+              3.57435
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 23",
+        "from": [
+          5.825,
+          25.78,
+          7.62
+        ],
+        "to": [
+          7.785800000000001,
+          26.02,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.30374,
+              12.16,
+              3.43904
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.30374,
+              12.16,
+              3.43904
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 23",
+        "from": [
+          7.785800000000001,
+          25.78,
+          7.85
+        ],
+        "to": [
+          8.405000000000001,
+          26.02,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.30374,
+              16,
+              3.43904
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.30374,
+              16,
+              3.43904
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 24",
+        "from": [
+          5.771,
+          26.02,
+          7.62
+        ],
+        "to": [
+          7.72268,
+          26.26,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.16843,
+              12.16,
+              3.30374
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.16843,
+              12.16,
+              3.30374
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 24",
+        "from": [
+          7.72268,
+          26.02,
+          7.85
+        ],
+        "to": [
+          8.339,
+          26.26,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.16843,
+              16,
+              3.30374
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.16843,
+              16,
+              3.30374
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 25",
+        "from": [
+          5.7170000000000005,
+          26.26,
+          7.62
+        ],
+        "to": [
+          7.65956,
+          26.5,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.03312,
+              12.16,
+              3.16843
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              3.03312,
+              12.16,
+              3.16843
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 25",
+        "from": [
+          7.65956,
+          26.26,
+          7.85
+        ],
+        "to": [
+          8.273,
+          26.5,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.03312,
+              16,
+              3.16843
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              3.03312,
+              16,
+              3.16843
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 26",
+        "from": [
+          5.6537500000000005,
+          26.5,
+          7.62
+        ],
+        "to": [
+          7.580350000000001,
+          26.775,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.87808,
+              12.16,
+              3.03312
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.87808,
+              12.16,
+              3.03312
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 26",
+        "from": [
+          7.580350000000001,
+          26.5,
+          7.85
+        ],
+        "to": [
+          8.18875,
+          26.775,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.87808,
+              16,
+              3.03312
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.87808,
+              16,
+              3.03312
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 27",
+        "from": [
+          5.581250000000001,
+          26.775,
+          7.62
+        ],
+        "to": [
+          7.48505,
+          27.05,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.72304,
+              12.16,
+              2.87808
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.72304,
+              12.16,
+              2.87808
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 27",
+        "from": [
+          7.48505,
+          26.775,
+          7.85
+        ],
+        "to": [
+          8.08625,
+          27.05,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.72304,
+              16,
+              2.87808
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.72304,
+              16,
+              2.87808
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 28",
+        "from": [
+          5.50875,
+          27.05,
+          7.62
+        ],
+        "to": [
+          7.38975,
+          27.325000000000003,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.56801,
+              12.16,
+              2.72304
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.56801,
+              12.16,
+              2.72304
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 28",
+        "from": [
+          7.38975,
+          27.05,
+          7.85
+        ],
+        "to": [
+          7.983750000000001,
+          27.325000000000003,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.56801,
+              16,
+              2.72304
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.56801,
+              16,
+              2.72304
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 29",
+        "from": [
+          5.43625,
+          27.325000000000003,
+          7.62
+        ],
+        "to": [
+          7.294449999999999,
+          27.6,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.41297,
+              12.16,
+              2.56801
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.41297,
+              12.16,
+              2.56801
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 29",
+        "from": [
+          7.294449999999999,
+          27.325000000000003,
+          7.85
+        ],
+        "to": [
+          7.88125,
+          27.6,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.41297,
+              16,
+              2.56801
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.41297,
+              16,
+              2.56801
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 30",
+        "from": [
+          5.3637500000000005,
+          27.6,
+          7.62
+        ],
+        "to": [
+          7.1944,
+          27.85,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.27202,
+              12.16,
+              2.41297
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.27202,
+              12.16,
+              2.41297
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 30",
+        "from": [
+          7.1944,
+          27.6,
+          7.85
+        ],
+        "to": [
+          7.7725,
+          27.85,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.27202,
+              16,
+              2.41297
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.27202,
+              16,
+              2.41297
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 31",
+        "from": [
+          5.291250000000001,
+          27.85,
+          7.62
+        ],
+        "to": [
+          7.0896,
+          28.1,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.13108,
+              12.16,
+              2.27202
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              2.13108,
+              12.16,
+              2.27202
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 31",
+        "from": [
+          7.0896,
+          27.85,
+          7.85
+        ],
+        "to": [
+          7.6575,
+          28.1,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.13108,
+              16,
+              2.27202
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              2.13108,
+              16,
+              2.27202
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 32",
+        "from": [
+          5.21875,
+          28.1,
+          7.62
+        ],
+        "to": [
+          6.9848,
+          28.35,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.99013,
+              12.16,
+              2.13108
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.99013,
+              12.16,
+              2.13108
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 32",
+        "from": [
+          6.9848,
+          28.1,
+          7.85
+        ],
+        "to": [
+          7.5425,
+          28.35,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.99013,
+              16,
+              2.13108
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.99013,
+              16,
+              2.13108
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 33",
+        "from": [
+          5.14625,
+          28.35,
+          7.62
+        ],
+        "to": [
+          6.88,
+          28.6,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.84919,
+              12.16,
+              1.99013
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.84919,
+              12.16,
+              1.99013
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 33",
+        "from": [
+          6.88,
+          28.35,
+          7.85
+        ],
+        "to": [
+          7.4275,
+          28.6,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.84919,
+              16,
+              1.99013
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.84919,
+              16,
+              1.99013
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 34",
+        "from": [
+          5.07625,
+          28.6,
+          7.62
+        ],
+        "to": [
+          6.771050000000001,
+          28.8125,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.72939,
+              12.16,
+              1.84919
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.72939,
+              12.16,
+              1.84919
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 34",
+        "from": [
+          6.771050000000001,
+          28.6,
+          7.85
+        ],
+        "to": [
+          7.30625,
+          28.8125,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.72939,
+              16,
+              1.84919
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.72939,
+              16,
+              1.84919
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 35",
+        "from": [
+          5.00875,
+          28.8125,
+          7.62
+        ],
+        "to": [
+          6.65795,
+          29.025,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.60958,
+              12.16,
+              1.72939
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.60958,
+              12.16,
+              1.72939
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 35",
+        "from": [
+          6.65795,
+          28.8125,
+          7.85
+        ],
+        "to": [
+          7.17875,
+          29.025,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.60958,
+              16,
+              1.72939
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.60958,
+              16,
+              1.72939
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 36",
+        "from": [
+          4.94125,
+          29.025,
+          7.62
+        ],
+        "to": [
+          6.54485,
+          29.2375,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.48978,
+              12.16,
+              1.60958
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.48978,
+              12.16,
+              1.60958
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 36",
+        "from": [
+          6.54485,
+          29.025,
+          7.85
+        ],
+        "to": [
+          7.0512500000000005,
+          29.2375,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.48978,
+              16,
+              1.60958
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.48978,
+              16,
+              1.60958
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 37",
+        "from": [
+          4.87375,
+          29.2375,
+          7.62
+        ],
+        "to": [
+          6.43175,
+          29.45,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.36998,
+              12.16,
+              1.48978
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.36998,
+              12.16,
+              1.48978
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 37",
+        "from": [
+          6.43175,
+          29.2375,
+          7.85
+        ],
+        "to": [
+          6.92375,
+          29.45,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.36998,
+              16,
+              1.48978
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.36998,
+              16,
+              1.48978
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 38",
+        "from": [
+          4.805,
+          29.45,
+          7.62
+        ],
+        "to": [
+          6.2984,
+          29.683333333333334,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.23843,
+              12.16,
+              1.36998
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.23843,
+              12.16,
+              1.36998
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 38",
+        "from": [
+          6.2984,
+          29.45,
+          7.85
+        ],
+        "to": [
+          6.7700000000000005,
+          29.683333333333334,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.23843,
+              16,
+              1.36998
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.23843,
+              16,
+              1.36998
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 39",
+        "from": [
+          4.734999999999999,
+          29.683333333333334,
+          7.62
+        ],
+        "to": [
+          6.1448,
+          29.916666666666664,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.10688,
+              12.16,
+              1.23843
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              1.10688,
+              12.16,
+              1.23843
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 39",
+        "from": [
+          6.1448,
+          29.683333333333334,
+          7.85
+        ],
+        "to": [
+          6.59,
+          29.916666666666664,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.10688,
+              16,
+              1.23843
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              1.10688,
+              16,
+              1.23843
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 40",
+        "from": [
+          4.665,
+          29.916666666666664,
+          7.62
+        ],
+        "to": [
+          5.9912,
+          30.15,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.97533,
+              12.16,
+              1.10688
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.97533,
+              12.16,
+              1.10688
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 40",
+        "from": [
+          5.9912,
+          29.916666666666664,
+          7.85
+        ],
+        "to": [
+          6.41,
+          30.15,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.97533,
+              16,
+              1.10688
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.97533,
+              16,
+              1.10688
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 41",
+        "from": [
+          4.6033333333333335,
+          30.15,
+          7.62
+        ],
+        "to": [
+          5.840866666666667,
+          30.349999999999998,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.86258,
+              12.16,
+              0.97533
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.86258,
+              12.16,
+              0.97533
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 41",
+        "from": [
+          5.840866666666667,
+          30.15,
+          7.85
+        ],
+        "to": [
+          6.231666666666667,
+          30.349999999999998,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.86258,
+              16,
+              0.97533
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.86258,
+              16,
+              0.97533
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 42",
+        "from": [
+          4.55,
+          30.349999999999998,
+          7.62
+        ],
+        "to": [
+          5.6937999999999995,
+          30.55,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.74982,
+              12.16,
+              0.86258
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.74982,
+              12.16,
+              0.86258
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 42",
+        "from": [
+          5.6937999999999995,
+          30.349999999999998,
+          7.85
+        ],
+        "to": [
+          6.055,
+          30.55,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.74982,
+              16,
+              0.86258
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.74982,
+              16,
+              0.86258
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 43",
+        "from": [
+          4.496666666666666,
+          30.55,
+          7.62
+        ],
+        "to": [
+          5.546733333333334,
+          30.75,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.63707,
+              12.16,
+              0.74982
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.63707,
+              12.16,
+              0.74982
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 43",
+        "from": [
+          5.546733333333334,
+          30.55,
+          7.85
+        ],
+        "to": [
+          5.878333333333334,
+          30.75,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.63707,
+              16,
+              0.74982
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.63707,
+              16,
+              0.74982
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 44",
+        "from": [
+          4.4425,
+          30.75,
+          7.62
+        ],
+        "to": [
+          5.3678,
+          30.985,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.50458,
+              12.16,
+              0.63707
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.50458,
+              12.16,
+              0.63707
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 44",
+        "from": [
+          5.3678,
+          30.75,
+          7.85
+        ],
+        "to": [
+          5.66,
+          30.985,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.50458,
+              16,
+              0.63707
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.50458,
+              16,
+              0.63707
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 45",
+        "from": [
+          4.3875,
+          30.985,
+          7.62
+        ],
+        "to": [
+          5.157,
+          31.22,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.37209,
+              12.16,
+              0.50458
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.37209,
+              12.16,
+              0.50458
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 45",
+        "from": [
+          5.157,
+          30.985,
+          7.85
+        ],
+        "to": [
+          5.3999999999999995,
+          31.22,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.37209,
+              16,
+              0.50458
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.37209,
+              16,
+              0.50458
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 46",
+        "from": [
+          4.3475,
+          31.22,
+          7.62
+        ],
+        "to": [
+          4.9574,
+          31.41,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.26498,
+              12.16,
+              0.37209
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.26498,
+              12.16,
+              0.37209
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 46",
+        "from": [
+          4.9574,
+          31.22,
+          7.85
+        ],
+        "to": [
+          5.1499999999999995,
+          31.41,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.26498,
+              16,
+              0.37209
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.26498,
+              16,
+              0.37209
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 47",
+        "from": [
+          4.3225,
+          31.41,
+          7.62
+        ],
+        "to": [
+          4.769,
+          31.6,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.15786,
+              12.16,
+              0.26498
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.15786,
+              12.16,
+              0.26498
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 47",
+        "from": [
+          4.769,
+          31.41,
+          7.85
+        ],
+        "to": [
+          4.91,
+          31.6,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.15786,
+              16,
+              0.26498
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.15786,
+              16,
+              0.26498
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Steel 48",
+        "from": [
+          4.305,
+          31.6,
+          7.62
+        ],
+        "to": [
+          4.502599999999999,
+          31.88,
+          8.38
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.0,
+              12.16,
+              0.15786
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0.0,
+              12.16,
+              0.15786
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "name": "Cutting bevel 48",
+        "from": [
+          4.502599999999999,
+          31.6,
+          7.85
+        ],
+        "to": [
+          4.5649999999999995,
+          31.88,
+          8.15
+        ],
+        "faces": {
+          "up": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "down": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "north": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.0,
+              16,
+              0.15786
+            ]
+          },
+          "south": {
+            "texture": "#blade",
+            "uv": [
+              12.16,
+              0.0,
+              16,
+              0.15786
+            ]
+          },
+          "west": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          },
+          "east": {
+            "texture": "#blade",
+            "uv": [
+              0,
+              0,
+              16,
+              16
+            ]
+          }
+        }
+      }
+    ],
+    "display": {
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          78
+        ],
+        "translation": [
+          0,
+          3,
+          0
+        ],
+        "scale": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          -45
+        ],
+        "translation": [
+          -0.65,
+          -0.65,
+          0
+        ],
+        "scale": [
+          0.46,
+          0.46,
+          0.46
+        ]
+      },
+      "head": {
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "translation": [
+          0,
+          10,
+          0
+        ],
+        "scale": [
+          0.65,
+          0.65,
+          0.65
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          -32,
+          90,
+          -10
+        ],
+        "scale": [
+          0.78,
+          0.78,
+          0.78
+        ],
+        "translation": [
+          0.0,
+          6.8399,
+          -6.15868
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          90,
+          35
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "translation": [
+          -0.0,
+          9.66599,
+          6.7682
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          -32,
+          -90,
+          10
+        ],
+        "scale": [
+          0.78,
+          0.78,
+          0.78
+        ],
+        "translation": [
+          -0.0,
+          6.8399,
+          -6.15868
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          0,
+          -90,
+          -35
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "translation": [
+          0.0,
+          9.66599,
+          6.7682
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "chinese_folklore:item/xiuchun_saber"
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "chinese_folklore:block/grave_paper_effigy_plundered",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "chinese_folklore:block/grave_paper_effigy_plundered",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "chinese_folklore:block/grave_paper_effigy_plundered",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "chinese_folklore:block/grave_paper_effigy_plundered",
+      "y": 270
+    }
+  }
+}

@@ -124,12 +124,17 @@ public class FieldToolTests {
         var p=wielder(h);var spirit=mob(h,Fuzhou.QING.get(),p,0,0,2);p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100),spirit);p.removeEffect(MobEffects.WEAKNESS);p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,600));p.setShiftKeyDown(true);
         h.assertFalse(useWhisk(h.getLevel(),p,MAIN_HAND),"stale provenance");h.assertTrue(p.hasEffect(MobEffects.WEAKNESS),"new potion cleared");h.succeed();
     }
-    @GameTest(template="empty") public static void compassRadiusAndNearest(GameTestHelper h) {
-        var p=navigator(h,1);var w=h.getLevel();var far=mob(h,Fuzhou.QING.get(),p,0,0,32);
-        var boundary=Wayfinding.evil(w,p);h.assertTrue(boundary.kind()==1 && boundary.bearing()==4,"32-block boundary: "+boundary+" distance="+p.distanceToSqr(far)+" chunkLoaded="+(w.getChunkSource().getChunkNow(far.chunkPosition().x,far.chunkPosition().z)!=null));
-        far.setPos(p.position().add(0,0,32.01));h.assertFalse(Wayfinding.evil(w,p).found(),"outside radius");
-        var cow=mob(h,EntityType.COW,p,0,0,1);var a=mob(h,Fuzhou.QING.get(),p,5,0,0);
-        var b=mob(h,Fuzhou.QING.get(),p,-8,0,0);h.assertTrue(Wayfinding.evil(w,p).bearing()==2 && cow.getHealth()==cow.getMaxHealth() && a.getHealth()==a.getMaxHealth() && b.getHealth()==b.getMaxHealth(),"nearest spirit selection");h.succeed();
+    @GameTest(template="empty",timeoutTicks=100) public static void compassRadiusAndNearest(GameTestHelper h) {
+        var p=navigator(h,1);var w=h.getLevel();var far=mob(h,Fuzhou.QING.get(),p,0,0,32);far.setNoGravity(true);
+        System.out.println("FOLKLORE_COMPASS_BOUNDARY_SETUP entityVisible="+(w.getEntity(far.getUUID())==far));
+        // Chunk data can be present before its entities become queryable. Wait for that test precondition.
+        h.startSequence().thenWaitUntil(()->h.assertTrue(w.getEntity(far.getUUID())==far,"boundary entity not tracked yet"))
+                .thenExecute(()->{
+                    var boundary=Wayfinding.evil(w,p);h.assertTrue(boundary.kind()==1 && boundary.bearing()==4,"32-block boundary: "+boundary+" distance="+p.distanceToSqr(far));
+                    far.setPos(p.position().add(0,0,32.01));h.assertFalse(Wayfinding.evil(w,p).found(),"outside radius");
+                    var cow=mob(h,EntityType.COW,p,0,0,1);var a=mob(h,Fuzhou.QING.get(),p,5,0,0);
+                    var b=mob(h,Fuzhou.QING.get(),p,-8,0,0);h.assertTrue(Wayfinding.evil(w,p).bearing()==2 && cow.getHealth()==cow.getMaxHealth() && a.getHealth()==a.getMaxHealth() && b.getHealth()==b.getMaxHealth(),"nearest spirit selection");
+                }).thenSucceed();
     }
     @GameTest(template="empty") public static void compassUsesThreeDimensionalRadius(GameTestHelper h) {
         var p=navigator(h,2);var m=mob(h,Fuzhou.QING.get(),p,24,24,0);

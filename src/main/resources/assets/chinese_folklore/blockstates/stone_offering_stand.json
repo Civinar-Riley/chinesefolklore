@@ -1,7 +1,13 @@
 {
   "variants": {
-    "": {
+    "result=0": {
       "model": "chinese_folklore:block/stone_offering_stand"
+    },
+    "result=1": {
+      "model": "chinese_folklore:block/stone_offering_stand_1"
+    },
+    "result=2": {
+      "model": "chinese_folklore:block/stone_offering_stand_2"
     }
   }
 }

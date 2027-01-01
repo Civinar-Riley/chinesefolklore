@@ -88,6 +88,10 @@ def shell(index,head,opened):
         for a in (5.3,9.8):
             side(m-.36,5.32,a,m,6.82,a+1,band);side(m-.81,5.7,a+.2,m-.36,6.36,a+.8,'gold')
         side(m-.85,5.45,5.54,m-.51,5.93,10.56,'gold')
+    # Keep the lower cord bindings on the shell; only the lid's short returns move.
+    if index==3:
+        for a in (1.15,13.85):
+            for x in (m-.84,16.5-m):parts.append(box(x,3.35,a,x+.34,10,a+.75,'cord'))
     if opened:return parts
     # A thick lip, three receding courses, and an inlaid central field.
     for y,Y,inset,t in [(10,10.52,-.66,'rim'),(10.52,11,-.7,band),(11,12.52,-.45,'body'),
@@ -100,7 +104,7 @@ def shell(index,head,opened):
             parts.append(box(m-.54,13.72,a,16.54-m,14.32,a+.75,'cord'))
             for x in (m+1.38,14.62-m):
                 parts.append(box(x-.57,14.32,a-.1,x+.57,14.47,a+.85,'gold'))
-            for x in (m-.84,16.5-m):parts.append(box(x,3.35,a,x+.34,14.2,a+.75,'cord'))
+            for x in (m-.84,16.5-m):parts.append(box(x,10,a,x+.34,14.2,a+.75,'cord'))
     return parts
 
 
@@ -109,6 +113,9 @@ def coffin(index,name):
     tex.update(body=tex[MATS[index]],panel=B+f'coffin_panel_{index}',lid=B+f'coffin_lid_{index}',shou=B+'coffin_shou')
     whole=[]
     for head in (True,False):
+        closed=shell(index,head,False)
+        opened=shell(index,head,True)
+        block(f'{name}_lid_'+('head' if head else 'foot'),closed[len(opened):],tex,'body',cutout=True)
         for opened in (True,False):
             pieces=shell(index,head,opened)
             part=('head' if head else 'foot')+('_open' if opened else '')

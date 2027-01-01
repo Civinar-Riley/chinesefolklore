@@ -1,0 +1,17 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "chinese_folklore:font/entrance_pixel.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "义庄道观土地庙\u0000"
+      ]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:uniform"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "chinese_folklore:gravestone"
+    },
+    "title": {
+      "translate": "advancements.chinese_folklore.grave_investigator.title"
+    },
+    "description": {
+      "translate": "advancements.chinese_folklore.grave_investigator.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

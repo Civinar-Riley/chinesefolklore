@@ -85,16 +85,25 @@ public final class QingZombie extends Monster implements GeoEntity {
     private static final class Hopping extends MoveControl {
         Hopping(QingZombie mob) { super(mob); }
         @Override public void tick() {
-            if (mob.hasEffect(Sealing.SEALED)) { operation = Operation.WAIT; return; }
-            if (mob.isInWater()) { super.tick(); return; }
-            mob.setZza(0);
-            if (!hasWanted() || !mob.onGround()) return;
+            if (mob.hasEffect(Sealing.SEALED)) {
+                operation = Operation.WAIT; mob.setSpeed(0); mob.setXxa(0); mob.setZza(0); return;
+            }
+            if (mob.isInWater() || mob.isInLava()) { super.tick(); return; }
+            boolean wanted = hasWanted();
+            // Consume each navigation command even in the air, so stopping a path
+            // cannot leave an old command queued for the next landing.
             operation = Operation.WAIT;
+            float speed = wanted ? (float)(mob.getAttributeValue(Attributes.MOVEMENT_SPEED)*speedModifier) : 0;
+            // Navigation uses this speed for stuck and node-timeout detection.
+            mob.setSpeed(speed);
+            mob.setXxa(0);
+            mob.setZza(0);
+            if (!wanted || !mob.onGround() || speed <= MIN_SPEED) return;
             double x = wantedX - mob.getX(), z = wantedZ - mob.getZ(), distance = Math.hypot(x,z);
             if (distance < .08) return;
             mob.setYRot(rotlerp(mob.getYRot(), (float)Math.toDegrees(Mth.atan2(z,x))-90, 90));
-            double speed = Math.min(distance*.19, mob.getAttributeValue(Attributes.MOVEMENT_SPEED)*speedModifier*1.12);
-            mob.setDeltaMovement(x/distance*speed, wantedY-mob.getY() > .6 ? .42 : .33, z/distance*speed);
+            double launch = Math.min(distance*.19, speed*1.12);
+            mob.setDeltaMovement(x/distance*launch, wantedY-mob.getY() > .6 ? .42 : .33, z/distance*launch);
             mob.hasImpulse = true;
         }
     }

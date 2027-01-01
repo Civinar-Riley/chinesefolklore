@@ -35,7 +35,7 @@ public final class CoffinBlock extends Block implements EntityBlock {
     static final DeferredBlock<CoffinBlock> WARD=block("warded_coffin",()->new CoffinBlock(0));
     static final DeferredBlock<CoffinBlock> ROYAL=BLOCKS.register("chained_coffin",()->new CoffinBlock(-1));
     static final Supplier<BlockEntityType<Coffin>> TYPE=ENTITIES.register("coffin",()->BlockEntityType.Builder.of(
-            Coffin::new,WOOD.get(),BLACK.get(),RED.get(),WARD.get()).build(null));
+            Coffin::new,WOOD.get(),BLACK.get(),RED.get(),WARD.get(),ROYAL.get()).build(null));
     static void register() { Coffin.register(); }
     final int days;
     CoffinBlock(int days) {
@@ -75,16 +75,18 @@ public final class CoffinBlock extends Block implements EntityBlock {
     @Override public void setPlacedBy(Level w,BlockPos pos,BlockState s,LivingEntity who,ItemStack stack) {
         w.setBlock(pos.relative(axis(s)),s.setValue(HEAD,true),UPDATE_ALL);
     }
-    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState s) { return days<0 || s.getValue(HEAD)?null:new Coffin(pos,s); }
+    @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState s) { return s.getValue(HEAD)?null:new Coffin(pos,s); }
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level w,BlockState s,BlockEntityType<T> type) {
-        if (w.isClientSide || s.getValue(HEAD) || type!=TYPE.get()) return null;
+        if (s.getValue(HEAD) || type!=TYPE.get()) return null;
+        if (w.isClientSide) return (level,pos,state,entity)->((Coffin)entity).animateLid();
+        if (days<0) return null;
         return (level,pos,state,entity)->((Coffin)entity).checkDeadline((ServerLevel)level);
     }
     @Override protected void onRemove(BlockState s,Level w,BlockPos pos,BlockState next,boolean moving) {
         if (next.is(this) && s.getValue(HEAD)==next.getValue(HEAD) && axis(s)==axis(next)) return;
         if (w instanceof ServerLevel world) {
             if (days<0 && !s.getValue(HEAD)) KingTrials.get(world).removeSite(world,pos);
-            if (!s.getValue(HEAD) && w.getBlockEntity(pos) instanceof Coffin c) c.broken(world);
+            if (days>=0 && !s.getValue(HEAD) && w.getBlockEntity(pos) instanceof Coffin c) c.broken(world);
             var other=pos.relative(s.getValue(HEAD)?axis(s).getOpposite():axis(s));
             if (pair(s,w.getBlockState(other))) w.removeBlock(other,false);
         }
@@ -116,7 +118,7 @@ public final class CoffinBlock extends Block implements EntityBlock {
         return ItemInteractionResult.sidedSuccess(w.isClientSide);
     }
     @Override public boolean isBed(BlockState s,BlockGetter w,BlockPos pos,LivingEntity sleeper) {
-        return !s.getValue(UP) && s.getValue(HEAD) && w.getBlockEntity(foot(s,pos)) instanceof Coffin c && c.empty();
+        return days>=0 && !s.getValue(UP) && s.getValue(HEAD) && w.getBlockEntity(foot(s,pos)) instanceof Coffin c && c.empty();
     }
     @Override public void setBedOccupied(BlockState s,Level w,BlockPos pos,LivingEntity sleeper,boolean occupied) {
         if (w.getBlockEntity(foot(s,pos)) instanceof Coffin c) c.sleeper=occupied?sleeper:null;

@@ -21,20 +21,24 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid=ID,value=Dist.CLIENT)
 public final class WallDecorClient implements BlockEntityRenderer<Writing> {
-    private record Layout(String text,int width,float scale) {}
+    private record Layout(String text,Component display,int width,float scale) {}
     private final Map<Writing,Layout> cache=new WeakHashMap<>();
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event) {event.registerBlockEntityRenderer(TYPE.get(),ctx->new WallDecorClient());}
     @SubscribeEvent public static void screens(RegisterMenuScreensEvent event) {event.register(MENU.get(),PlaqueScreen::new);}
     static int ink(boolean gold) {return gold?0xff87501c:0xff241b15;}
+    static Component plaqueText(String text) {
+        return Component.literal(text).withStyle(style->style.withFont(id("entrance_pixel")));
+    }
     @Override public int getViewDistance() {return 32;}
     @Override public void render(Writing writing,float tick,PoseStack pose,MultiBufferSource buffers,int light,int overlay) {
         var font=Minecraft.getInstance().font;var layout=cache.get(writing);
         if(layout==null || !layout.text.equals(writing.text)) {
-            int width=font.width(writing.text);layout=new Layout(writing.text,width,Math.min(.035f,.70f/Math.max(1,width)));cache.put(writing,layout);
+            var display=plaqueText(writing.text);int width=font.width(display);
+            layout=new Layout(writing.text,display,width,Math.min(.035f,.70f/Math.max(1,width)));cache.put(writing,layout);
         }
         pose.pushPose();pose.translate(.5,.5,.5);pose.mulPose(Axis.YP.rotationDegrees(-writing.getBlockState().getValue(FACE).toYRot()));
         pose.translate(0,0,-.401);pose.scale(layout.scale,-layout.scale,layout.scale);
-        font.drawInBatch(layout.text,-layout.width/2f,-font.lineHeight/2f,ink(writing.gold),false,pose.last().pose(),buffers,Font.DisplayMode.NORMAL,0,light);
+        font.drawInBatch(layout.display,-layout.width/2f,-font.lineHeight/2f,ink(writing.gold),false,pose.last().pose(),buffers,Font.DisplayMode.NORMAL,0,light);
         pose.popPose();
     }
     static final class PlaqueScreen extends AbstractContainerScreen<Editor> {
@@ -56,8 +60,8 @@ public final class WallDecorClient implements BlockEntityRenderer<Writing> {
             int x=leftPos,y=topPos;g.fill(x-2,y-2,x+imageWidth+2,y+imageHeight+2,0xff5d3c2c);g.fill(x,y,x+imageWidth,y+imageHeight,0xffeee5d1);
             g.fill(x+8,y+8,x+imageWidth-8,y+10,0xffaa8043);g.fill(x+8,y+imageHeight-11,x+imageWidth-8,y+imageHeight-9,0xffaa8043);
             g.fill(x+178,y+119,x+312,y+166,0xff4d3023);g.fill(x+183,y+124,x+307,y+161,0xffd7b982);
-            String value=input==null?menu.initialText:input.getValue();int width=font.width(value);float scale=Math.min(1.9f,114f/Math.max(1,width));
-            g.pose().pushPose();g.pose().translate(x+245,y+142,0);g.pose().scale(scale,scale,1);g.drawString(font,value,-width/2,-font.lineHeight/2,ink(gold),false);g.pose().popPose();
+            String value=input==null?menu.initialText:input.getValue();var display=plaqueText(value);int width=font.width(display);float scale=Math.min(1.9f,114f/Math.max(1,width));
+            g.pose().pushPose();g.pose().translate(x+245,y+142,0);g.pose().scale(scale,scale,1);g.drawString(font,display,-width/2,-font.lineHeight/2,ink(gold),false);g.pose().popPose();
         }
         @Override protected void renderLabels(GuiGraphics g,int mx,int my) {
             g.drawCenteredString(font,title,imageWidth/2,17,0xff4c3524);

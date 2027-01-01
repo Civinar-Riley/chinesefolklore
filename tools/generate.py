@@ -242,11 +242,8 @@ for n,zh in [('peach_boat','桃木船'),('peach_chest_boat','桃木运输船')]:
     item(n,zh);tags['item','chest_boats' if 'chest' in n else 'boats'].append(mid(n))
 shaped('peach_boat',1,'a a/aaa',plank);mix('peach_chest_boat',1,'peach_boat','minecraft:chest')
 n='peach_lantern'; block(n,'桃木灯笼',tool='axe'); mix(n,2,*[plank]*4,'minecraft:lantern')
-for on in [False,True]:
-    pieces=[box((4,4,4,12,13,12),'paper'),box((3,3,3,13,4,13)),box((3,13,3,13,14,13)),
-            box((7,14,7,9,16,9)),box((7,0,7,9,3,9),'tassel')]
-    for x,z in product([3.5,11.5],repeat=2):pieces.append(box((x,4,z,x+1,13,z+1)))
-    solid(n if on else n+'_off',B+'peach_timber',pieces,False,paper=B+('paper_lit' if on else 'paper_off'),tassel=B+'lacquer')
+import peach_lantern
+peach_lantern.generate(A)
 solid(n+'_mount',B+'peach_timber',[box((7,14,0,9,16,7)),box((6,11,0,10,14,1))])
 # household_lights.models() writes the shared lantern blockstates.
 
@@ -433,20 +430,8 @@ mix('red_cord',4,'minecraft:string','minecraft:red_dye');mix('peach_nail',4,'pea
 shaped('escort_bell',1,' r /ccc/cgc','red_cord','minecraft:copper_ingot','minecraft:gold_nugget')
 tags['entity_type',mid('escortable')]=['#'+mid('zombie_like')]
 tags['entity_type',mid('coffinable')]=['#'+mid('zombie_like')]
-for suffix in ['','_blessed']:
-    key='escort_bell'+suffix
-    pieces=[box(q,mat) for q,mat in [([7,11,7,9,16,9],'wood'),([6,13,6,10,14,10],'rim'),
-            ([5,9,5,11,11,11],'body'),([4,4,4,12,9,12],'body'),([3,2,3,13,4,13],'rim'),
-            ([4,1,4,12,2,12],'wood'),([7,0,7,9,1,9],'rim'),([3.8,7,3.8,12.2,8,12.2],'rim')]]
-    if suffix:
-        pieces.extend([box([5.5,11,5.5,10.5,12,10.5],'red'),box([10,9,6,14,11,8],'red'),
-                       box([13,5,6,14,10,8],'red'),box([6.5,4.1,3.55,9.5,8.8,3.8],'rim'),box([7.5,5,3.4,8.5,8,3.55],'red')])
-    base=dict(parent='minecraft:block/block',textures=dict(particle=B+'bell_bronze',body=B+'bell_bronze',rim=B+'bell_gilt',wood=B+'altar_wood',red=B+'altar_red'),elements=pieces,
-        display={k:dict(rotation=[0,0,180],translation=[0,1,0],scale=[.72]*3) for k in ['firstperson_righthand','firstperson_lefthand','thirdperson_righthand','thirdperson_lefthand']})
-    base['display']['fixed']=dict(scale=[1.15]*3)
-    obj=dict(loader='neoforge:separate_transforms',base=base,perspectives=dict(gui={'parent':'minecraft:item/generated','textures':{'layer0':I+key}}))
-    if not suffix: obj['overrides']=[dict(predicate={mid('blessed'):1},model=I+'escort_bell_blessed')]
-    write(A/'models/item'/key,obj)
+import escort_bell
+escort_bell.models()
 import brocade, carved_furniture
 brocade.altar_silk()
 for wood,cnwood in [('peach','桃木'),('dark_oak','深色橡木')]:
@@ -584,6 +569,8 @@ long_tables.generate()
 
 import wall_decor
 wall_decor.generate()
+import entrance_plaques
+entrance_plaques.generate()
 
 import courtyard
 courtyard.generate()

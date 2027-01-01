@@ -3,7 +3,7 @@
   "fallback": "minecraft:empty",
   "elements": [
     {
-      "weight": 9,
+      "weight": 18,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/3",
@@ -12,7 +12,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/3_coffin",
@@ -21,7 +21,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/3_barrel",
@@ -30,7 +30,7 @@
       }
     },
     {
-      "weight": 1,
+      "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/3_coffin_barrel",
@@ -39,7 +39,7 @@
       }
     },
     {
-      "weight": 9,
+      "weight": 18,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/4",
@@ -48,7 +48,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/4_coffin",
@@ -57,7 +57,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/4_barrel",
@@ -66,7 +66,7 @@
       }
     },
     {
-      "weight": 1,
+      "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/4_coffin_barrel",
@@ -75,7 +75,7 @@
       }
     },
     {
-      "weight": 9,
+      "weight": 18,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/5",
@@ -84,7 +84,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/5_coffin",
@@ -93,7 +93,7 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 6,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/5_barrel",
@@ -102,10 +102,118 @@
       }
     },
     {
-      "weight": 1,
+      "weight": 2,
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "chinese_folklore:small_cemetery/5_coffin_barrel",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/3_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/3_coffin_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/3_barrel_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/3_coffin_barrel_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/4_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/4_coffin_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/4_barrel_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/4_coffin_barrel_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 9,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/5_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/5_coffin_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/5_barrel_crypt",
+        "projection": "rigid",
+        "processors": "minecraft:empty"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "chinese_folklore:small_cemetery/5_coffin_barrel_crypt",
         "projection": "rigid",
         "processors": "minecraft:empty"
       }

@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "chinese_folklore:soul_guiding_lamp"
+    },
+    "title": {
+      "translate": "advancements.chinese_folklore.grave_resolver.title"
+    },
+    "description": {
+      "translate": "advancements.chinese_folklore.grave_resolver.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "chinese_folklore:grave_investigator"
+}

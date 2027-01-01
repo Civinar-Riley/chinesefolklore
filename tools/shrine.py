@@ -61,6 +61,7 @@ def structure():
         put(x,2,7,V+'azalea_leaves',persistent=True)
     put(5,2,3,'earth_god_tablet',facing='south')
     put(5,1,4,'round_bronze_ding',dict(id=M+'incense',Version=1,Ash=1,Count=0),ash_layer=True,facing='south')
+    court.entrance_plaque(5,5,6,'土地庙')
     court.save('wayside', 'earth_shrine', 10)
     name = 'earth_shrine'
     entry = dict(element_type=V+'single_pool_element',location=M+name+'/wayside',projection='rigid',processors=V+'empty')

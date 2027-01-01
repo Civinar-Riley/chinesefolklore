@@ -1,4 +1,4 @@
-"""A vermilion temple, two resident priests and the art for the travel charm."""
+"""A vermilion temple, four resident priests and the art for the travel charm."""
 from PIL import Image, ImageDraw
 from mortuary import A, D, M, V, Court, read, write, box
 from parts import connect_structure
@@ -73,6 +73,7 @@ def temple():
     hall(5,17,3,2,6)
     hall(25,17,3,2,6)
     hall(15,30,4,1,7,True)
+    c.entrance_plaque(15,6,33,'道观')
     # Altar, a tiled sun and moon panel, and two wings for visitors.
     for dx in (-1,0,1):
         put(15+dx,2,6,'peach_altar',part=1-dx,facing='south')
@@ -121,7 +122,8 @@ def temple():
     def priest(x,z,role):
         return dict(blockPos=[x,2,z],pos=[x+.5,2.,z+.5],nbt=dict(id=M+role+'_taoist',TempleResident=1,PersistenceRequired=1))
     connect_structure(c.blocks)
-    c.save('courtyard','taoist_temple',entities=[priest(18,8,'elder'),priest(14,19,'young')])
+    c.save('courtyard','taoist_temple',entities=[priest(18,8,'elder'),priest(14,19,'young'),
+                                                priest(6,21,'young'),priest(24,21,'young')])
     name='taoist_temple'
     entry=dict(element_type=V+'single_pool_element',location=M+name+'/courtyard',projection='rigid',processors=V+'empty')
     write(D/f'worldgen/template_pool/{name}.json',dict(name=M+name,fallback=V+'empty',elements=[dict(weight=1,element=entry)]))
@@ -288,10 +290,19 @@ def guide():
         lang=read(path)
         for k,v in names.items(): lang[k.replace('.','.chinese_folklore.',1)]=v[i]
         for k,v in ui.items(): lang['taoist.chinese_folklore.'+k]=v[i]
+        for k,v in {
+            'chinese_folklore.configuration.playersCanAttackTaoists':('允许玩家攻击道士','Players can attack Taoists'),
+            'chinese_folklore.configuration.playersCanAttackTaoists.tooltip':('允许玩家、玩家发射的弹射物和驯养动物伤害青年道士与老道士。道士受击后会反击。','Allow players, their projectiles and owned animals to damage young and elder Taoists. Taoists retaliate when attacked.'),
+            'advancement.chinese_folklore.taoist_friend':('道门结缘','A Friend of the Temple'),
+            'advancement.chinese_folklore.taoist_friend_desc':('首次向青年道士成功购买货物','Buy goods from a young Taoist for the first time'),
+        }.items(): lang[k]=v[i]
         write(path,lang)
         pages=[dict(type='patchouli:text',text=[
-            '认准朱漆立柱和院里的桃树。青年道士收一颗绿宝石，给四枚铜钱。默认每人每天能换四次，换道观也共用当天的余量。买香、符纸和灵墨时先扣腰间钱袋，再扣背包。$(br2)空手右键蒲团可坐下，潜行起身。',
-            'Look for red columns and peach trees. A young Taoist exchanges one emerald for four coins, up to four times per day across all temples. The shop spends belt coins first. Use a cushion empty-handed to sit. Sneak to rise.'][i]),
+            '认准朱漆立柱和院里的桃树。新道观常驻一位老道士和三位青年道士。青年道士收一颗绿宝石，给四枚铜钱。默认每人每天能换四次，换道观也共用当天的余量。买香、符纸和灵墨时先扣腰间钱袋，再扣背包。$(br2)首次买货解锁「道门结缘」。空手右键蒲团可坐下，潜行起身。',
+            'New temples house one elder and three young Taoists. Exchange one emerald for four coins, up to four times per day across all temples. Purchases spend belt coins first. Your first purchase unlocks A Friend of the Temple. Use a cushion empty-handed to sit; sneak to rise.'][i]),
+            dict(type='patchouli:text',text=[
+            '道士不会主动攻击香客；受到攻击后会追击反击，但不会离开驻守范围。贴符或赶尸队伍中的目标仍受保护。$(br2)青年道士死亡掉落一至三枚铜钱、一至两张符纸。老道士掉落三至六枚铜钱、二至四张符纸和一至两份朱砂。遵守生物掉落规则。$(br2)服主可在服务端配置中关闭 playersCanAttackTaoists，阻止玩家及其弹射物、驯养动物伤害道士。',
+            'Taoists defend themselves when attacked and stay near home. Sealed and procession targets remain protected. Young Taoists drop 1–3 coins and 1–2 talisman paper; elders drop 3–6 coins, 2–4 paper and 1–2 cinnabar, subject to mob loot rules. Server owners can disable playersCanAttackTaoists to block player, projectile and pet damage.'][i]),
             dict(type='patchouli:spotlight',item=M+'swift_tome',text=[
             '正殿书架旁的箱中有神行篇。也可向老道士接取采集朱砂，交十六份，再到传授页学习。用羽毛描神行符，右键为自己或其他玩家提速三成，持续一分钟，冷却三十秒。',
             'Find a tome by the bookshelves, or complete the elder’s cinnabar job and study the lesson. Trace with a feather. Use on yourself or another player for 30% more speed for 60s. Cooldown 30s.'][i]),
@@ -302,8 +313,23 @@ def guide():
         write(A/f'patchouli_books/minsu_zhiguai/{locale}/entries/taoist_temple.json',dict(name=['道观与归观超度','Taoist Temples'][i],category=M+'basics',icon=M+'swift_tome',sortnum=8,pages=pages))
 
 
+def resident_data():
+    for role,goods in {'young':[('copper_coin',1,3),('talisman_paper',1,2)],
+                       'elder':[('copper_coin',3,6),('talisman_paper',2,4),('cinnabar',1,2)]}.items():
+        write(D/f'loot_table/entities/{role}_taoist.json',dict(type=V+'entity',
+            random_sequence=M+f'entities/{role}_taoist',pools=[dict(rolls=1,entries=[dict(type=V+'item',name=M+name,
+                functions=[dict(function=V+'set_count',count=dict(type=V+'uniform',min=lo,max=hi))])])
+                for name,lo,hi in goods]))
+    write(D/'advancement/taoist_friend.json',dict(parent=M+'first_material',display=dict(
+        icon=dict(id=M+'copper_coin'),title=dict(translate='advancement.chinese_folklore.taoist_friend'),
+        description=dict(translate='advancement.chinese_folklore.taoist_friend_desc'),
+        frame='task',show_toast=True,announce_to_chat=False,hidden=False),
+        criteria=dict(trade=dict(trigger=V+'impossible'))))
+
+
 def generate():
     temple()
+    resident_data()
     robes(False)
     robes(True)
     items()

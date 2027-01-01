@@ -1,0 +1,19 @@
+{
+  "artifact": "chinesefolklore-1.21.1neoforge-20270101-10.jar",
+  "bytes": 4209614,
+  "sha256": "8e7a10bd6054a25003585ccfc571b9e2b1fa98fbc78d5805a2bd24b8ef45e1f6",
+  "mod_version": "0.6.0",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "jdk": "21.0.12.1",
+  "gradle": "8.12.1",
+  "jar_integrity": "pass",
+  "duplicate_entries": 0,
+  "verification_entries": [],
+  "resources_verified": 2699,
+  "client_result": "display_types=qing_zombie,zombie,husk orientations=upright,horizontal samples=14 max_clock_spread=0.0 max_bone_delta=0.0\nsafe_release=true initial_LOS=true night_target=real_player initial_distance=12.384891510009766 pursuit_distance=8.551229 server_ticks=230\nreal_player_melee_damage=6.0 server_ticks=310\n",
+  "targeted_tests": 14,
+  "targeted_exit": 0,
+  "final_regression_exit": 0,
+  "final_regression_tests": 748
+}

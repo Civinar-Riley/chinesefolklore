@@ -52,7 +52,8 @@ public class KingTests {
         var w=h.getLevel(); var p=player(h); var site=place(h);
         var state=w.getBlockState(site);
         h.assertTrue(state.getDestroySpeed(w,site)<0 && state.getBlock().getExplosionResistance()>=3600000 &&
-                foot(w.getBlockState(site.above()),site.above()).equals(site) && w.getBlockEntity(site)==null,"protection and paired anchor");
+                foot(w.getBlockState(site.above()),site.above()).equals(site)
+                && w.getBlockEntity(site) instanceof Coffin coffin && coffin.empty(),"protection and paired animation anchor");
         var iron=new ItemStack(Items.IRON_AXE); p.setItemInHand(MAIN_HAND,iron);
         KingRitual.use(w,site,p,MAIN_HAND);
         var menu=new KingRitual(1,p.getInventory(),site);

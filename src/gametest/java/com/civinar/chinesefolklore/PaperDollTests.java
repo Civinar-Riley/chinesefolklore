@@ -189,7 +189,7 @@ public class PaperDollTests {
         for (String site:List.of("west","gallery","pond")) for (String suffix:List.of("","_rear"))
             checkSite(h,"mortuary/"+site+suffix,4,!site.equals("pond"));
         for (int n:new int[]{1,3,4,5}) for (String suffix:List.of("","_coffin","_barrel","_coffin_barrel"))
-            checkSite(h,(n==1 ? "lonely_grave/" : "small_cemetery/")+n+suffix,n==1?1:4,n>=4);
+            checkSite(h,(n==1 ? "lonely_grave/" : "small_cemetery/")+n+suffix,n==1?1:4,false);
         h.succeed();
     }
     private static void checkSite(GameTestHelper h,String name,int total,boolean ambush) {

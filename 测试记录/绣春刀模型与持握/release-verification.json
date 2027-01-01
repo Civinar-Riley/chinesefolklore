@@ -1,0 +1,12 @@
+{
+  "jar": "chinesefolklore-1.21.1neoforge-20270101-7.jar",
+  "size": 4065136,
+  "sha256": "c122247fbdc5054e2ba948c6b410ee798b043f004c233121ee34e070e58f6c36",
+  "resources": {
+    "assets/chinese_folklore/models/item/xiuchun_saber.json": "b04e60b4a2b0efcd22aba17e721c1b685417f4c665e19067a44884a4ca058e88",
+    "assets/chinese_folklore/textures/item/xiuchun_saber.png": "b733b5e54506d660bd589caa461816c5923c63d7e88eeacdca3bb5d772cc9902",
+    "assets/chinese_folklore/textures/item/saber_blade.png": "d7dedb82f4f29b9c7ee0d65d1f7c15f9d6edd5470acdb5879b02506eea721cb0",
+    "assets/chinese_folklore/textures/item/saber_wrap.png": "4a277f24d4f233308d6bfabac9b3749d5510d65bf535da8f5c24c6375607401d",
+    "assets/chinese_folklore/textures/item/saber_brass.png": "a98cab97b8c2697ad433d6c04c84b32ba03b2b52d9e03ffef68448f8110f0457"
+  }
+}

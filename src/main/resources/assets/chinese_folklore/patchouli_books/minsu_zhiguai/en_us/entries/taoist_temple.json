@@ -6,7 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Look for red columns and peach trees. A young Taoist exchanges one emerald for four coins, up to four times per day across all temples. The shop spends belt coins first. Use a cushion empty-handed to sit. Sneak to rise."
+      "text": "New temples house one elder and three young Taoists. Exchange one emerald for four coins, up to four times per day across all temples. Purchases spend belt coins first. Your first purchase unlocks A Friend of the Temple. Use a cushion empty-handed to sit; sneak to rise."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Taoists defend themselves when attacked and stay near home. Sealed and procession targets remain protected. Young Taoists drop 1–3 coins and 1–2 talisman paper; elders drop 3–6 coins, 2–4 paper and 1–2 cinnabar, subject to mob loot rules. Server owners can disable playersCanAttackTaoists to block player, projectile and pet damage."
     },
     {
       "type": "patchouli:spotlight",

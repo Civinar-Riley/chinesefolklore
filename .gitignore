@@ -7,3 +7,10 @@ libs/
 *.iml
 __pycache__/
 *.pyc
+
+# Local release deliveries and transient files
+dist/
+*.part
+*.part.b64
+*.tmp
+*.bak

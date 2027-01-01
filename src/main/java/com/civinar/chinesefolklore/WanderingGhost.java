@@ -37,6 +37,7 @@ final class WanderingGhost extends Monster {
     private long revealUntil, hideAt;
     // A menu can only reserve one loaded ghost. Neither side persists the reservation.
     private RitualMenu ritual;
+    java.util.UUID guideOwner;
     java.util.UUID festival;BlockPos festivalSite;private long fadeAt;
     boolean festivalBound() {return festival!=null;}
     void bindFestival(java.util.UUID id,BlockPos site) {festival=id;festivalSite=site.immutable();setPersistenceRequired();}
@@ -66,7 +67,7 @@ final class WanderingGhost extends Monster {
     static boolean spawn(EntityType<WanderingGhost> type,ServerLevelAccessor region,MobSpawnType reason,BlockPos pos,RandomSource rng) {
         var world=region.getLevel();
         return world.dimension()==Level.OVERWORLD && world.isNight() && region.getMaxLocalRawBrightness(pos)<=7
-                && checkAnyLightMonsterSpawnRules(type,region,reason,pos,rng) && nearHaunt(world,pos);
+                && !GraveSites.get(world).quiet(pos) && checkAnyLightMonsterSpawnRules(type,region,reason,pos,rng) && nearHaunt(world,pos);
     }
     // Look at structure references only in already-loaded chunks intersecting the eight-block margin.
     static boolean nearHaunt(ServerLevel world,BlockPos pos) {
@@ -90,6 +91,7 @@ final class WanderingGhost extends Monster {
     }
     @Override protected void registerGoals() {
         goalSelector.addGoal(0,new FloatGoal(this));
+        goalSelector.addGoal(-3,new GraveRelics.GuideGoal(this));
         goalSelector.addGoal(1,new MeleeAttackGoal(this,1,true));
         goalSelector.addGoal(3,new WaterAvoidingRandomStrollGoal(this,.7));
         goalSelector.addGoal(4,new RandomLookAroundGoal(this));
@@ -116,7 +118,7 @@ final class WanderingGhost extends Monster {
     }
     boolean revealed() { return level().isClientSide ? entityData.get(APPEARANCE)>=REVEALED : level().getGameTime()<revealUntil; }
     boolean inRitual() { return entityData.get(APPEARANCE)==AT_REST; }
-    boolean availableTo(RitualMenu menu) { return revealed() && (ritual==null || ritual==menu); }
+    boolean availableTo(RitualMenu menu) { return revealed() && !GraveSites.bound(this) && (ritual==null || ritual==menu); }
     void reveal(int ticks) {
         long now=level().getGameTime();
         revealUntil=Math.max(revealUntil,now+ticks);
@@ -131,6 +133,7 @@ final class WanderingGhost extends Monster {
     boolean reserve(RitualMenu menu) {
         if (!availableTo(menu) || !isAlive()) return false;
         ritual=menu;
+        GraveRelics.stop(this);
         Sealing.stop(this);
         updateAppearance(level().getGameTime());
         return true;
@@ -143,7 +146,8 @@ final class WanderingGhost extends Monster {
         }
     }
     @Override protected boolean isImmobile() { return ritual!=null || super.isImmobile(); }
-    @Override public boolean canAttack(LivingEntity target) { return ritual==null && (!festivalBound() || target instanceof Player p && GhostFestival.allowed(this,p)) && super.canAttack(target); }
+    @Override public boolean canAttack(LivingEntity target) { return ritual==null && guideOwner==null && !GraveSites.calm(this) && (!festivalBound() || target instanceof Player p && GhostFestival.allowed(this,p)) && super.canAttack(target); }
+    @Override protected boolean shouldDespawnInPeaceful() {return !GraveSites.calm(this) && super.shouldDespawnInPeaceful();}
     @Override public void tick() {
         if (!level().isClientSide) {
             if(festivalBound() && level() instanceof ServerLevel w) {

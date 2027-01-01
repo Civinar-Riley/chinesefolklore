@@ -1,0 +1,37 @@
+[
+  {
+    "path": "xiuchun-first-right.webp",
+    "sha256": "ec4e0c46bc1024b305e17d13115811d6fd75585870b0fb67b2fb003a22a923b0",
+    "source_png_sha256": "6b50702d5ad928751d96d01f5e418554ea9411d09c97effd68310561bcf2e187",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "path": "xiuchun-third-right.webp",
+    "sha256": "dda29bc7683ecd2189799d1b8114df591873fbd107b48e3d1f5df56a0b1a8849",
+    "source_png_sha256": "dfb29025ff25b823591515bb7effe10294c42e8be3f258f4e806f77dece5159f",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "path": "xiuchun-first-left.webp",
+    "sha256": "6f82dc26ea0212a4488644c6e565ede4a28aa3f009582776814183cdab3f0c48",
+    "source_png_sha256": "66a03d217f7fc3f95019c480381a7b7a9af80abbdcb0b31210d2d315128fa992",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "path": "xiuchun-third-left.webp",
+    "sha256": "d2ac3aacad51f8387efe466f8e95c5c1e25c1806424807538e42bdeeb5f5cba1",
+    "source_png_sha256": "290e8fe84624c70b8bbbc62ca1d3d742d472f3590c0f20a67be6e3b6d1da5322",
+    "width": 1440,
+    "height": 900
+  },
+  {
+    "path": "xiuchun-display.webp",
+    "sha256": "f8c98277e38f766437cfff14775bdbdb464d42388f0c82fef4e0f01b129774ae",
+    "source_png_sha256": "faac75cee4a4a94f0d7e6546b696af90c09e27159be82ba7789a7a5d57aa558a",
+    "width": 1440,
+    "height": 900
+  }
+]

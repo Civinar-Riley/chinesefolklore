@@ -67,15 +67,13 @@ def models():
         for head in (True,False):
             for opened in (True,False):
                 suffix=('head' if head else 'foot')+('_open' if opened else '')
-                model=f'{name}_{suffix}'
+                # The block entity renders the complete moving lid in either state.
+                model=f'{name}_'+('head' if head else 'foot')+'_open'
                 for d,face in enumerate(['north','east','south','west']):
                     for upright in (False,True):
                         cond=dict(head=str(head).lower(),open=str(opened).lower(),facing=face,upright=str(upright).lower())
                         rot=dict(x=270 if upright else 0,y=d*90)
                         parts.append(dict(when=cond,apply=dict(model=M+'block/'+model,**rot)))
-                        if head and not opened:
-                            for seal in (1,2):
-                                parts.append(dict(when=dict(cond,seal=str(seal)),apply=dict(model=M+f'block/coffin_seal{seal}',**rot)))
         write(A/'blockstates'/f'{name}.json',dict(multipart=parts))
     for seal in (1,2):
         write(A/f'models/block/coffin_seal{seal}.json',dict(render_type='minecraft:cutout',textures={'paper':M+f'block/coffin_seal{seal}'},
@@ -182,6 +180,13 @@ class Court:
         assert 0<=x<self.width and 0<=z<self.depth and 0<=y<15,(x,y,z,name)
         name=name if ':' in name else M+name
         self.blocks[x,y,z]=(name,tuple((k,str(v).lower()) for k,v in props.items()),tag)
+
+    def entrance_plaque(self, x, y, z, text):
+        # Decorative beams are not full support faces. Seat the plaque on a
+        # solid lintel so it survives neighbor updates after world generation.
+        self.put(x,y,z-1,V+'dark_oak_planks')
+        self.put(x,y,z,'wooden_plaque',dict(id=M+'plaque_writing',
+                 PlaqueWriting=dict(Version=1,Text=text,Gold=1,Waxed=1)),facing='south')
 
     def paper_display(self, places, ambush):
         # Only structure templates can mix in a monster. Placed blocks never perform a spawn roll.
@@ -314,6 +319,7 @@ class Court:
             for dz in [-1,1]:
                 put(x,7,front+dz,'upturned_eave' if abs(dx)==4 else 'eave_tile',facing='south' if dz==1 else 'north')
             if abs(dx)==1: put(x,5,front,'peach_lantern',support='east' if dx>0 else 'west')
+        self.entrance_plaque(c,6,front+1,'义庄')
         if self.royal:
             self.hall(c,3,4,1,closed=True)
             self.coffin(c,3,-1,72000,True)

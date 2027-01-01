@@ -12,7 +12,8 @@ final class TaoistMenu extends AbstractContainerMenu {
     static final int TEMPLE=KNOWN+4, COUNT=TEMPLE+1, PAY=COUNT+1, QUOTE=PAY+1, MESSAGE=QUOTE+1;
     static final int BUY=1000, ACCEPT=10, PIN_JOB=ACCEPT+ALL.length, CLAIM=PIN_JOB+ALL.length, LEARN=CLAIM+ALL.length, DELIVER=100;
     static final int DISCOUNT=MESSAGE+1, TYPES=DISCOUNT+1, MAX_TYPES=16;
-    final ContainerData data=new SimpleContainerData(TYPES+MAX_TYPES);
+    static final int MEMENTOS=TYPES+MAX_TYPES,GRAVE_LAMP=700,GRAVE_SLIPS=701,GRAVE_CLUE=702;
+    final ContainerData data=new SimpleContainerData(MEMENTOS+1);
     private final Taoist host;
     private final Player visitor;
     private ReturnRite offer=ReturnRite.NONE;
@@ -36,6 +37,7 @@ final class TaoistMenu extends AbstractContainerMenu {
         data.set(CASH,CoinPouch.balance(visitor));
         data.set(DISCOUNT,Garments.OFFICIAL.full(visitor) ? 1 : 0);
         data.set(ELDER,host.elder() ? 1 : 0);
+        data.set(MEMENTOS,GraveRelics.collectionCount(visitor));
         var stock=Trade.ledger(visitor,now);
         for (var row : Trade.ALL) {
             if (row.soldByElder()!=host.elder()) continue;
@@ -78,6 +80,8 @@ final class TaoistMenu extends AbstractContainerMenu {
     static final Commission[] TEACHERS={CINNABAR_RUN,PROCESSION};
     static final Pattern[] LESSONS={Pattern.SWIFT,Pattern.REVEAL,Pattern.CLEANSE,Pattern.GUARD};
     private boolean elderAction(int key) {
+        if(key==GRAVE_LAMP || key==GRAVE_SLIPS)return GraveRelics.exchange(visitor,key==GRAVE_LAMP);
+        if(key==GRAVE_CLUE)return visitor instanceof net.minecraft.server.level.ServerPlayer sp && GraveClues.request(sp);
         if (key==DELIVER+data.get(QUOTE)) return offer.complete(visitor,host);
         if (key<ACCEPT || key>=LEARN+LESSONS.length) return false;
         if (key<PIN_JOB) return ALL[key-ACCEPT].accept(visitor);

@@ -1,0 +1,13 @@
+{
+  "artifact": "chinesefolklore-1.21.1neoforge-20270101-9.jar",
+  "sha256": "01d4478e3a6621b58f29c3aabc76b73ae1caa3253dabf3a405c315a957b10a82",
+  "size": 4210160,
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "java": "21.0.12.1",
+  "gradle": "8.12.1",
+  "client_coffins": 40,
+  "client_lid_models": 8,
+  "gametests": 8,
+  "test_classes_in_release": false
+}

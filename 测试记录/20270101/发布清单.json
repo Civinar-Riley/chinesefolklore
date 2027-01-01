@@ -1,0 +1,27 @@
+{
+  "tag": "v0.6.0-20270101-11",
+  "internal_version": "0.6.0",
+  "jar": "chinesefolklore-1.21.1neoforge-20270101-11.jar",
+  "bytes": 4212315,
+  "sha256": "1bbfb665d65a5c298f08a03afa7ebb12443c17ba1942ff69283068e4d2227ce4",
+  "inputs": 3062,
+  "jar_entries": 3151,
+  "production_resources": 2703,
+  "json_files": 2076,
+  "required_tests": 756,
+  "gametest_exit": 0,
+  "build_exit": 0,
+  "test_class_leaks": [],
+  "test_resource_leaks": [],
+  "initial_failure": "compassRadiusAndNearest: chunk data ready before entity visibility; fixed test precondition, original assertions retained",
+  "client_validation": "Reused 2027-01-01 feature-specific client acceptance logs and final previews; not rerun during release consolidation",
+  "environment": {
+    "java": "21.0.12.1",
+    "gradle": "8.12.1",
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.268"
+  },
+  "local_jar_verified": true,
+  "local_source_inputs_verified": 3062,
+  "transfer_archive_sha256": "a547657d217a0592d57ef3a20ca7819af245765f98d97bde1ce2510ebcb8a284"
+}

@@ -9,9 +9,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.*;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.flag.FeatureFlags;
@@ -65,11 +67,23 @@ final class Taoist extends PathfinderMob {
             }
         });
         goalSelector.addGoal(5,new RandomLookAroundGoal(this));
-        targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,Mob.class,15,true,false,
+        targetSelector.addGoal(1,new HurtByTargetGoal(this));
+        targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Mob.class,15,true,false,
                 e -> e.getType().is(HOSTILE) && !Sealing.protectedTarget(e)));
     }
+    private static boolean playerResponsible(Entity entity) {
+        return entity instanceof Player || entity instanceof OwnableEntity owned && owned.getOwnerUUID()!=null;
+    }
+    @Override public boolean isInvulnerableTo(DamageSource source) {
+        return !TAOIST_PLAYER_ATTACKS.get() && playerResponsible(source.getEntity()) || super.isInvulnerableTo(source);
+    }
     @Override public boolean canAttack(LivingEntity e) {
-        return e.getType().is(HOSTILE) && !Sealing.protectedTarget(e) && super.canAttack(e);
+        return !(e instanceof Taoist) && !Sealing.protectedTarget(e)
+                && (TAOIST_PLAYER_ATTACKS.get() || !playerResponsible(e))
+                && (e.getType().is(HOSTILE) || e==getLastHurtByMob() || e==getTarget()) && super.canAttack(e);
+    }
+    @Override public boolean doHurtTarget(Entity target) {
+        return target instanceof LivingEntity living && canAttack(living) && super.doHurtTarget(target);
     }
     @Override protected void customServerAiStep() {
         if (home == null) {

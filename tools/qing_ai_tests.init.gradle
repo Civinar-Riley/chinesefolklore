@@ -1,0 +1,11 @@
+// Run with -PgameTests -I tools/qing_ai_tests.init.gradle runGameTestServer.
+// Keep the exact production sources and resources; select only this regression class.
+gradle.afterProject { project ->
+    if (project.plugins.hasPlugin('net.neoforged.moddev')) {
+        project.sourceSets.main.java.exclude { entry ->
+            !entry.directory && entry.file.absolutePath.replace('\\','/').contains('/src/gametest/java/')
+                    && entry.file.name != 'QingZombieTests.java'
+        }
+        project.neoForge.runs.gameTestServer.gameDirectory = project.file('build/qing-test-server')
+    }
+}

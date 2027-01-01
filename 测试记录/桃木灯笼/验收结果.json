@@ -1,0 +1,27 @@
+{
+  "file": "chinesefolklore-1.21.1neoforge-20270101-8.jar",
+  "size": 4200566,
+  "sha256": "e23247386b127eb5d8153d10afa85d9315419f7b40eaef7196de446fc71f2b1c",
+  "test_classes_absent": true,
+  "model_quads": 52,
+  "block_states": 7309,
+  "items": 299,
+  "lantern_states": 24,
+  "body_quads": 52,
+  "mounted_quads": 64,
+  "old_body_quads": 54,
+  "old_mounted_quads": 66,
+  "manual_and_redstone_sync": "passed",
+  "generator_reproducible": true,
+  "atlas_dimensions": [
+    64,
+    64
+  ],
+  "atlas_disk_bytes": 4374,
+  "screenshots": {
+    "预览图\\桃木灯笼夜间实机.webp": "abd08d6cd51fd0f8eb94595847accc549242c69555bfce16daf908201ebb2366",
+    "预览图\\桃木灯笼日间实机.webp": "e9be6329f14cbea419485c638233fe466a960205df5785654cc3c25383f6eeed",
+    "预览图\\桃木灯笼模型.webp": "c22e939c0519293f5091adc93fe8fcd543a156ffab9a7c88fceb6afe4d6c6d88"
+  },
+  "input_manifest_sha256": "514373883fb11d6e16c0eb8536c622a4677fc697ab5749ac39356ea99ddacd1d"
+}

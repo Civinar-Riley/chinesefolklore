@@ -51,15 +51,16 @@ final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
         g.renderItem(Fuzhou.COIN.get().getDefaultInstance(),199,7);
         text(g,label("cash",d.get(CASH)),217,11,64,GOLD);
         if (elder) {
-            for (int i=0;i<4;i++) {
+            for (int i=0;i<5;i++) {
                 int tab=i;
-                button(g,15+67*i,36,64,label("page"+i),page==i ? RED : JADE,() -> {
+                button(g,15+54*i,36,51,label("page"+i),page==i ? RED : JADE,() -> {
                     page=tab; jobPage=0;
                     messagePage=-1;
                     if (tab==3) { row=Trade.REVEAL.ordinal(); qty=1; }
                 });
             }
-            if (page==3) shop(g);
+            if(page==4) graveRelics(g);
+            else if (page==3) shop(g);
             else if (page==2) rite(g);
             else jobs(g);
         } else shop(g);
@@ -109,6 +110,17 @@ final class TaoistScreen extends AbstractContainerScreen<TaoistMenu> {
         if (official) text(g,label("discount",price*qty-total),180,150,100,JADE);
         button(g,180,165,101,label(locked ? "need_job" : gem ? "exchange" : "buy"),RED,
                 !locked && funds>=total && remaining>=qty && price>0 ? () -> send(order(row,qty,total)) : null);
+    }
+    private void graveRelics(GuiGraphics g) {
+        int n=menu.data.get(MEMENTOS);
+        text(g,GraveSites.text("exchange_title"),20,65,250,JADE);
+        g.drawWordWrap(font,GraveSites.text("exchange_cost"),20,83,250,INK);
+        text(g,GraveSites.text("exchange_count",n),20,110,250,RED);
+        g.renderItem(GraveRelics.LAMP_ITEM.get().getDefaultInstance(),22,130);
+        button(g,43,130,111,GraveSites.text("exchange_lamp"),JADE,n>=2?()->send(GRAVE_LAMP):null);
+        g.renderItem(GraveRelics.SLIPS.get().getDefaultInstance(),158,130);
+        button(g,178,130,99,GraveSites.text("exchange_slips"),JADE,n>=2?()->send(GRAVE_SLIPS):null);
+        button(g,43,163,210,GraveSites.text("seek"),RED,()->send(GRAVE_CLUE));
     }
     private void jobs(GuiGraphics g) {
         var d=menu.data;

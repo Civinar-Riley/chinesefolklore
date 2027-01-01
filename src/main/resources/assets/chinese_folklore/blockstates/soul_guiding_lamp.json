@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "chinese_folklore:block/soul_guiding_lamp"
+    },
+    "hanging=true": {
+      "model": "chinese_folklore:block/soul_guiding_lamp"
+    }
+  }
+}

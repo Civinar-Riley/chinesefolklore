@@ -231,15 +231,22 @@ public final class ClientPreview {
             rules.getRule(GameRules.RULE_DAYLIGHT).set(false,null);
             rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             rules.getRule(GameRules.RULE_RANDOMTICKING).set(0,null);
-            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,COLLECTION || FIELD_TOOLS || ZHONGYUAN || NIAN || CRACKERS || WILDLIFE || RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Peach Court",GameType.CREATIVE,false,Boolean.getBoolean("folklore.qingAI") || COLLECTION || FIELD_TOOLS || ZHONGYUAN || NIAN || CRACKERS || WILDLIFE || RELICS || KING || PAPER || SPIRITS || TEMPLE || WORKSHOP || ESCORT || MORTUARY ? Difficulty.NORMAL : Difficulty.PEACEFUL,true,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("court_"+System.currentTimeMillis(),settings,new WorldOptions(GRAVES ? Long.getLong("folklore.graveSeed",271230L) : 271228L,GRAVES || TEMPLE || SHRINE || MORTUARY && SURVEY,false),
                     registries->registries.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(GRAVES || TEMPLE || SHRINE || SURVEY ? WorldPresets.NORMAL : WorldPresets.FLAT).createWorldDimensions(),title);
             return;
         }
         if(!started || mc.level==null || mc.player==null || mc.getSingleplayerServer()==null)return;
         if (Boolean.getBoolean("folklore.inventoryIcons") && (ticks>=12 || mc.screen==null)) {ticks++;InventoryIconPreview.tick(mc);return;}
+        if (Boolean.getBoolean("folklore.peachLantern") && (ticks>=12 || mc.screen==null)) {ticks++;PeachLanternPreview.tick(mc);return;}
+        if (Boolean.getBoolean("folklore.bellModel") && (ticks>=12 || mc.screen==null)) {ticks++;BellModelPreview.tick(mc);return;}
+        if (Boolean.getBoolean("folklore.coffinLid") && (ticks>=12 || mc.screen==null)) {ticks++;CoffinLidPreview.tick(mc);return;}
+        if (Boolean.getBoolean("folklore.qingAI") && (ticks>=12 || mc.screen==null)) {ticks++;QingZombiePreview.tick(mc);return;}
+        if (Boolean.getBoolean("folklore.xiuchun") && (ticks>=12 || mc.screen==null)) {ticks++;XiuchunPreview.tick(mc);return;}
         if (Boolean.getBoolean("folklore.workstations") && (ticks>=12 || mc.screen==null)) {ticks++;WorkstationPreview.tick(mc);return;}
         if (Boolean.getBoolean("folklore.architecture") && (ticks>=12 || mc.screen==null)) {ticks++;ArchitecturePreview.tick(mc);return;}
+        if (Boolean.getBoolean("folklore.entrancePlaques") && (ticks>=12 || mc.screen==null)) {ticks++;EntrancePlaquePreview.tick(mc);return;}
+        if (Boolean.getBoolean("folklore.taoists") && (ticks>=12 || mc.screen==null)) {ticks++;TaoistPreview.tick(mc);return;}
         if (COLLECTION && (ticks>=12 || mc.screen==null)) {ticks++;CollectionPreview.tick(mc);return;}
         if (WEAPON_RACKS && (ticks>=12 || mc.screen==null)) {ticks++;WeaponRackPreview.tick(mc);return;}
         if (FURNITURE && (ticks>=12 || mc.screen==null)) {ticks++;FurniturePreview.tick(mc);return;}

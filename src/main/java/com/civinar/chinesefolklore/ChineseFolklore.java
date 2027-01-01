@@ -51,6 +51,9 @@ public final class ChineseFolklore {
     static final ModConfigSpec.IntValue MINT_YIELD = CONFIG.defineInRange("coinsPerIngot", 4, 1, 64);
     static final ModConfigSpec.IntValue MINT_SECONDS = CONFIG.defineInRange("mintSeconds", 5, 1, 60);
     static final ModConfigSpec.DoubleValue TRADE_RATE = CONFIG.defineInRange("taoistPriceMultiplier", 1.0, .1, 10.0);
+    static final ModConfigSpec.BooleanValue TAOIST_PLAYER_ATTACKS = CONFIG.translation("chinese_folklore.configuration.playersCanAttackTaoists")
+            .comment("Allow player-attributed damage to young and elder Taoists, including projectiles and owned animals. Taoists retaliate when attacked.")
+            .define("playersCanAttackTaoists", true);
     static final ModConfigSpec.BooleanValue FRIENDLY_FIRE = CONFIG.translation("chinese_folklore.configuration.firecrackerFriendlyFire").comment("Allow firecrackers to hurt players, tamed animals, villagers, friendly Taoists and protected procession targets. PvP rules still apply.").define("firecrackerFriendlyFire", false);
     static final ModConfigSpec.DoubleValue KING_HEALTH = CONFIG.defineInRange("corpseKingHealthMultiplier", 1.0, .1, 10.0);
     static final ModConfigSpec.BooleanValue SPRING_ENABLED = CONFIG.define("springFestival", true);
@@ -151,6 +154,7 @@ public final class ChineseFolklore {
         Swiftness.register();
         Cushion.register();
         Gravestone.register();
+        GraveRelics.register();
         OfferingPlate.register();
         WeaponRack.register();
         DisplayTable.register();

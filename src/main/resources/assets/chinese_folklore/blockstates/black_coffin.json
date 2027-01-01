@@ -112,35 +112,7 @@
         "upright": "false"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_head",
-        "x": 0,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "false",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 0,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "false",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
+        "model": "chinese_folklore:block/black_coffin_head_open",
         "x": 0,
         "y": 0
       }
@@ -153,35 +125,7 @@
         "upright": "true"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_head",
-        "x": 270,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "true",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 270,
-        "y": 0
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "north",
-        "upright": "true",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
+        "model": "chinese_folklore:block/black_coffin_head_open",
         "x": 270,
         "y": 0
       }
@@ -194,35 +138,7 @@
         "upright": "false"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_head",
-        "x": 0,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "false",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 0,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "false",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
+        "model": "chinese_folklore:block/black_coffin_head_open",
         "x": 0,
         "y": 90
       }
@@ -235,35 +151,7 @@
         "upright": "true"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_head",
-        "x": 270,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "true",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 270,
-        "y": 90
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "east",
-        "upright": "true",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
+        "model": "chinese_folklore:block/black_coffin_head_open",
         "x": 270,
         "y": 90
       }
@@ -276,35 +164,7 @@
         "upright": "false"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_head",
-        "x": 0,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "false",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 0,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "false",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
+        "model": "chinese_folklore:block/black_coffin_head_open",
         "x": 0,
         "y": 180
       }
@@ -317,35 +177,7 @@
         "upright": "true"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_head",
-        "x": 270,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "true",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 270,
-        "y": 180
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "south",
-        "upright": "true",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
+        "model": "chinese_folklore:block/black_coffin_head_open",
         "x": 270,
         "y": 180
       }
@@ -358,35 +190,7 @@
         "upright": "false"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_head",
-        "x": 0,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "false",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 0,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "false",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
+        "model": "chinese_folklore:block/black_coffin_head_open",
         "x": 0,
         "y": 270
       }
@@ -399,35 +203,7 @@
         "upright": "true"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_head",
-        "x": 270,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "true",
-        "seal": "1"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal1",
-        "x": 270,
-        "y": 270
-      }
-    },
-    {
-      "when": {
-        "head": "true",
-        "open": "false",
-        "facing": "west",
-        "upright": "true",
-        "seal": "2"
-      },
-      "apply": {
-        "model": "chinese_folklore:block/coffin_seal2",
+        "model": "chinese_folklore:block/black_coffin_head_open",
         "x": 270,
         "y": 270
       }
@@ -544,7 +320,7 @@
         "upright": "false"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_foot",
+        "model": "chinese_folklore:block/black_coffin_foot_open",
         "x": 0,
         "y": 0
       }
@@ -557,7 +333,7 @@
         "upright": "true"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_foot",
+        "model": "chinese_folklore:block/black_coffin_foot_open",
         "x": 270,
         "y": 0
       }
@@ -570,7 +346,7 @@
         "upright": "false"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_foot",
+        "model": "chinese_folklore:block/black_coffin_foot_open",
         "x": 0,
         "y": 90
       }
@@ -583,7 +359,7 @@
         "upright": "true"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_foot",
+        "model": "chinese_folklore:block/black_coffin_foot_open",
         "x": 270,
         "y": 90
       }
@@ -596,7 +372,7 @@
         "upright": "false"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_foot",
+        "model": "chinese_folklore:block/black_coffin_foot_open",
         "x": 0,
         "y": 180
       }
@@ -609,7 +385,7 @@
         "upright": "true"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_foot",
+        "model": "chinese_folklore:block/black_coffin_foot_open",
         "x": 270,
         "y": 180
       }
@@ -622,7 +398,7 @@
         "upright": "false"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_foot",
+        "model": "chinese_folklore:block/black_coffin_foot_open",
         "x": 0,
         "y": 270
       }
@@ -635,7 +411,7 @@
         "upright": "true"
       },
       "apply": {
-        "model": "chinese_folklore:block/black_coffin_foot",
+        "model": "chinese_folklore:block/black_coffin_foot_open",
         "x": 270,
         "y": 270
       }

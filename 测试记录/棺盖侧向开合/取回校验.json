@@ -1,0 +1,63 @@
+{
+  "artifact": "build/coffin-lid/delivery/chinesefolklore-1.21.1neoforge-20270101-9.jar",
+  "size": 4210160,
+  "sha256": "01d4478e3a6621b58f29c3aabc76b73ae1caa3253dabf3a405c315a957b10a82",
+  "archive_sha256": "5cffc46d0cc97c3f5200e5245aaab80d1144f8efcb8d788ac71a94f09520e821",
+  "transfer_parts_verified": 9,
+  "jar_integrity": true,
+  "unique_entries": true,
+  "lid_models": 8,
+  "test_classes_in_release": false,
+  "source_files_checked": 3062,
+  "missing_source_files": [
+    "libs/Patchouli-1.21.1-93-NEOFORGE.jar",
+    "libs/curios-neoforge-9.5.1+1.21.1.jar",
+    "libs/geckolib-neoforge-1.21.1-4.9.6.jar"
+  ],
+  "changed_source_files": [
+    "build.gradle",
+    "src/gametest/java/com/civinar/chinesefolklore/EntrancePlaquePreview.java",
+    "src/gametest/java/com/civinar/chinesefolklore/GraveEventPreview.java",
+    "src/gametest/java/com/civinar/chinesefolklore/GraveEventPreviewBoot.java",
+    "src/gametest/java/com/civinar/chinesefolklore/GraveEventTests.java",
+    "src/gametest/java/com/civinar/chinesefolklore/KingTests.java",
+    "src/main/java/com/civinar/chinesefolklore/GraveSites.java",
+    "src/main/java/com/civinar/chinesefolklore/WallDecorClient.java",
+    "tools/entrance_plaques_preview.py",
+    "tools/generate.py"
+  ],
+  "runtime_source_changes": [
+    "build.gradle",
+    "src/main/java/com/civinar/chinesefolklore/GraveSites.java",
+    "src/main/java/com/civinar/chinesefolklore/WallDecorClient.java"
+  ],
+  "previews": [
+    {
+      "path": "预览图/棺盖侧向开合实机.webp",
+      "width": 1440,
+      "height": 900,
+      "source_sha256": "56eaafcc1c7a5c0ad36786884ff59a82d79ecf8076593b550631bbe2528ed58f",
+      "sha256": "b126a4b08ae809f7f5a51e9230274c42c399f7c3bf5f2e69beb230c1337e9e7b",
+      "pixel_identical": true
+    },
+    {
+      "path": "预览图/竖棺侧向开合实机.webp",
+      "width": 1440,
+      "height": 900,
+      "source_sha256": "fbc78b1c51807c81950a7a785e091b5b35a1f9d2f7dedfb286088d114c9bbb3c",
+      "sha256": "c174c22d0c02021e8b25691f7dba055f84f641d084596754cd2ed669b8f01f4f",
+      "pixel_identical": true
+    }
+  ],
+  "motion": {
+    "path": "预览图/棺盖开合实机动图.gif",
+    "width": 750,
+    "height": 600,
+    "frames": 21,
+    "sha256": "407dedd272a4121a141f296e965238da524460d20d78697a1c49b013e3ca5578"
+  },
+  "tests": "Previous completed run: client 40 coffins; 8 GameTests; no game tests rerun during retrieval.",
+  "coffin_inputs_checked": 97,
+  "coffin_input_differences": [],
+  "snapshot_note": "Retrieved the previous completed build. Current local changes in build.gradle, GraveSites.java, WallDecorClient.java and other verification/generation files are listed separately and were not rebuilt into this artifact. All 97 coffin-specific input paths match the build manifest. Three dependency JAR paths from the build manifest are absent from this local project."
+}

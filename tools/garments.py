@@ -393,40 +393,8 @@ def saber():
     for x in (2,28):
         for y in (6,12,18,24):d.line((x,y,x+2,y),HIGH,2)
     tile('embroidery',grain(im))
-    im=Image.new('RGBA',(16,64));d=ImageDraw.Draw(im)
-    for x,c in enumerate(['#5a6273','#748396','#c4d3d5','#576071','#748599','#a5b7c9','#b0c1ce','#c1d0d9',
-                          '#becad8','#bdcbd5','#cfdbde','#eaf5f2','#ffffff','#fffeef','#f5f4e9','#a2b8c7']):d.line((x,0,x,63),c)
-    for y in (3,16,42,46):d.line((5,y+6,12,y),'#dae6ed',2)
-    for y in (54,57,61):d.line((3,y,6,y-2),BRONZE,2)
-    textures=dict(blade=tile('saber_blade',grain(im,1,3)))
-    im=Image.new('RGBA',(16,32),BLACK);d=ImageDraw.Draw(im)
-    for y in range(-8,36,8):
-        d.line((0,y,15,y+8),'#5b2820',3);d.line((0,y+8,15,y),'#c04627',3);d.line((0,y+6,15,y-2),'#e37b3c')
-    textures['grip']=tile('saber_wrap',grain(im))
-    im=Image.new('RGBA',(16,16),BRONZE);d=ImageDraw.Draw(im)
-    d.rectangle((1,1,14,14),GOLD,HIGH,2);d.rectangle((3,4,12,11),RUST,BRONZE)
-    for x in (4,11):d.rectangle((x,5,x+1,10),HIGH)
-    textures['brass']=tile('saber_brass',grain(im));textures['particle']=textures['brass']
-    parts=[part([7.19,-.63,7.2],[8.81,5.48,8.8],'grip'),part([6.94,-1.38,7.02],[9.06,-.43,8.98],'brass'),
-           part([5.45,5.3,6.6],[10.55,6.07,9.4],'brass'),part([6.84,6.07,7.39],[9.16,7.2,8.61],'brass')]
-    # Offset the spine at the tip. The exposed bevel continues around the blade.
-    for a,b,x1,x2 in [(7.2,16,7,9),(16,19,6.8,8.8),(19,20.5,6.53,8.53),(20.5,21.6,6.25,8.02),
-                       (21.6,22.5,6,7.55),(22.5,23.2,5.85,6.96),(23.2,23.96,5.72,6.29)]:
-        shape=part([x1,a,7.7],[x2,b,8.3],'blade','blade',None,[0,round((23.96-b)*.95,3),16,round((23.96-a)*.95,3)])
-        for side,x in [('east',13),('west',1)]:shape['faces'][side]['uv']=[x,0,x+1,16]
-        parts.append(shape)
-    display=read(A/'models/item/peach_sword.json')['base']['display']
-    model={'loader':'neoforge:separate_transforms','base':dict(parent=V+'block/block',render_type=V+'cutout',
-        textures=textures,elements=parts,display=display),'perspectives':{'gui':dict(parent=V+'item/generated',textures=dict(layer0=M+'item/xiuchun_saber'))}}
-    write(A/'models/item/xiuchun_saber.json',model,True)
-    im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im)
-    d.polygon([(8,20),(22,6),(26,3),(29,1),(29,6),(27,10),(13,24)],'#9cacbd',BLACK)
-    d.line([(12,22),(25,9),(28,4)],'#f7ffff',2);d.line((13,17,22,8),'#d2e6ef')
-    d.line((2,29,11,20),INK,5);d.line((2,29,11,20),RED,2)
-    for x in (3,6,9):d.line((x-1,30-x,x+1,32-x),GOLD)
-    d.line((6,16,16,26),INK,5);d.line((6,16,16,26),GOLD,3);d.line((6,15,16,25),HIGH)
-    d.rectangle((1,26,5,30),GOLD,INK);d.point((3,28),HIGH)
-    tile('xiuchun_saber',im)
+    from xiuchun_saber import generate as generate_saber
+    generate_saber()
 
 
 def book():

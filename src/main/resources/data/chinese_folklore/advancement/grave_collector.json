@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "chinese_folklore:tomb_beast_reposed"
+    },
+    "title": {
+      "translate": "advancements.chinese_folklore.grave_collector.title"
+    },
+    "description": {
+      "translate": "advancements.chinese_folklore.grave_collector.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "chinese_folklore:grave_resolver"
+}

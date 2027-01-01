@@ -55,6 +55,11 @@ public final class Wayfinding {
     private record Landmark(int kind,BlockPos position) {}
     static Reading trail(Player p) {
         var known=Handbook.knowledge(p);var options=new ArrayList<Landmark>();
+        if(p.level() instanceof ServerLevel world && world.dimension()==Level.OVERWORLD && known.contains("graveClue",Tag.TAG_LONG)) {
+            var site=GraveSites.get(world).sites.get(known.getString("graveClueKey"));
+            if(site==null || !site.done)return reading(6,p.blockPosition(),BlockPos.of(known.getLong("graveClue")));
+            known.remove("graveClue");known.remove("graveClueKey");
+        }
         String dimension=p.level().dimension().location().toString();
         for(var tag:known.getList(LANDMARKS,Tag.TAG_COMPOUND)) {
             var n=(CompoundTag)tag;int kind=n.getInt("kind");
@@ -126,10 +131,10 @@ public final class Wayfinding {
         static final Type<Reading> TYPE=new Type<>(id("compass_reading"));
         static final StreamCodec<RegistryFriendlyByteBuf,Reading> CODEC=StreamCodec.of((b,v)->{b.writeByte(v.kind);b.writeByte(v.bearing);},b->new Reading(b.readUnsignedByte(),b.readUnsignedByte()));
         @Override public Type<Reading> type() {return TYPE;}
-        boolean found() {return kind>=1 && kind<=3;}
+        boolean found() {return kind>=1 && kind<=3 || kind==6;}
         Component text() {
             if(!found())return label(kind==4?"no_evil":"no_trail");
-            return label("reading",label(kind==1?"evil":kind==2?"temple":"mortuary"),bearing==8?label("here"):Shrine.label("dir"+Math.floorMod(bearing,8)));
+            return label("reading",label(kind==1?"evil":kind==2?"temple":kind==6?"grave":"mortuary"),bearing==8?label("here"):Shrine.label("dir"+Math.floorMod(bearing,8)));
         }
     }
     static final class Compass extends Item {

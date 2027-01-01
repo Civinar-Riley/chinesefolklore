@@ -36,7 +36,19 @@ final class Coffin extends BlockEntity {
     long until;
     LivingEntity sleeper;
     Mob display;
-    Coffin(BlockPos pos,BlockState state) { super(TYPE.get(),pos,state); }
+    private float lid, previousLid;
+    Coffin(BlockPos pos,BlockState state) {
+        super(TYPE.get(),pos,state);
+        lid=previousLid=lidOpen(state)?1:0;
+    }
+    private static boolean lidOpen(BlockState state) {
+        return state.getValue(OPEN) && (((CoffinBlock)state.getBlock()).days>=0 || state.getValue(PAPER)==0);
+    }
+    void animateLid() {
+        previousLid=lid;
+        lid=lidOpen(getBlockState())?Math.min(1,lid+.1f):Math.max(0,lid-.1f);
+    }
+    float lid(float partialTick) { return previousLid+(lid-previousLid)*partialTick; }
     boolean empty() { return body==null && oldSeal==0; }
     boolean sealed(long now) { return until>now; }
     private BlockPos head() { return worldPosition.relative(axis(getBlockState())); }
@@ -239,7 +251,8 @@ final class Coffin extends BlockEntity {
     }
     Mob model() {
         if (display==null && body!=null && body.contains("id") && EntityType.create(body.copy(),level).orElse(null) instanceof Mob mob) {
-            display=mob; mob.setOnGround(true);
+            // This is an appearance snapshot, never a live mob or an AI participant.
+            display=mob; mob.setNoAi(true); mob.setOnGround(true);
             if (sealed(level.getGameTime())) mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
                     .addTransientModifier(Escort.MARK);
         }

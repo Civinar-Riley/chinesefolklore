@@ -6,7 +6,37 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Look for weathered stone and red candles. A lonely grave stands alone. Two lamps mark a cemetery of three to five graves.$(br2)Each site has separate one-in-four chances of an empty wooden coffin and a barrel. Look inside for 2–8 sheets of joss paper or 1–4 sticks of incense."
+      "text": "Read epitaphs and examine offerings by day; choose repose or disturbance at night. Each natural cemetery holds one encounter: an unrestful soul, a paper guardian or a failing seal. The on-site altar supports a simple rite and reveals its soul with incense."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The epitaph and physical traces identify the offering. Wrong choices cost nothing. Remain through the ten-second rite; costs are paid on success. Failing seals need a sealing charm, coffin nail and incense. Interrupted attempts can be retried using either route. Disturbance requires confirmation; Peaceful supports repose."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "About one third of cemeteries connect to a burial chamber. Soul lights and carved thresholds mark the descending stairs. Investigate the altar inside. Chambers guarantee a practical relic. Every resolution gives coins, ink, charms and a route memento: one shared bundle, with individual experience and records for contributors."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Soul Guiding Lamp: reveal an ordinary ghost, then use the lamp in either hand. One soul follows at a time. Stowing the lamp, moving away or hurting the ghost ends guidance. One incense grants its bearer 60 active seconds, with unused time saved. The lamp can also be placed. Spirit Lot Tube: use on the grave or altar for a stage hint; one incense per new hint, free rereading."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Epitaph rubbings, paper effigies and tomb guardians each have repose and disturbance appearances: six placeable mementos. The elder exchanges any two for a chosen practical relic and can point toward an unresolved cemetery. Set your luopan to trail mode to follow the current grave clue."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A natural site resolves once per world. Replacing stones, moving coffins or changing players cannot reset it. The altar and inquiry preserve the outcome, and new ghost spawns cease. Existing natural graves gain one surface encounter on first investigation; chambers generate only in new terrain. Player-built graves remain usable for decoration and ordinary rites."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:soul_guiding_lamp",
+      "text": "Use on a revealed ghost in either hand. Each incense grants its bearer 60 active seconds; idle time is saved. Can be placed as a light."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "chinese_folklore:spirit_lot_tube",
+      "text": "Use on a natural grave or altar. One incense per stage hint; rereading is free."
     },
     {
       "type": "patchouli:crafting",

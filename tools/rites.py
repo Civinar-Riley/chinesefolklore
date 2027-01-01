@@ -49,14 +49,8 @@ def artwork(T):
         p.line([(4,11),(7,7),(6,11),(10,12)],'#97bf88');p.point((12,3),'#90ce9b')
     icon('item/corpse_residue',shard)
     peachwood.nail().save(T/'item/peach_nail.png')
-    def bell(p,blessed):
-        p.rectangle((6,0,9,5),'#571f14');p.rectangle((7,1,8,3),'#d69344')
-        p.polygon([(1,13),(1,11),(3,10),(4,5),(6,4),(9,4),(11,5),(12,10),(14,11),(14,13)],'#46211a')
-        p.rectangle((7,14,8,15),'#74412a');p.rectangle((4,6,11,10),'#bb7028');p.rectangle((6,5,9,10),'#e49e39')
-        p.rectangle((2,11,13,12),'#ffd363');p.line((5,6,5,9),'#fff295')
-        if blessed:
-            p.line((5,4,12,4,14,7,13,10),'#e63220',2);p.rectangle((7,6,9,9),'#ffe781');p.line((8,6,8,9),'#ad3623')
-    for suffix in ['','_blessed']: icon('item/escort_bell'+suffix,lambda p:bell(p,bool(suffix)))
+    import escort_bell
+    escort_bell.artwork()
     def poison(p):
         p.polygon([(8,0),(14,8),(13,13),(10,15),(5,15),(2,12),(2,8)],'#1d302b')
         p.polygon([(8,2),(13,9),(12,13),(5,14),(3,10)],'#70984e')
